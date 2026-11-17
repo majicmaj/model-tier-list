@@ -1,6 +1,6 @@
 {
-  "edition": "2026-11-14",
-  "fetchedAt": "2026-11-14T14:54:12.552Z",
+  "edition": "2026-11-17",
+  "fetchedAt": "2026-11-17T21:47:14.321Z",
   "source": "https://artificialanalysis.ai/models",
   "priceField": "price1mBlended0To3To1",
   "models": [
@@ -10,9 +10,9 @@
       "added": "2026-11-09",
       "prev": {
         "intelligence": 64.563595756626,
-        "speed": 97.59832646638758,
+        "speed": 100.80250421218814,
         "price": 16,
-        "latency": 267.7739500087937,
+        "latency": 268.4313495212288,
         "context": 1000000,
         "value": 26.53855780398091
       },
@@ -23,11 +23,29 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 64.563595756626,
-      "speed": 100.80250421218814,
+      "speed": 111.9113350220639,
       "price": 16,
-      "latency": 268.4313495212288,
+      "latency": 221.14883623696838,
       "context": 1000000,
       "value": 26.53855780398091
+    },
+    {
+      "slug": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra (Max)",
+      "added": "2026-11-17",
+      "prev": null,
+      "shortName": "GPT-6.2 Astra (max)",
+      "company": "openai",
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "releaseDate": "2026-11-17",
+      "reasoning": true,
+      "openWeights": false,
+      "intelligence": 62.1387990593969,
+      "speed": 65.68829942161545,
+      "price": 16,
+      "latency": 134.86378992657964,
+      "context": 1000000,
+      "value": 3.9979061566801852
     },
     {
       "slug": "gemini-4-carbon",
@@ -35,11 +53,11 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 60.025738829526,
-        "speed": 74.77217535067247,
-        "price": 8,
-        "latency": 67.61832922707129,
+        "speed": 65.3493204448563,
+        "price": 4,
+        "latency": 69.5569601214328,
         "context": 1000000,
-        "value": 7.755545745286556
+        "value": 5.484780948230178
       },
       "shortName": "Gemini 4 Carbon (high)",
       "company": "google",
@@ -48,9 +66,9 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 60.025738829526,
-      "speed": 65.3493204448563,
+      "speed": 61.26004673410785,
       "price": 4,
-      "latency": 69.5569601214328,
+      "latency": 73.02540396466894,
       "context": 1000000,
       "value": 5.484780948230178
     },
@@ -60,9 +78,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 59.1060336078904,
-        "speed": 114.70103803224931,
+        "speed": 113.77747635259304,
         "price": 8,
-        "latency": 359.7339963797936,
+        "latency": 399.35687772648254,
         "context": 1000000,
         "value": 10.036409719512749
       },
@@ -73,61 +91,29 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 59.1060336078904,
-      "speed": 113.77747635259304,
+      "speed": 117.49395825574844,
       "price": 8,
-      "latency": 399.35687772648254,
+      "latency": 353.4691309862112,
       "context": 1000000,
       "value": 10.036409719512749
     },
     {
-      "slug": "gpt-6-astra",
-      "name": "GPT-6 Astra (Max)",
-      "added": "2026-11-02",
-      "prev": {
-        "intelligence": 56.8538559596797,
-        "speed": 35.64558026932698,
-        "price": 20,
-        "latency": 231.95162684834568,
-        "context": 1000000,
-        "value": 6.244666943602518
-      },
-      "shortName": "GPT-6 Astra (max)",
+      "slug": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol (Max)",
+      "added": "2026-11-17",
+      "prev": null,
+      "shortName": "GPT-6.2 Sol (max)",
       "company": "openai",
-      "url": "https://artificialanalysis.ai/models/gpt-6-astra",
-      "releaseDate": "2026-09-03",
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "releaseDate": "2026-11-17",
       "reasoning": true,
       "openWeights": false,
-      "intelligence": 56.8538559596797,
-      "speed": 36.41419969584626,
-      "price": 20,
-      "latency": 251.67273015029127,
-      "context": 1000000,
-      "value": 6.244666943602518
-    },
-    {
-      "slug": "gpt-6-1-sol",
-      "name": "GPT-6.1 Sol (Max)",
-      "added": "2026-11-02",
-      "prev": {
-        "intelligence": 54.6087338138148,
-        "speed": 51.27791875863778,
-        "price": 4,
-        "latency": 165.06367987871388,
-        "context": 1000000,
-        "value": 1.2720632679446995
-      },
-      "shortName": "GPT-6.1 Sol (max)",
-      "company": "openai",
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol",
-      "releaseDate": "2026-09-29",
-      "reasoning": true,
-      "openWeights": false,
-      "intelligence": 54.6087338138148,
-      "speed": 48.97526611925983,
+      "intelligence": 57.2576209885477,
+      "speed": 85.17622170071361,
       "price": 4,
-      "latency": 200.67501824354758,
+      "latency": 57.55071219498334,
       "context": 1000000,
-      "value": 1.2720632679446995
+      "value": 1.014379970300768
     },
     {
       "slug": "claude-sonnet-5-5",
@@ -135,9 +121,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 54.54133407109,
-        "speed": 144.32869337675007,
+        "speed": 140.50416618613204,
         "price": 4,
-        "latency": 259.0617339281951,
+        "latency": 278.7773703721654,
         "context": 1000000,
         "value": 10.020621343395753
       },
@@ -148,9 +134,9 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 54.54133407109,
-      "speed": 140.50416618613204,
+      "speed": 147.24963568575336,
       "price": 4,
-      "latency": 278.7773703721654,
+      "latency": 287.048257509383,
       "context": 1000000,
       "value": 10.020621343395753
     },
@@ -160,9 +146,9 @@
       "added": "2026-11-12",
       "prev": {
         "intelligence": 53.9192287317542,
-        "speed": 190.39576551078156,
+        "speed": 173.5878814057869,
         "price": 3,
-        "latency": 37.77128881487638,
+        "latency": 43.33840287813703,
         "context": 1000000,
         "value": 3.1601590757006157
       },
@@ -173,9 +159,9 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 53.9192287317542,
-      "speed": 173.5878814057869,
+      "speed": 172.35649268312275,
       "price": 3,
-      "latency": 43.33840287813703,
+      "latency": 43.781315247602805,
       "context": 1000000,
       "value": 3.1601590757006157
     },
@@ -185,9 +171,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 51.3265188577015,
-        "speed": 70.31772213849119,
+        "speed": 68.55739108500603,
         "price": 2,
-        "latency": 164.71340850991422,
+        "latency": 184.8042467160017,
         "context": 1000000,
         "value": 0.961108031081634
       },
@@ -198,9 +184,9 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 51.3265188577015,
-      "speed": 68.55739108500603,
+      "speed": 69.91785597810207,
       "price": 2,
-      "latency": 184.8042467160017,
+      "latency": 150.00714565837478,
       "context": 1000000,
       "value": 0.961108031081634
     },
@@ -235,9 +221,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 46.4526236744189,
-        "speed": 31.432375944442857,
+        "speed": 30.336882743366214,
         "price": 4,
-        "latency": 4.2510043126937225,
+        "latency": 4.320978587263737,
         "context": 1000000,
         "value": 3.6812002895742055
       },
@@ -248,9 +234,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 46.4526236744189,
-      "speed": 30.336882743366214,
+      "speed": 31.122568908047914,
       "price": 4,
-      "latency": 4.320978587263737,
+      "latency": 3.8149446960339755,
       "context": 1000000,
       "value": 3.6812002895742055
     },
@@ -260,9 +246,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 43.5748225998431,
-        "speed": 111.70130589052384,
+        "speed": 109.72442146589954,
         "price": 8,
-        "latency": 24.542551659684193,
+        "latency": 26.12507034889021,
         "context": 1048576,
         "value": 6.9520364786062245
       },
@@ -273,11 +259,29 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 43.5748225998431,
-      "speed": 109.72442146589954,
+      "speed": 122.70404348446364,
       "price": 8,
-      "latency": 26.12507034889021,
+      "latency": 19.22506644386827,
       "context": 1048576,
       "value": 6.9520364786062245
+    },
+    {
+      "slug": "qwen4-max",
+      "name": "Qwen4 Max",
+      "added": "2026-11-17",
+      "prev": null,
+      "shortName": "Qwen4 Max",
+      "company": "alibaba",
+      "url": "https://artificialanalysis.ai/models/qwen4-max",
+      "releaseDate": "2026-11-16",
+      "reasoning": true,
+      "openWeights": false,
+      "intelligence": 42.8914543287565,
+      "speed": 54.90910889048257,
+      "price": 2.25,
+      "latency": 5.482010883483427,
+      "context": 983616,
+      "value": 3.2681327300897323
     },
     {
       "slug": "claude-haiku-5-5",
@@ -285,9 +289,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 36.4845435880142,
-        "speed": 254.8887483159772,
+        "speed": 252.3649585902527,
         "price": 0.2,
-        "latency": 183.38579336384657,
+        "latency": 176.72089339335184,
         "context": 1000000,
         "value": 0.41100741536816304
       },
@@ -298,9 +302,9 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 36.4845435880142,
-      "speed": 252.3649585902527,
+      "speed": 256.8818749480172,
       "price": 0.2,
-      "latency": 176.72089339335184,
+      "latency": 187.21407244941406,
       "context": 1000000,
       "value": 0.41100741536816304
     },
@@ -310,9 +314,9 @@
       "added": "2026-11-09",
       "prev": {
         "intelligence": 36.0212987864912,
-        "speed": 443.31045276179174,
+        "speed": 431.1276869382519,
         "price": 0.2,
-        "latency": 4.94978218820425,
+        "latency": 4.98482952196764,
         "context": 1048576,
         "value": 0.1359356168986363
       },
@@ -323,9 +327,9 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 36.0212987864912,
-      "speed": 431.1276869382519,
+      "speed": 449.43120160830085,
       "price": 0.2,
-      "latency": 4.98482952196764,
+      "latency": 4.9203484041467815,
       "context": 1048576,
       "value": 0.1359356168986363
     },
@@ -335,9 +339,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 35.4850117067196,
-        "speed": 63.460212143144126,
+        "speed": 64.71510836619152,
         "price": 3,
-        "latency": 56.89009406064907,
+        "latency": 62.702057297234425,
         "context": 500000,
         "value": 7.771539401587139
       },
@@ -348,9 +352,9 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 35.4850117067196,
-      "speed": 64.71510836619152,
+      "speed": 71.12742097751551,
       "price": 3,
-      "latency": 62.702057297234425,
+      "latency": 50.612267613777625,
       "context": 500000,
       "value": 7.771539401587139
     },
@@ -360,9 +364,9 @@
       "added": "2026-11-09",
       "prev": {
         "intelligence": 34.5552385392508,
-        "speed": 91.1361523294593,
+        "speed": 91.32903896137292,
         "price": 1.25075,
-        "latency": 2.7963659568374966,
+        "latency": 3.0466213050509228,
         "context": 1048576,
         "value": 1.0311060706397974
       },
@@ -373,36 +377,11 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 34.5552385392508,
-      "speed": 91.32903896137292,
+      "speed": 95.5785387959947,
       "price": 1.25075,
-      "latency": 3.0466213050509228,
+      "latency": 2.836980732143403,
       "context": 1048576,
       "value": 1.0311060706397974
-    },
-    {
-      "slug": "qwen3-8-max",
-      "name": "Qwen3.8 Max (0902)",
-      "added": "2026-11-02",
-      "prev": {
-        "intelligence": 33.6545627367888,
-        "speed": 53.93447167712741,
-        "price": 3,
-        "latency": 4.486011961895814,
-        "context": 983616,
-        "value": 10.023891571541945
-      },
-      "shortName": "Qwen3.8 Max (0902)",
-      "company": "alibaba",
-      "url": "https://artificialanalysis.ai/models/qwen3-8-max",
-      "releaseDate": "2026-09-02",
-      "reasoning": true,
-      "openWeights": false,
-      "intelligence": 33.6545627367888,
-      "speed": 58.51235164880098,
-      "price": 3,
-      "latency": 4.6870951710658275,
-      "context": 983616,
-      "value": 10.023891571541945
     },
     {
       "slug": "deepseek-v4-1-flash-1017",
@@ -410,9 +389,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 32.5896393532027,
-        "speed": 153.11960939065554,
+        "speed": 165.70082640278395,
         "price": 0.5249999999999999,
-        "latency": 1.321833805545818,
+        "latency": 1.3060279906888628,
         "context": 1000000,
         "value": 0.60210514783598
       },
@@ -423,9 +402,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 32.5896393532027,
-      "speed": 165.70082640278395,
+      "speed": 177.3429131462331,
       "price": 0.5249999999999999,
-      "latency": 1.3060279906888628,
+      "latency": 1.2598006977400242,
       "context": 1000000,
       "value": 0.60210514783598
     },
@@ -435,9 +414,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 31.653381843882,
-        "speed": 71.97388365954289,
+        "speed": 76.86940046366044,
         "price": 2.15,
-        "latency": 3.3592981233674117,
+        "latency": 3.0239022185325557,
         "context": 1000000,
         "value": 5.009264601719954
       },
@@ -448,9 +427,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 31.653381843882,
-      "speed": 76.86940046366044,
+      "speed": 89.4652013311278,
       "price": 2.15,
-      "latency": 3.0239022185325557,
+      "latency": 2.544632261148069,
       "context": 1000000,
       "value": 5.009264601719954
     },
@@ -460,9 +439,9 @@
       "added": "2026-11-09",
       "prev": {
         "intelligence": 30.6286781498958,
-        "speed": 89.89913638943086,
+        "speed": 78.24214135775729,
         "price": 0.475,
-        "latency": 3.1038142562391773,
+        "latency": 3.4858946385371397,
         "context": 1024000,
         "value": 1.1784281349617984
       },
@@ -473,9 +452,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 30.6286781498958,
-      "speed": 78.24214135775729,
+      "speed": 116.64154877842236,
       "price": 0.475,
-      "latency": 3.4858946385371397,
+      "latency": 2.9334433488588787,
       "context": 1024000,
       "value": 1.1784281349617984
     },
@@ -485,9 +464,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 29.8897833093321,
-        "speed": 56.38361354244763,
+        "speed": 56.6553371191373,
         "price": 0.54375,
-        "latency": 4.18965566687265,
+        "latency": 4.472012787570697,
         "context": 1000000,
         "value": 0.25718036275876155
       },
@@ -498,9 +477,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 29.8897833093321,
-      "speed": 56.6553371191373,
+      "speed": 56.42332435898212,
       "price": 0.54375,
-      "latency": 4.472012787570697,
+      "latency": 4.092470354063744,
       "context": 1000000,
       "value": 0.25718036275876155
     },
@@ -508,7 +487,14 @@
       "slug": "ling-3-1-flash",
       "name": "Ling 3.1 Flash 1019",
       "added": "2026-11-14",
-      "prev": null,
+      "prev": {
+        "intelligence": 29.570119369837,
+        "speed": null,
+        "price": 0.44999999999999996,
+        "latency": null,
+        "context": 1048576,
+        "value": 3.185145018337793
+      },
       "shortName": "Ling 3.1 Flash 1019",
       "company": "inclusionai",
       "url": "https://artificialanalysis.ai/models/ling-3-1-flash",
@@ -528,9 +514,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 27.8552004938153,
-        "speed": 108.01140938579128,
+        "speed": 104.98694239478864,
         "price": 0.2,
-        "latency": 78.05048994807996,
+        "latency": 89.04363496915356,
         "context": 1000000,
         "value": 0.15195575732105837
       },
@@ -541,9 +527,9 @@
       "reasoning": true,
       "openWeights": false,
       "intelligence": 27.8552004938153,
-      "speed": 104.98694239478864,
+      "speed": 102.37969106767922,
       "price": 0.2,
-      "latency": 89.04363496915356,
+      "latency": 67.89734552126073,
       "context": 1000000,
       "value": 0.15195575732105837
     },
@@ -553,9 +539,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 26.1249946754784,
-        "speed": 116.19176320126121,
+        "speed": 103.94130762940688,
         "price": 1.0499999999999998,
-        "latency": 3.122059167380281,
+        "latency": 3.3956130885145357,
         "context": 1000000,
         "value": 2.0617306268126856
       },
@@ -566,9 +552,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 26.1249946754784,
-      "speed": 103.94130762940688,
+      "speed": 74.18247727220381,
       "price": 1.0499999999999998,
-      "latency": 3.3956130885145357,
+      "latency": 3.4067904925427777,
       "context": 1000000,
       "value": 2.0617306268126856
     },
@@ -578,9 +564,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 20.1068756031705,
-        "speed": 43.628723870229656,
+        "speed": 41.90476602854991,
         "price": 1.125,
-        "latency": 5.633840232986938,
+        "latency": 5.577665082087986,
         "context": 256000,
         "value": 3.5295494751410654
       },
@@ -591,9 +577,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 20.1068756031705,
-      "speed": 41.90476602854991,
+      "speed": 47.212069873823225,
       "price": 1.125,
-      "latency": 5.577665082087986,
+      "latency": 5.595465492982971,
       "context": 256000,
       "value": 3.5295494751410654
     },
@@ -603,9 +589,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 17.8202731734027,
-        "speed": 215.40662515589568,
+        "speed": 245.9840976373184,
         "price": null,
-        "latency": 7.944688096937216,
+        "latency": 4.535160664900997,
         "context": 524288,
         "value": null
       },
@@ -616,9 +602,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 17.8202731734027,
-      "speed": 245.9840976373184,
+      "speed": 224.12496556438137,
       "price": null,
-      "latency": 4.535160664900997,
+      "latency": 7.048058887210402,
       "context": 524288,
       "value": null
     },
@@ -628,9 +614,9 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 17.7307282547205,
-        "speed": 279.55648502718867,
+        "speed": 270.7471361012778,
         "price": 0.6000000000000001,
-        "latency": 0.7878386977433453,
+        "latency": 0.7692377679397199,
         "context": 1048576,
         "value": 0.28440671352465285
       },
@@ -641,9 +627,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 17.7307282547205,
-      "speed": 270.7471361012778,
+      "speed": 257.49379138021743,
       "price": 0.6000000000000001,
-      "latency": 0.7692377679397199,
+      "latency": 0.7430139795474857,
       "context": 1048576,
       "value": 0.28440671352465285
     },
@@ -653,11 +639,11 @@
       "added": "2026-11-02",
       "prev": {
         "intelligence": 13.6203422723141,
-        "speed": 246.5509700039947,
-        "price": 0.25625,
-        "latency": 1.1216829901481338,
+        "speed": 221.1311544308372,
+        "price": 0.275,
+        "latency": 1.1441308495265552,
         "context": 1000000,
-        "value": 0.5196327287868884
+        "value": 0.5574566144919201
       },
       "shortName": "Nemotron 3.5 Super VL",
       "company": "nvidia",
@@ -666,9 +652,9 @@
       "reasoning": true,
       "openWeights": true,
       "intelligence": 13.6203422723141,
-      "speed": 221.1311544308372,
+      "speed": 299.8618546492168,
       "price": 0.275,
-      "latency": 1.1441308495265552,
+      "latency": 1.1890265682833974,
       "context": 1000000,
       "value": 0.5574566144919201
     }
@@ -678,11 +664,6 @@
       "name": "Xiaomi",
       "logo": "/logos/xiaomi.svg",
       "color": "#ff6900"
-    },
-    "openai": {
-      "name": "OpenAI",
-      "logo": "/logos/openai.svg",
-      "color": "#1f1f1f"
     },
     "anthropic": {
       "name": "Anthropic",
@@ -708,6 +689,11 @@
       "name": "Reflection",
       "logo": "/logos/reflection.svg",
       "color": "#195428"
+    },
+    "openai": {
+      "name": "OpenAI",
+      "logo": "/logos/openai.svg",
+      "color": "#1f1f1f"
     },
     "google": {
       "name": "Google",
