@@ -56,4 +56,22 @@ npx wrangler deploy
 
 `wrangler.jsonc` serves `dist` and attaches the custom domain. Cloudflare manages
 its DNS record and certificate through the Workers custom domain configuration.
-After `pnpm fetch`, commit the refreshed snapshot and logos before deploying.
+## Scheduled data refresh
+
+The scheduler in `automation/wrangler.jsonc` is configured for **10:17 UTC
+daily**. It calls a Cloudflare Workers Builds deploy hook for `llmtiers` on
+`main`. To check every six hours, change the Cron Trigger to `17 */6 * * *`.
+
+Connect the site Worker to this repository in Workers Builds. Set the
+production build command to `pnpm build:refresh` and the deploy command to
+`npx --yes wrangler@4.165.0 deploy`. Create a production deploy hook and store
+its URL as the scheduler's `DEPLOY_HOOK_URL` secret. Deploy the scheduler
+with `npx --yes wrangler@4.165.0 deploy --config automation/wrangler.jsonc`.
+
+The build starts from the last published snapshots, preserving first-seen
+dates and previous scores. It fetches both boards and their logos, runs the
+normal build checks, and publishes them together. A failed build leaves the
+live site in place. The scheduled job does not write to GitHub.
+
+After enabling the schedule, use `pnpm build:refresh` for manual production
+deployments too, so they pick up the live history.

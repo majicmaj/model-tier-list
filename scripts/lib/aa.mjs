@@ -127,7 +127,10 @@ export function sanitizeSvg(svg) {
 /** GET the page, join its flight payloads, unescape to plain text. */
 export async function fetchFlightText(url) {
   console.log('GET', url)
-  const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html' } })
+  const res = await fetch(url, {
+    headers: { 'user-agent': UA, accept: 'text/html' },
+    signal: AbortSignal.timeout(30_000),
+  })
   if (!res.ok) throw new Error(`Page fetch failed: ${res.status}`)
   const html = await res.text()
   console.log('html bytes:', html.length)
@@ -155,7 +158,10 @@ export async function downloadLogos(logoFiles) {
   for (const [file, path] of logoFiles) {
     const url = path.startsWith('http') ? path : `https://artificialanalysis.ai${path}`
     try {
-      const lr = await fetch(url, { headers: { 'user-agent': UA } })
+      const lr = await fetch(url, {
+        headers: { 'user-agent': UA },
+        signal: AbortSignal.timeout(10_000),
+      })
       if (!lr.ok) throw new Error(String(lr.status))
       const buf = Buffer.from(await lr.arrayBuffer())
       const body = file.endsWith('.svg') ? sanitizeSvg(buf.toString('utf8')) : buf
