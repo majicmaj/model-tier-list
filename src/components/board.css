@@ -1,47 +1,57 @@
-/* Tier rows: label cell plus tile field. */
+.tier-board {
+  --size: 108px;
+  --space: 10px;
+  position: relative;
+  overflow: clip;
+  overflow-anchor: none;
+}
+.shuffle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+  clip-path: inset(0 calc(var(--gutter) - 4px) 0 calc(var(--gutter) + var(--size) + var(--space) - 4px));
+}
+.shuffle .tile { position: absolute; }
+
 .board {
-  margin-top: 6px;
   border-top: 1px solid var(--hair);
 }
 
 .tier {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--space);
   padding: 10px var(--gutter);
   border-bottom: 1px solid var(--hair);
 }
 
 .tier-label {
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 2px;
-  width: 108px;
-  height: 108px;
+  gap: 6px;
+  width: var(--size);
+  height: var(--size);
   flex: none;
 }
 
-/* Keep rank color on the square so maker logos remain easy to scan. */
-.tier-label-S { --tone: #f43f5e; }
-.tier-label-A { --tone: #f97316; }
-.tier-label-B { --tone: #eab308; }
-.tier-label-C { --tone: #22c55e; }
-.tier-label-D { --tone: #14b8a6; }
-.tier-label-E { --tone: #3b82f6; }
-.tier-label-F { --tone: #a78bfa; }
+/* A common tint strength keeps each grade at the same visual weight. */
+.tier-label-S { --tone: light-dark(#b11e41, #ff839a); }
+.tier-label-A { --tone: light-dark(#aa480f, #ffac75); }
+.tier-label-B { --tone: light-dark(#825901, #eed071); }
+.tier-label-C { --tone: light-dark(#137042, #7edda7); }
+.tier-label-D { --tone: light-dark(#006a74, #6bd8df); }
+.tier-label-E { --tone: light-dark(#2454aa, #8bb6ff); }
+.tier-label-F { --tone: light-dark(#6541b4, #bba2ff); }
 .tier-label:not(.tier-label-flat) {
-  background: color-mix(in srgb, var(--tone) 24%, var(--paper));
-  color: color-mix(in srgb, var(--tone) 31%, var(--ink));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 32%, transparent);
-}
-.tier-label.tier-label-S {
-  background: light-dark(#c9294a, #ff879c);
-  color: light-dark(white, #400018);
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--tone) 23%, transparent);
 }
 .tier-label-flat { border: 1px dashed var(--hair); color: var(--ink-soft); }
 
@@ -53,7 +63,8 @@
 }
 
 .tier-range {
-  font-size: 0.625rem;
+  font-size: 11px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
 }
@@ -63,42 +74,42 @@
   flex: 1;
   min-width: 0;
   overflow-x: auto;
+  overflow-y: hidden;
+  height: calc(var(--size) + 8px);
+  align-self: flex-start;
   scrollbar-width: thin;
   padding: 4px;
   margin: -4px;
   gap: 8px;
-  align-items: center;
+  align-items: flex-start;
 }
 
-/* Model square: logo over name on a faint maker tint. */
 .tile {
   appearance: none;
   position: relative;
   flex: 0 0 auto;
   touch-action: manipulation;
-  width: 108px;
-  height: 108px;
+  width: var(--size);
+  height: var(--size);
   border: 1px solid var(--hair);
-  border-radius: 10px;
-  background: var(--card);
+  border-radius: 12px;
+  background: light-dark(#fff, #111113);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 17px 5px 10px;
+  padding: 13px 5px 9px;
   font-family: inherit;
   transition:
     background-color 120ms var(--ease),
-    border-color 120ms var(--ease),
-    transform 120ms var(--ease);
+    border-color 120ms var(--ease);
 }
 
 .tile:hover {
   background: var(--rowwash);
-  border-color: var(--gray-8);
-  transform: translateY(-1px);
+  border-color: var(--vbg-gray-600);
 }
 
 .tile.is-open {
@@ -153,59 +164,32 @@
   flex: none;
 }
 
-.tile-marks ~ .tile-new {
-  left: auto;
-  right: 4px;
-  transform: none;
-}
-
-.tile-new {
+.tile-new, .tile-marks {
   position: absolute;
-  top: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-  background: var(--action);
-  color: #fff;
-  border-radius: 999px;
-  padding: 1px 5px;
-  font-size: 0.5625rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  white-space: nowrap;
+  top: 6px;
   pointer-events: none;
+  line-height: 14px;
 }
-
+.tile-new {
+  right: 7px;
+  color: light-dark(#075fc2, #87bcff);
+  font-size: 10px;
+  font-weight: 600;
+}
 .tile-marks {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  z-index: 1;
+  left: 6px;
   display: flex;
   gap: 2px;
-  pointer-events: none;
+  color: light-dark(#935d00, #edc069);
 }
-
 .tile-mark {
-  width: 15px;
-  height: 15px;
-  border-radius: 999px;
-  background: var(--amber-9);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.5625rem;
-  font-weight: 700;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  font-size: 12px;
+  font-weight: 600;
 }
-
-.tile-mark svg {
-  width: 10px;
-  height: 10px;
-  display: block;
-}
+.tile-mark svg { width: 14px; height: 14px; }
 
 .tile-dot {
   position: absolute;
@@ -240,7 +224,8 @@
 }
 
 .tile-name {
-  font-size: 0.6875rem;
+  font-size: 12px;
+  letter-spacing: -.015em;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -252,7 +237,7 @@
 }
 
 .tile-sub {
-  font-size: 0.65rem;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.2;
   text-align: center;
@@ -264,19 +249,31 @@
 }
 
 .metric {
-  font-size: 12px;
-  line-height: 1;
+  font-size: 14px;
+  line-height: 1.15;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
+.tile:has(.tile-sub) { gap: 2px; padding-top: 18px; }
+.tile:has(.tile-sub) .metric { font-size: 13px; }
 @media (max-width: 640px) {
-  .tier { gap: 7px; padding-block: 7px; }
-  .tier-label, .tile { width: 100px; height: 100px; }
-  .tile { gap: 2px; }
+  .tier-board { --size: 100px; --space: 7px; }
+  .tier { padding-block: 7px; }
+  .tile { gap: 3px; }
+  .tier-range { font-size: 10px; }
 }
 @media (prefers-color-scheme: dark) {
-  .logo, .mark { background: white; border-radius: 5px; padding: 2px; }
+  .tile :is(.logo, .mark) { background: #f6f6f6; border-radius: 6px; padding: 2px; }
+  .tile :is(.logo, .mark):is([src$="/openai.svg"], [src$="/anthropic.svg"]) {
+    background: none;
+    filter: invert(1);
+    padding: 0;
+  }
+  .tile :is(.logo, .mark):is([src$="/google.svg"], [src$="/meta.svg"], [src$="/mistral.svg"]) {
+    background: none;
+    padding: 0;
+  }
   .tile-delta.is-up { color: var(--green-8); }
   .tile-delta.is-down { color: var(--red-8); }
 }

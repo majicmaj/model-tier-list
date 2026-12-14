@@ -180,7 +180,12 @@
   gap: 2px;
 }
 .metric-summary {
+  min-height: 1lh;
   margin: 0 var(--gutter) 12px;
   font-size: 12px;
   color: var(--ink-soft);
+}
+
+@media (max-width: 480px) {
+  .metric-summary { min-height: 2lh; }
 }

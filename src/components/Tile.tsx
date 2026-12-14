@@ -96,13 +96,14 @@ export function Tile({
   onToggle: (slug: string, anchor: HTMLElement) => void
 }) {
   const twin = !!model.modelMakers?.length && model.modelMakers[0] !== model.company
-  const label = display.secondary ? `${display.primary}, ${display.secondary}` : display.primary
+  const label = [model.name, model.modelLabel, metric, fresh && 'New this week',
+    partial && 'Partial score', ...marks.map(mark => mark.label)].filter(Boolean).join(', ')
   return (
     <button
       type="button"
       data-slug={model.slug}
       className={`tile${tipOpen ? ' is-open' : ''}`}
-      aria-label={metric ? [label, metric].join(', ') : label}
+      aria-label={label}
       aria-describedby={tipOpen ? `tip-${model.slug}` : undefined}
       onMouseEnter={(e) => onHover(model.slug, e.currentTarget)}
       onMouseLeave={onLeave}

@@ -85,7 +85,7 @@ export function Tooltip({
       onMouseEnter={onTipEnter}
       onMouseLeave={onTipLeave}
     >
-      <p className="tip-name">{model.modelMakers ? model.name : model.shortName}</p>
+      <p className="tip-name">{model.name}</p>
       {model.modelMakers ? (
         <ComboHead model={model} makers={makers} />
       ) : (

@@ -109,7 +109,7 @@ export default function Leaderboard({
         {lens.hint}
       </p>
 
-      <div ref={boardRef}>
+      <div ref={boardRef} className="tier-board">
         <div className="board">
           {rows.map((b) => (
             <section key={b.tier} className="tier" aria-label={`Tier ${b.tier}`}>
