@@ -103,7 +103,6 @@
   .cost h2 { font-size: 21px; }
   .inputs { grid-template-columns: 1fr; gap: 0; }
   .inputs input, .cost select { font-size: 16px; }
-  .reading strong { display: block; }
   .chart { font-size: 10px; }
   .plot { margin-inline: 40px 22px; }
   .grid-y { text-indent: -40px; }
@@ -136,3 +135,10 @@
 }
 .setup:focus-within { outline: 2px solid var(--action); }
 .point button:hover { background: transparent; }
+
+.reading span { display: block; margin-top: 4px; }
+@media (max-width: 640px) {
+  .cost table { table-layout: fixed; overflow-wrap: anywhere; }
+  .cost th:first-child { width: 48%; }
+  .cost th, .cost td { padding-left: 6px; }
+}

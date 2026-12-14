@@ -24,7 +24,8 @@ function rate({ fee, tasks }: Plan) {
   return amount / count
 }
 
-function Plot({ rows, pair, scoreText, pick }: {
+function Plot({ rows, pair, scoreText, pick, axes }: {
+  axes: { score: string; cost: string }
   rows: Setup[]
   pair: string[]
   scoreText: (score: number) => string
@@ -38,7 +39,7 @@ function Plot({ rows, pair, scoreText, pick }: {
   const ceiling = Math.max(10, Math.ceil(Math.max(...points.map(p => p.score)) / 10) * 10)
   return (
     <figure className="chart">
-      <figcaption>Score</figcaption>
+      <figcaption>{axes.score}</figcaption>
       <div className="plot">
         {[0, 1, 2, 3, 4].map(i => (
           <div key={i}>
@@ -61,19 +62,22 @@ function Plot({ rows, pair, scoreText, pick }: {
           )
         })}
       </div>
-      <div>USD per task · log scale</div>
+      <div>{axes.cost} per task (USD) · log scale</div>
     </figure>
   )
 }
 
-export function CostView({ config, page, view, onView }: {
+export function CostView({ config, page, view }: {
   config: BoardConfig
   page: Board
   view: Mode
-  onView: (mode: Mode) => void
 }) {
   const personal = view === 'subscription'
   const harness = page === 'harnesses'
+  const axes = {
+    score: harness ? 'Coding score' : 'Intelligence Index',
+    cost: personal ? 'Subscription cost' : 'API cost',
+  }
   const key = (id: string) => 'plan:' + page + ':' + id
   const [plans, setPlans] = useState<Record<string, Plan>>(() =>
     Object.fromEntries(config.entries.map(m => [m.slug, readPlan(key(m.slug))])))
@@ -104,42 +108,36 @@ export function CostView({ config, page, view, onView }: {
   if (!entries.length) return <p className="empty">No scores available.</p>
   return (
     <section className="cost">
-      <div className="cost-heading">
-        <h2>Score vs cost per task</h2>
-        <div className="views" role="group" aria-label="Cost basis">
-          <button aria-pressed={!personal} onClick={() => onView('cost')}>Benchmark</button>
-          <button aria-pressed={personal} onClick={() => onView('subscription')}>My subscription</button>
-        </div>
-      </div>
+      <h2>{personal ? 'Your subscription cost per task' : 'Score vs API cost per task'}</h2>
       <p>{personal
-        ? 'Your monthly spend per setup ÷ completed tasks that month. ' + (temporary ? 'Storage unavailable.' : 'Saved on this device.')
+        ? 'Monthly fee allocated to each setup ÷ tasks completed that month. ' + (temporary ? 'Storage unavailable.' : 'Saved in this browser.')
         : harness ? 'Average API cost per coding task' : 'Weighted API cost per Intelligence Index task'}</p>
       <div className="pair">
         {selected.map((r, i) => (
           <div data-slot={i} key={i}>
             <div className="setup">
               <span aria-hidden="true">{r.name}</span>
-              <select aria-label={'Setup ' + (i + 1)} value={r.id}
+              <select aria-label={(harness ? 'Harness and model ' : 'Model ') + (i + 1)} value={r.id}
               onChange={e => setPair(pair.map((id, j) => i === j ? e.target.value : id))}>
               {rows.map(o => <option key={o.id} value={o.id} disabled={pair[1 - i] === o.id}>{o.name}</option>)}
               </select>
             </div>
             {personal && <div className="inputs">
-              <label>USD/month<input type="number" min="0" step="any" inputMode="decimal"
+              <label>Monthly fee (USD)<input type="number" min="0" step="any" inputMode="decimal"
                 value={plans[r.id].fee} onChange={e => edit(r.id, { fee: e.target.value })} /></label>
-              <label>Tasks/month<input type="number" min="1" inputMode="numeric"
+              <label>Completed tasks<input type="number" min="1" inputMode="numeric"
                 value={plans[r.id].tasks} onChange={e => edit(r.id, { tasks: e.target.value })} /></label>
             </div>}
             <div className="reading" aria-live="polite">
-              <strong>{r.cost === null ? '—' : usd(r.cost)}</strong> / task · {scoreText(r.score)} score
+              <strong>{r.cost === null ? '—' : usd(r.cost)}</strong> per task <span>{axes.score} · {scoreText(r.score)}</span>
             </div>
           </div>
         ))}
       </div>
-      <Plot rows={personal ? selected : rows} pair={pair} scoreText={scoreText} pick={pick} />
-      {rows.some(r => r.cost === 0) && <p>Zero costs are outside the log scale.</p>}
+      <Plot axes={axes} rows={personal ? selected : rows} pair={pair} scoreText={scoreText} pick={pick} />
+      {(personal ? selected : rows).some(r => r.cost === 0) && <p>Zero costs are outside the log scale.</p>}
       {!personal && <table>
-        <thead><tr><th>{harness ? 'Harness · Model' : 'Model'}</th><th>Score</th><th>USD/task</th></tr></thead>
+        <thead><tr><th>{harness ? 'Harness · Model' : 'Model'}</th><th>{axes.score}</th><th>API cost/task</th></tr></thead>
         <tbody>{rows.map(r => <tr key={r.id} data-slot={pair.indexOf(r.id)}>
           <td><button onClick={() => pick(r.id)}>{r.name}</button></td>
           <td>{scoreText(r.score)}</td><td>{r.cost === null ? '—' : usd(r.cost)}</td>

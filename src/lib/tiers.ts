@@ -100,55 +100,55 @@ export const LENSES: Lens[] = [
   {
     id: 'intelligence',
     label: 'Intelligence',
-    hint: 'AA index ↑',
+    hint: 'Artificial Analysis Intelligence Index · Higher is better',
     higherBetter: true,
     format: (v) => v.toFixed(1),
     get: (m) => m.intelligence,
   },
   {
     id: 'speed',
-    label: 'Speed',
-    hint: 't/s ↑',
+    label: 'Output speed',
+    hint: 'Output tokens per second · Higher is better',
     higherBetter: true,
     format: (v) => `${Math.round(v)} t/s`,
     get: (m) => m.speed,
   },
   {
     id: 'price',
-    label: 'Price',
-    hint: '$/1M ↓',
+    label: 'API $/1M tokens',
+    hint: '3 input tokens per output token · Lower is better',
     higherBetter: false,
     format: (v) => `$${v.toFixed(2)}`,
     get: (m) => m.price,
   },
   {
     id: 'latency',
-    label: 'Latency',
-    hint: 's ↓',
+    label: 'Time to first token',
+    hint: 'Seconds to first token · Lower is better',
     higherBetter: false,
     format: (v) => `${v.toFixed(2)}s`,
     get: (m) => m.latency,
   },
   {
     id: 'context',
-    label: 'Context',
-    hint: 'tokens ↑',
+    label: 'Context window',
+    hint: 'Maximum context in tokens · Higher is better',
     higherBetter: true,
     format: (v) => compact(v),
     get: (m) => m.context,
   },
   {
     id: 'value',
-    label: 'Cost/task',
-    hint: '$/task ↓',
+    label: 'API cost/task',
+    hint: 'Weighted API cost per index task · Lower is better',
     higherBetter: false,
     format: (v) => `$${v.toFixed(2)}`,
     get: (m) => m.value,
   },
   {
     id: 'compound',
-    label: 'Compound',
-    hint: '60% intelligence · 25% value · 15% speed · higher wins',
+    label: 'Overall score',
+    hint: '60% intelligence · 25% API cost per task · 15% output speed',
     higherBetter: true,
     format: (v) => v.toFixed(1),
     get: () => null,
@@ -173,40 +173,40 @@ const duration = (s: number): string => {
 export const HLENSES: Lens[] = [
   {
     id: 'intelligence',
-    label: 'Score',
-    hint: '% ↑',
+    label: 'Coding score',
+    hint: 'Coding benchmark score · Higher is better',
     higherBetter: true,
     format: (v) => `${(v * 100).toFixed(1)}%`,
     get: (m) => m.intelligence,
   },
   {
     id: 'price',
-    label: 'Cost/task',
-    hint: '$/task ↓',
+    label: 'API cost/task',
+    hint: 'Average API cost per coding task · Lower is better',
     higherBetter: false,
     format: (v) => `$${v.toFixed(2)}`,
     get: (m) => m.price,
   },
   {
     id: 'latency',
-    label: 'Time',
-    hint: 'task time ↓',
+    label: 'Time per task',
+    hint: 'Average time per coding task · Lower is better',
     higherBetter: false,
     format: (v) => duration(v),
     get: (m) => m.latency,
   },
   {
     id: 'speed',
-    label: 'Steps',
-    hint: 'steps ↓',
+    label: 'Steps per task',
+    hint: 'Average agent steps per coding task · Lower is better',
     higherBetter: false,
     format: (v) => String(Math.round(v)),
     get: (m) => m.speed,
   },
   {
     id: 'compound',
-    label: 'Compound',
-    hint: '60% score · 25% cost · 15% time · higher wins',
+    label: 'Overall score',
+    hint: '60% coding score · 25% API cost per task · 15% task time',
     higherBetter: true,
     format: (v) => v.toFixed(1),
     get: () => null,
@@ -305,17 +305,17 @@ export interface CompoundDef {
 
 export const MODEL_COMPOUND: CompoundDef = {
   parts: [
-    { field: 'intelligence', weight: 0.6, higherBetter: true, star: 'Smartest', icon: 'crown' },
-    { field: 'value', weight: 0.25, higherBetter: false, star: 'Best value', icon: 'dollar' },
-    { field: 'speed', weight: 0.15, higherBetter: true, star: 'Fastest', icon: 'bolt' },
+    { field: 'intelligence', weight: 0.6, higherBetter: true, star: 'Top intelligence score', icon: 'crown' },
+    { field: 'value', weight: 0.25, higherBetter: false, star: 'Lowest API cost/task', icon: 'dollar' },
+    { field: 'speed', weight: 0.15, higherBetter: true, star: 'Fastest output', icon: 'bolt' },
   ],
 }
 
 export const HARNESS_COMPOUND: CompoundDef = {
   parts: [
     { field: 'intelligence', weight: 0.6, higherBetter: true, star: 'Top score', icon: 'crown' },
-    { field: 'price', weight: 0.25, higherBetter: false, star: 'Cheapest', icon: 'dollar' },
-    { field: 'latency', weight: 0.15, higherBetter: false, star: 'Quickest', icon: 'bolt' },
+    { field: 'price', weight: 0.25, higherBetter: false, star: 'Lowest API cost/task', icon: 'dollar' },
+    { field: 'latency', weight: 0.15, higherBetter: false, star: 'Fastest task time', icon: 'bolt' },
   ],
 }
 
@@ -665,19 +665,20 @@ const lensFormat = (lenses: Lens[], id: LensField): ((v: number) => string) =>
 /** Fixed fact rows for model tooltips: smarts, price, speed. */
 export const MODEL_FACTS: FactDef[] = [
   { field: 'intelligence', label: 'Intelligence', icon: 'model', format: (v) => v.toFixed(1) },
-  { field: 'price', label: '$/1M', icon: 'tag', format: (v) => `$${v.toFixed(2)}` },
-  { field: 'speed', label: 'Speed', icon: 'bolt', format: (v) => `${Math.round(v)} t/s` },
+  { field: 'price', label: 'API $/1M tokens', icon: 'tag', format: (v) => `$${v.toFixed(2)}` },
+  { field: 'value', label: 'API cost/task', icon: 'tag', format: lensFormat(LENSES, 'value') },
+  { field: 'speed', label: 'Output speed', icon: 'bolt', format: (v) => `${Math.round(v)} t/s` },
 ]
 
 /** Fixed fact rows for harness tooltips: score, cost, time, steps. */
 export const HARNESS_FACTS: FactDef[] = [
   {
     field: 'intelligence',
-    label: 'Score',
+    label: 'Coding score',
     icon: 'metric',
     format: (v) => `${(v * 100).toFixed(1)}%`,
   },
-  { field: 'price', label: 'Cost/task', icon: 'tag', format: (v) => `$${v.toFixed(2)}` },
-  { field: 'latency', label: 'Time', icon: 'clock', format: lensFormat(HLENSES, 'latency') },
-  { field: 'speed', label: 'Steps', icon: 'list', format: (v) => String(Math.round(v)) },
+  { field: 'price', label: 'API cost/task', icon: 'tag', format: (v) => `$${v.toFixed(2)}` },
+  { field: 'latency', label: 'Time per task', icon: 'clock', format: lensFormat(HLENSES, 'latency') },
+  { field: 'speed', label: 'Steps per task', icon: 'list', format: (v) => String(Math.round(v)) },
 ]

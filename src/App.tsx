@@ -57,7 +57,7 @@ export default function App() {
         <div
           className="pages"
           role="tablist"
-          aria-label="Leaderboard"
+          aria-label="Compare models or coding harnesses"
           style={{ '--i': PAGES.indexOf(page) } as React.CSSProperties}
         >
           <span className="pages-pill" aria-hidden="true" />
@@ -69,21 +69,21 @@ export default function App() {
               className={`page-tab${page === p ? ' is-on' : ''}`}
               onClick={() => goPage(p)}
             >
-              {p === 'models' ? 'Models' : 'Harnesses'}
+              {p === 'models' ? 'Models' : 'Coding harnesses'}
             </button>
           ))}
         </div>
-        <div className="views" role="group" aria-label="View">
-          <button aria-pressed={view === 'tiers'} onClick={() => go(page, lensId, 'tiers')}>Tiers</button>
-          <button aria-pressed={view !== 'tiers'} onClick={() => go(page, lensId, 'cost')}>Score vs cost</button>
+        <div className="views" role="group" aria-label="Rankings and cost comparisons">
+          <button aria-pressed={view === 'tiers'} onClick={() => go(page, lensId, 'tiers')}>Tier rankings</button>
+          <button aria-pressed={view === 'cost'} onClick={() => go(page, lensId, 'cost')}>API cost</button>
+          <button aria-pressed={view === 'subscription'} onClick={() => go(page, lensId, 'subscription')}>Subscription cost</button>
         </div>
       </header>
       <div key={page} className="board-cross">
         {view === 'tiers' ? (
           <Leaderboard config={CONFIGS[page]} lensId={lensId} onLens={goLens} />
         ) : (
-          <CostView page={page} config={CONFIGS[page]} view={view}
-            onView={(mode) => go(page, lensId, mode)} />
+          <CostView page={page} config={CONFIGS[page]} view={view} />
         )}
       </div>
       <footer className="colophon">

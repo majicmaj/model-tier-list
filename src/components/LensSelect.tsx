@@ -48,7 +48,7 @@ function LensRow({
     <div
       className={`lens-row n${lenses.length}`}
       role="group"
-      aria-label="Metric lens"
+      aria-label="Rank by"
       style={{ '--i': i } as React.CSSProperties}
     >
       <span className="lens-pill" aria-hidden="true" />
@@ -113,7 +113,7 @@ export function LensSelect({
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >
-        <span>{lens.label}</span>
+        <span>Rank by · {lens.label}</span>
         <svg viewBox="0 0 12 12" aria-hidden="true">
           <path
             d="M2 4l4 4 4-4"
@@ -128,13 +128,13 @@ export function LensSelect({
       <Drawer.Root open={open} onOpenChange={setOpen}>
         <Drawer.Portal>
           <Drawer.Overlay className="drawer-veil" />
-          <Drawer.Content className="drawer-card" aria-label="Metric lens">
+          <Drawer.Content className="drawer-card" aria-label="Rank by">
             <div className="drawer-grip" aria-hidden="true" />
             <Drawer.Title className="sr-only">Metric</Drawer.Title>
             <Drawer.Description className="sr-only">
-              Pick a metric lens for the board.
+              Choose how to rank the entries.
             </Drawer.Description>
-            <div role="listbox" aria-label="Metric lens" className="drawer-opts">
+            <div role="listbox" aria-label="Rank by" className="drawer-opts">
               <LensOptions lenses={lenses} lens={lens} onPick={pick} />
             </div>
           </Drawer.Content>

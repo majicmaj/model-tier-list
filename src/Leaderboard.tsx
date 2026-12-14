@@ -105,7 +105,7 @@ export default function Leaderboard({
   return (
     <>
       <LensSelect lenses={lenses} lens={lens} onPick={pick} />
-      <p className="sr-only" role="status">
+      <p className="metric-summary" role="status">
         {lens.hint}
       </p>
 
@@ -148,7 +148,7 @@ export default function Leaderboard({
           <section className="tier tier-flat" aria-label={unrankedLabel}>
             <div className="tier-label tier-label-flat" data-tier="flat">
               <span className="tier-letter">–</span>
-              <span className="tier-range">No score</span>
+              <span className="tier-range">No data</span>
             </div>
             <div className="tiles">
               {unranked.map((m) => (

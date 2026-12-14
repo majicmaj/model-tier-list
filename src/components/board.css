@@ -26,14 +26,29 @@
   flex: none;
 }
 
-.tier-label { background: var(--rowwash); }
-.tier-label-S { background: var(--ink); color: var(--paper); }
+/* Keep rank color on the square so maker logos remain easy to scan. */
+.tier-label-S { --tone: #f43f5e; }
+.tier-label-A { --tone: #f97316; }
+.tier-label-B { --tone: #eab308; }
+.tier-label-C { --tone: #22c55e; }
+.tier-label-D { --tone: #14b8a6; }
+.tier-label-E { --tone: #3b82f6; }
+.tier-label-F { --tone: #a78bfa; }
+.tier-label:not(.tier-label-flat) {
+  background: color-mix(in srgb, var(--tone) 24%, var(--paper));
+  color: color-mix(in srgb, var(--tone) 31%, var(--ink));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 32%, transparent);
+}
+.tier-label.tier-label-S {
+  background: light-dark(#c9294a, #ff879c);
+  color: light-dark(white, #400018);
+}
 .tier-label-flat { border: 1px dashed var(--hair); color: var(--ink-soft); }
-.tier-range { opacity: .85; }
+
 
 .tier-letter {
   font-weight: 600;
-  font-size: 1.75rem;
+  font-size: 2rem;
   line-height: 1;
 }
 

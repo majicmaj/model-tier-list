@@ -41,9 +41,9 @@ function MetaRow({ model }: { model: Model }) {
   if (!model.reasoning && !model.openWeights && !model.releaseDate) return null
   return (
     <p className="tip-meta">
-      {model.reasoning && <span className="tag">reasoning</span>}
-      {model.openWeights && <span className="tag">open</span>}
-      {model.releaseDate && <span className="tip-rel">Rel. {model.releaseDate}</span>}
+      {model.reasoning && <span className="tag">Reasoning</span>}
+      {model.openWeights && <span className="tag">Open weights</span>}
+      {model.releaseDate && <span className="tip-rel">Released {model.releaseDate}</span>}
     </p>
   )
 }
@@ -116,12 +116,13 @@ export function Tooltip({
           <div>
             <dt>
               <Icon n="gap" />
-              Gap
+              {info.rank === 1 ? 'Lead over #2' : 'Gap to next rank'}
             </dt>
             <dd>{info.gap}</dd>
           </div>
         )}
         {facts.map((f) => {
+          if (info && f.field === lens.id) return null
           const v = model[f.field]
           return (
             <div key={f.field}>
@@ -134,7 +135,7 @@ export function Tooltip({
           )
         })}
       </dl>
-      {!info && <p className="tip-flat">No {lens.label.toLowerCase()} score this edition.</p>}
+      {!info && <p className="tip-flat">{lens.label} unavailable.</p>}
       {marks.length > 0 && (
         <p className="tip-marks">
           {marks.map((s) => (
