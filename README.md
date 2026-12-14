@@ -1,18 +1,7 @@
 # Model Tier List
 
-Artificial Analysis model and coding-harness data as tier boards. Lens chips
-re-cut the full board with one tap. Each data refresh prints a dated edition.
-
-## Score vs cost
-
-The benchmark view plots Artificial Analysis scores against USD per task on
-a logarithmic cost axis. Models use weighted Intelligence Index task cost.
-Harnesses use mean coding task cost. A missing cost appears as a dash.
-
-My subscription divides the monthly spend allocated to a setup by tasks
-completed with it that month. For a shared plan, split the fee across setups
-so it is counted once. Inputs stay in local storage for each board and slug.
-Artificial Analysis supplies the scores. It does not supply subscription rates.
+Choose Models or Coding tools, then rank by Best overall, Smartest,
+Fastest or Cheapest. Tap a tile for its scores and source.
 
 ## Run
 
@@ -34,23 +23,11 @@ page, reads records from the page payloads, downloads company logos to
 `public/logos`, and writes `src/data/snapshot.json` plus `src/data/agents.json`.
 Rebuild or reload to print the new edition.
 
-Lens sources per model:
-
-- Intelligence: AA Intelligence Index (higher wins)
-- Speed: median output tokens per second (higher wins)
-- Price: blended 3:1 USD per 1M tokens (lower wins)
-- Latency: median seconds to first chunk (lower wins)
-- Context: context window tokens (higher wins)
-- Cost/task: weighted USD per index task (lower wins)
-- Compound: 60% intelligence, 25% value, 15% speed (higher wins)
-
-Lens sources per harness run:
-
-- Score: AA agent index score (higher wins)
-- Cost: mean USD per task (lower wins)
-- Time: mean wall time per task (lower wins)
-- Steps: mean steps per task (lower wins)
-- Compound: 60% score, 25% cost, 15% time (higher wins)
+Smartest uses the Intelligence Index for models and the coding score for tools.
+Fastest uses output tokens per second for models and average task time for tools.
+Cheapest uses the weighted API cost per index task for models and the average
+API cost per coding task for tools. Subscription fees are excluded.
+Best overall weights quality at 60%, cost at 25% and speed at 15%.
 
 Tiers are score bands in steps of max / 7 with boundaries snapped to nearby score
 gaps, lettered S down from the best band. Trailing empty tiers drop. Models

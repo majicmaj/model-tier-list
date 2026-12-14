@@ -1,4 +1,3 @@
-import { CostView } from './components/CostView'
 import Leaderboard, { type BoardConfig } from './Leaderboard'
 import { useHashRoute } from './hooks/useHashRoute'
 import {
@@ -41,7 +40,7 @@ const CONFIGS: Record<Board, BoardConfig> = {
 }
 
 export default function App() {
-  const [{ page, lensId, view }, go] = useHashRoute()
+  const [{ page, lensId }, go] = useHashRoute()
 
   const { source, edition } = CONFIGS[page]
   const goPage = (p: Board) => {
@@ -52,12 +51,12 @@ export default function App() {
 
   return (
     <main className="page">
-      <h1 className="sr-only">Model and Harness Tier List</h1>
+      <h1 className="sr-only">AI tier list</h1>
       <header className="toolbar">
         <div
           className="pages"
           role="tablist"
-          aria-label="Compare models or coding harnesses"
+          aria-label="Compare models or coding tools"
           style={{ '--i': PAGES.indexOf(page) } as React.CSSProperties}
         >
           <span className="pages-pill" aria-hidden="true" />
@@ -69,23 +68,12 @@ export default function App() {
               className={`page-tab${page === p ? ' is-on' : ''}`}
               onClick={() => goPage(p)}
             >
-              {p === 'models' ? 'Models' : 'Coding harnesses'}
+              {p === 'models' ? 'Models' : 'Coding tools'}
             </button>
           ))}
         </div>
-        <div className="views" role="group" aria-label="Rankings and cost comparisons">
-          <button aria-pressed={view === 'tiers'} onClick={() => go(page, lensId, 'tiers')}>Tier rankings</button>
-          <button aria-pressed={view === 'cost'} onClick={() => go(page, lensId, 'cost')}>API cost</button>
-          <button aria-pressed={view === 'subscription'} onClick={() => go(page, lensId, 'subscription')}>Subscription cost</button>
-        </div>
       </header>
-      <div key={page} className="board-cross">
-        {view === 'tiers' ? (
-          <Leaderboard config={CONFIGS[page]} lensId={lensId} onLens={goLens} />
-        ) : (
-          <CostView page={page} config={CONFIGS[page]} view={view} />
-        )}
-      </div>
+      <Leaderboard key={page} config={CONFIGS[page]} lensId={lensId} onLens={goLens} />
       <footer className="colophon">
         <p>
           <a href={source} target="_blank" rel="noreferrer">

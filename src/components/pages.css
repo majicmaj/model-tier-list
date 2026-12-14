@@ -23,7 +23,7 @@
   transform: translateX(calc(var(--i) * 100%));
   transition: transform 250ms var(--ease);
 }
-.page-tab, .views button {
+.page-tab {
   min-height: 0;
   width: auto;
   font: 500 14px var(--vbg-font-sans);
@@ -33,25 +33,9 @@
   padding: 14px;
   border: 0;
 }
-.page-tab.is-on, .page-tab:hover, .views button:hover { color: var(--ink); }
-.views {
-  display: flex;
-  background: var(--rowwash);
-  padding: 3px;
-  border-radius: 8px;
-}
-.views button { padding: 6px 12px; font-size: 13px; border-radius: 6px; }
-.views [aria-pressed=true] {
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: 0 1px 3px #0002, 0 0 0 1px var(--hair);
-}
+.page-tab.is-on, .page-tab:hover { color: var(--ink); }
 @media (max-width: 720px) {
   .toolbar { flex-direction: column; align-items: stretch; border: 0; gap: 12px; }
   .pages { border-bottom: 1px solid var(--hair); }
-  .views button { flex: 1 0 auto; }
   .page-tab { padding: 14px 6px; font-size: 13px; }
-  .views button { padding: 9px 4px; font-size: 12px; }
 }
-.board-cross { animation: board-in 120ms var(--ease) both; }
-@keyframes board-in { from { opacity: 0; } }

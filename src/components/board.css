@@ -1,6 +1,7 @@
 .tier-board {
   --size: 108px;
   --space: 10px;
+  --grade: var(--size);
   position: relative;
   overflow: clip;
   overflow-anchor: none;
@@ -10,7 +11,7 @@
   inset: 0;
   pointer-events: none;
   overflow: clip;
-  clip-path: inset(0 calc(var(--gutter) - 4px) 0 calc(var(--gutter) + var(--size) + var(--space) - 4px));
+  clip-path: inset(0 calc(var(--gutter) - 4px) 0 calc(var(--gutter) + var(--grade) + var(--space) - 4px));
 }
 .shuffle .tile { position: absolute; }
 
@@ -35,8 +36,8 @@
   justify-content: center;
   text-align: center;
   gap: 6px;
-  width: var(--size);
-  height: var(--size);
+  width: var(--grade);
+  height: var(--grade);
   flex: none;
 }
 
@@ -58,7 +59,7 @@
 
 .tier-letter {
   font-weight: 600;
-  font-size: 2rem;
+  font-size: 2.25rem;
   line-height: 1;
 }
 
@@ -100,7 +101,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 13px 5px 9px;
+  padding: 14px 5px 9px;
   font-family: inherit;
   transition:
     background-color 120ms var(--ease),
@@ -164,7 +165,7 @@
   flex: none;
 }
 
-.tile-new, .tile-marks {
+.tile-new {
   position: absolute;
   top: 6px;
   pointer-events: none;
@@ -176,55 +177,8 @@
   font-size: 10px;
   font-weight: 600;
 }
-.tile-marks {
-  left: 6px;
-  display: flex;
-  gap: 2px;
-  color: light-dark(#935d00, #edc069);
-}
-.tile-mark {
-  display: grid;
-  place-items: center;
-  width: 13px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.tile-mark svg { width: 14px; height: 14px; }
-
-.tile-dot {
-  position: absolute;
-  left: 5px;
-  bottom: 5px;
-  z-index: 1;
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  border: 1.5px solid var(--ink-soft);
-  pointer-events: none;
-}
-
-.tile-delta {
-  position: absolute;
-  right: 5px;
-  bottom: 3px;
-  z-index: 1;
-  font-size: 0.5625rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.tile-delta.is-up {
-  color: var(--green-11);
-}
-
-.tile-delta.is-down {
-  color: var(--red-11);
-}
-
 .tile-name {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: -.015em;
   font-weight: 600;
   line-height: 1.2;
@@ -255,7 +209,7 @@
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
-.tile:has(.tile-sub) { gap: 2px; padding-top: 18px; }
+.tile:has(.tile-sub) { gap: 3px; padding-top: 16px; }
 .tile:has(.tile-sub) .metric { font-size: 13px; }
 @media (max-width: 640px) {
   .tier-board { --size: 100px; --space: 7px; }
@@ -274,6 +228,19 @@
     background: none;
     padding: 0;
   }
-  .tile-delta.is-up { color: var(--green-8); }
-  .tile-delta.is-down { color: var(--red-8); }
+}
+@media (max-width: 360px) {
+  .tier-board { --size: 92px; --grade: 76px; }
+  .tier-label { align-self: center; }
+  .tile-name { font-size: 12px; }
+  .tile:has(.tile-sub) { gap: 2px; padding-block: 13px 5px; }
+}
+
+.tile:not(:has(.tile-sub)) .tile-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }

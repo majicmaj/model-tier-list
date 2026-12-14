@@ -5,10 +5,8 @@ import {
   compoundStars,
   compoundValues,
   displayName,
-  gapNextCopy,
   isNew,
   multiEffortBases,
-  prevRanks,
   rank,
   type Company,
   type CompoundDef,
@@ -63,15 +61,6 @@ export default function Leaderboard({
     [blended, compound, entries],
   )
   const multi = useMemo(() => multiEffortBases(entries), [entries])
-  const moves = useMemo(() => {
-    const before = prevRanks(lens, compound, entries)
-    const out = new Map<string, number>()
-    for (const r of ranked) {
-      const was = before.get(r.model.slug)
-      if (was !== undefined && was !== r.rank) out.set(r.model.slug, was - r.rank)
-    }
-    return out
-  }, [lens, compound, entries, ranked])
   const { tip, tipEl, onHover, onLeave, onToggle, onTipEnter, onTipLeave } = useTip(lensId)
   const boardRef = useRef<HTMLDivElement>(null)
   const capture = useFlip(boardRef)
@@ -93,7 +82,6 @@ export default function Leaderboard({
     ? {
         value: lens.format(tipRow.value),
         rank: tipRow.rank,
-        gap: gapNextCopy(lens, ranked, tipRow),
       }
     : null
 
@@ -105,17 +93,12 @@ export default function Leaderboard({
   return (
     <>
       <LensSelect lenses={lenses} lens={lens} onPick={pick} />
-      <p className="metric-summary" role="status">
-        {lens.hint}
-      </p>
-
       <div ref={boardRef} className="tier-board">
         <div className="board">
           {rows.map((b) => (
             <section key={b.tier} className="tier" aria-label={`Tier ${b.tier}`}>
               <div className={`tier-label tier-label-${b.tier}`} data-tier={b.tier}>
                 <span className="tier-letter">{b.tier}</span>
-                <span className="tier-range">{b.label}</span>
               </div>
               {b.empty ? (
                 <div className="tiles" aria-hidden="true" />
@@ -125,11 +108,10 @@ export default function Leaderboard({
                     <Tile
                       key={r.model.slug}
                       model={r.model}
-                      metric={lens.format(r.value)}
+                      metric={lens.id === 'price' || lens.id === 'value' ? lens.format(r.value) + '/task' : undefined}
                       makers={makers}
                       fresh={isNew(edition, r.model.added)}
                       partial={partial.has(r.model.slug)}
-                      delta={moves.get(r.model.slug) ?? null}
                       display={displayName(r.model, multi)}
                       marks={stars.get(r.model.slug) ?? []}
                       tipOpen={tip?.slug === r.model.slug}
@@ -158,7 +140,6 @@ export default function Leaderboard({
                   makers={makers}
                   fresh={isNew(edition, m.added)}
                   partial={false}
-                  delta={null}
                   display={displayName(m, multi)}
                   marks={stars.get(m.slug) ?? []}
                   tipOpen={tip?.slug === m.slug}

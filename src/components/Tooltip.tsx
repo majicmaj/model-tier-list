@@ -6,7 +6,6 @@ import type { TipState } from '../hooks/useTip'
 export interface TileInfo {
   value: string
   rank: number
-  gap: string
 }
 
 function ComboHead({ model, makers }: { model: Model; makers: Record<string, Company> }) {
@@ -110,15 +109,6 @@ export function Tooltip({
               {lens.label}
             </dt>
             <dd>{info.value}</dd>
-          </div>
-        )}
-        {info && (
-          <div>
-            <dt>
-              <Icon n="gap" />
-              {info.rank === 1 ? 'Lead over #2' : 'Gap to next rank'}
-            </dt>
-            <dd>{info.gap}</dd>
           </div>
         )}
         {facts.map((f) => {

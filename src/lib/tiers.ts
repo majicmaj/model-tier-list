@@ -6,14 +6,13 @@ export type LensId =
   | 'speed'
   | 'price'
   | 'latency'
-  | 'context'
   | 'value'
   | 'compound'
 
 export interface Lens {
   id: LensId
   label: string
-  hint: string
+  choice: string
   higherBetter: boolean
   format: (v: number) => string
   /** Raw score for one entry; compound blends bypass this via a values map. */
@@ -84,23 +83,19 @@ export const isNew = (edition: string, added?: string | null): boolean => {
   return ms >= 0 && ms <= 7 * 86400000
 }
 
-const compact = (v: number): string => {
-  if (v >= 1_000_000) {
-    const m = v / 1_000_000
-    return `${Number.isInteger(m) ? m : m.toFixed(1)}M`
-  }
-  if (v >= 1_000) {
-    const k = v / 1_000
-    return `${Number.isInteger(k) ? k : k.toFixed(0)}K`
-  }
-  return String(Math.round(v))
-}
-
 export const LENSES: Lens[] = [
+  {
+    id: 'compound',
+    label: 'Overall score',
+    choice: 'Best overall',
+    higherBetter: true,
+    format: (v) => v.toFixed(1),
+    get: () => null,
+  },
   {
     id: 'intelligence',
     label: 'Intelligence',
-    hint: 'Artificial Analysis Intelligence Index · Higher is better',
+    choice: 'Smartest',
     higherBetter: true,
     format: (v) => v.toFixed(1),
     get: (m) => m.intelligence,
@@ -108,50 +103,18 @@ export const LENSES: Lens[] = [
   {
     id: 'speed',
     label: 'Output speed',
-    hint: 'Output tokens per second · Higher is better',
+    choice: 'Fastest',
     higherBetter: true,
     format: (v) => `${Math.round(v)} t/s`,
     get: (m) => m.speed,
   },
   {
-    id: 'price',
-    label: 'API $/1M tokens',
-    hint: '3 input tokens per output token · Lower is better',
-    higherBetter: false,
-    format: (v) => `$${v.toFixed(2)}`,
-    get: (m) => m.price,
-  },
-  {
-    id: 'latency',
-    label: 'Time to first token',
-    hint: 'Seconds to first token · Lower is better',
-    higherBetter: false,
-    format: (v) => `${v.toFixed(2)}s`,
-    get: (m) => m.latency,
-  },
-  {
-    id: 'context',
-    label: 'Context window',
-    hint: 'Maximum context in tokens · Higher is better',
-    higherBetter: true,
-    format: (v) => compact(v),
-    get: (m) => m.context,
-  },
-  {
     id: 'value',
     label: 'API cost/task',
-    hint: 'Weighted API cost per index task · Lower is better',
+    choice: 'Cheapest',
     higherBetter: false,
     format: (v) => `$${v.toFixed(2)}`,
     get: (m) => m.value,
-  },
-  {
-    id: 'compound',
-    label: 'Overall score',
-    hint: '60% intelligence · 25% API cost per task · 15% output speed',
-    higherBetter: true,
-    format: (v) => v.toFixed(1),
-    get: () => null,
   },
 ]
 
@@ -172,44 +135,36 @@ const duration = (s: number): string => {
  */
 export const HLENSES: Lens[] = [
   {
+    id: 'compound',
+    label: 'Overall score',
+    choice: 'Best overall',
+    higherBetter: true,
+    format: (v) => v.toFixed(1),
+    get: () => null,
+  },
+  {
     id: 'intelligence',
     label: 'Coding score',
-    hint: 'Coding benchmark score · Higher is better',
+    choice: 'Smartest',
     higherBetter: true,
     format: (v) => `${(v * 100).toFixed(1)}%`,
     get: (m) => m.intelligence,
   },
   {
-    id: 'price',
-    label: 'API cost/task',
-    hint: 'Average API cost per coding task · Lower is better',
-    higherBetter: false,
-    format: (v) => `$${v.toFixed(2)}`,
-    get: (m) => m.price,
-  },
-  {
     id: 'latency',
     label: 'Time per task',
-    hint: 'Average time per coding task · Lower is better',
+    choice: 'Fastest',
     higherBetter: false,
     format: (v) => duration(v),
     get: (m) => m.latency,
   },
   {
-    id: 'speed',
-    label: 'Steps per task',
-    hint: 'Average agent steps per coding task · Lower is better',
+    id: 'price',
+    label: 'API cost/task',
+    choice: 'Cheapest',
     higherBetter: false,
-    format: (v) => String(Math.round(v)),
-    get: (m) => m.speed,
-  },
-  {
-    id: 'compound',
-    label: 'Overall score',
-    hint: '60% coding score · 25% API cost per task · 15% task time',
-    higherBetter: true,
-    format: (v) => v.toFixed(1),
-    get: () => null,
+    format: (v) => `$${v.toFixed(2)}`,
+    get: (m) => m.price,
   },
 ]
 
@@ -221,7 +176,6 @@ const TO_HARNESS: Record<LensId, LensId> = {
   speed: 'latency',
   price: 'price',
   latency: 'latency',
-  context: 'compound',
   value: 'price',
   compound: 'compound',
 }
@@ -231,7 +185,6 @@ const TO_MODELS: Record<LensId, LensId> = {
   speed: 'compound',
   price: 'value',
   latency: 'speed',
-  context: 'context',
   value: 'value',
   compound: 'compound',
 }
@@ -247,13 +200,11 @@ export interface Ranked {
   model: Model
   value: number
   rank: number
-  gap: number
 }
 
 export interface Band {
   tier: Tier
   rows: Ranked[]
-  label: string
   empty: boolean
 }
 
@@ -270,14 +221,12 @@ export function rank(
     const [x, y] = [get(a)!, get(b)!]
     return lens.higherBetter ? y - x : x - y
   })
-  const best = scored.length ? get(scored[0])! : 0
   const ranked: Ranked[] = scored.map((model, i) => {
     const value = get(model)!
     return {
       model,
       value,
       rank: i + 1,
-      gap: lens.higherBetter ? best - value : value - best,
     }
   })
   const unranked = models.filter((m) => get(m) === null)
@@ -384,25 +333,6 @@ export function compoundPartial(def: CompoundDef, models: Model[]): Set<string> 
     if (def.parts.some((p) => m[p.field] === null)) out.add(m.slug)
   }
   return out
-}
-
-/**
- * Last edition rank per slug for this lens, over entries held in both
- * editions. Fresh entries have no move; removed entries do not count.
- */
-export function prevRanks(lens: Lens, def: CompoundDef, models: Model[]): Map<string, number> {
-  const held = models.filter((m) => m.prev)
-  const then = held.map((m) => ({ ...m, ...m.prev }))
-  const { ranked } =
-    lens.id === 'compound'
-      ? rank(lens, then, compoundValues(def, then))
-      : rank(lens, then)
-  return new Map(ranked.map((r) => [r.model.slug, r.rank]))
-}
-
-/** Signed move copy: positive climbs read ▲n, drops read ▼n. */
-export function deltaCopy(delta: number): string {
-  return `${delta > 0 ? '▲' : '▼'}${Math.abs(delta)}`
 }
 
 /** First tokens that restate the maker logo, per company key. */
@@ -600,52 +530,17 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
     if (log) return lens.higherBetter ? Math.log10(v) : -Math.log10(v)
     return lens.higherBetter ? v : -v
   }
-  const inv = (s: number): number => {
-    if (log) return lens.higherBetter ? 10 ** s : 10 ** -s
-    return lens.higherBetter ? s : -s
-  }
   const ts = vals.map(t)
   const top = Math.max(...ts)
   const w = niceStep(Math.max(...ts.map((s) => Math.abs(s))) / TIERS.length)
   const bounds = snapBounds(ts, top, w)
   const { rowsByTier, last } = assignTiers(ranked, t, bounds)
 
-  const fmt = lens.format
-  const labels = TIERS.map((_, j) => {
-    const isLast = j === last || j === TIERS.length - 1
-    if (lens.higherBetter) {
-      const upper = j === 0 ? top : bounds[j - 1]
-      if (isLast && j > 0) return `≤ ${fmt(inv(upper))}`
-      return `${fmt(inv(upper))} – ${fmt(inv(bounds[j]))}`
-    }
-    const lower = j === 0 ? top : bounds[j - 1]
-    if (isLast && j > 0) return `≥ ${fmt(inv(lower))}`
-    return `${fmt(inv(lower))} – ${fmt(inv(bounds[j]))}`
-  })
   return TIERS.slice(0, last + 1).map((tier, j) => ({
     tier,
     rows: rowsByTier[j],
-    label: labels[j],
     empty: rowsByTier[j].length === 0,
   }))
-}
-
-/**
- * Gap to the next better row. The leader reads its margin over #2, the rest
- * read their gap to the row above. Lone boards read a dash.
- */
-export function gapNextCopy(lens: Lens, ranked: Ranked[], row: Ranked): string {
-  if (ranked.length < 2) return '—'
-  const pad = (n: number): string => `#${String(n).padStart(2, '0')}`
-  if (row.rank === 1) {
-    const d = Math.abs(row.value - ranked[1].value)
-    return lens.higherBetter ? `+${lens.format(d)} · ${pad(2)}` : `−${lens.format(d)} · ${pad(2)}`
-  }
-  const above = ranked[row.rank - 2]
-  const d = Math.abs(row.value - above.value)
-  return lens.higherBetter
-    ? `−${lens.format(d)} · ${pad(row.rank - 1)}`
-    : `+${lens.format(d)} · ${pad(row.rank - 1)}`
 }
 
 export type LensField = Exclude<LensId, 'compound'>

@@ -106,14 +106,8 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .board-cross {
-    animation-duration: 1ms;
-    animation-delay: 0ms;
-  }
-
   .tip,
   .tile,
-  .lens-btn,
   .lens-chip,
   .page-tab {
     transition-duration: 1ms;
