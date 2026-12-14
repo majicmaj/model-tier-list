@@ -1,3 +1,4 @@
+import { CostView } from './components/CostView'
 import Leaderboard, { type BoardConfig } from './Leaderboard'
 import { useHashRoute } from './hooks/useHashRoute'
 import {
@@ -40,8 +41,9 @@ const CONFIGS: Record<Board, BoardConfig> = {
 }
 
 export default function App() {
-  const [{ page, lensId }, go] = useHashRoute()
+  const [{ page, lensId, view }, go] = useHashRoute()
 
+  const { source, edition } = CONFIGS[page]
   const goPage = (p: Board) => {
     if (p === page) return
     go(p, twinLens(lensId, p))
@@ -51,28 +53,47 @@ export default function App() {
   return (
     <main className="page">
       <h1 className="sr-only">Model and Harness Tier List</h1>
-      <div
-        className="pages"
-        role="tablist"
-        aria-label="Leaderboard"
-        style={{ '--i': PAGES.indexOf(page) } as React.CSSProperties}
-      >
-        <span className="pages-pill" aria-hidden="true" />
-        {PAGES.map((p) => (
-          <button
-            key={p}
-            role="tab"
-            aria-selected={page === p}
-            className={`page-tab${page === p ? ' is-on' : ''}`}
-            onClick={() => goPage(p)}
-          >
-            {p === 'models' ? 'Models' : 'Harnesses'}
-          </button>
-        ))}
-      </div>
+      <header className="toolbar">
+        <div
+          className="pages"
+          role="tablist"
+          aria-label="Leaderboard"
+          style={{ '--i': PAGES.indexOf(page) } as React.CSSProperties}
+        >
+          <span className="pages-pill" aria-hidden="true" />
+          {PAGES.map((p) => (
+            <button
+              key={p}
+              role="tab"
+              aria-selected={page === p}
+              className={`page-tab${page === p ? ' is-on' : ''}`}
+              onClick={() => goPage(p)}
+            >
+              {p === 'models' ? 'Models' : 'Harnesses'}
+            </button>
+          ))}
+        </div>
+        <div className="views" role="group" aria-label="View">
+          <button aria-pressed={view === 'tiers'} onClick={() => go(page, lensId, 'tiers')}>Tiers</button>
+          <button aria-pressed={view !== 'tiers'} onClick={() => go(page, lensId, 'cost')}>Score vs cost</button>
+        </div>
+      </header>
       <div key={page} className="board-cross">
-        <Leaderboard config={CONFIGS[page]} lensId={lensId} onLens={goLens} />
+        {view === 'tiers' ? (
+          <Leaderboard config={CONFIGS[page]} lensId={lensId} onLens={goLens} />
+        ) : (
+          <CostView page={page} config={CONFIGS[page]} view={view}
+            onView={(mode) => go(page, lensId, mode)} />
+        )}
       </div>
+      <footer className="colophon">
+        <p>
+          <a href={source} target="_blank" rel="noreferrer">
+            Artificial Analysis
+          </a>{' '}
+          · Updated {edition}
+        </p>
+      </footer>
     </main>
   )
 }

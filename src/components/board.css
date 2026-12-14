@@ -1,14 +1,14 @@
 /* Tier rows: label cell plus tile field. */
 .board {
   margin-top: 6px;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--hair);
 }
 
 .tier {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 4px var(--gutter);
+  padding: 10px var(--gutter);
   border-bottom: 1px solid var(--hair);
 }
 
@@ -21,29 +21,17 @@
   justify-content: center;
   text-align: center;
   gap: 2px;
-  width: 88px;
-  height: 88px;
+  width: 108px;
+  height: 108px;
   flex: none;
 }
 
-.tier-label-S { background: var(--red-9); color: #fff; }
-.tier-label-A { background: var(--orange-10); color: #fff; }
-.tier-label-B { background: var(--amber-11); color: #fff; }
-.tier-label-C { background: var(--green-9); color: #fff; }
-.tier-label-D { background: var(--teal-9); color: #fff; }
-.tier-label-E { background: var(--blue-9); color: #fff; }
-.tier-label-F { background: var(--gray-9); color: #fff; }
-.tier-label-flat {
-  background: transparent;
-  border: 1px dashed var(--gray-7);
-  color: var(--ink-soft);
-}
-
-.tier-label .tier-range { color: rgba(255, 255, 255, 0.85); }
-.tier-label-flat .tier-range { color: var(--ink-soft); }
+.tier-label { background: var(--rowwash); }
+.tier-label-S { background: var(--ink); color: var(--paper); }
+.tier-label-flat { border: 1px dashed var(--hair); color: var(--ink-soft); }
+.tier-range { opacity: .85; }
 
 .tier-letter {
-  font-family: 'Barlow Condensed', 'Barlow', sans-serif;
   font-weight: 600;
   font-size: 1.75rem;
   line-height: 1;
@@ -58,7 +46,11 @@
 .tiles {
   display: flex;
   flex: 1;
-  flex-wrap: wrap;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+  margin: -4px;
   gap: 8px;
   align-items: center;
 }
@@ -69,9 +61,9 @@
   position: relative;
   flex: 0 0 auto;
   touch-action: manipulation;
-  width: 88px;
-  height: 88px;
-  border: 1px solid var(--gray-7);
+  width: 108px;
+  height: 108px;
+  border: 1px solid var(--hair);
   border-radius: 10px;
   background: var(--card);
   cursor: pointer;
@@ -80,7 +72,8 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 6px;
+  padding: 17px 5px 10px;
+  font-family: inherit;
   transition:
     background-color 120ms var(--ease),
     border-color 120ms var(--ease),
@@ -244,7 +237,7 @@
 }
 
 .tile-sub {
-  font-size: 0.5625rem;
+  font-size: 0.65rem;
   font-weight: 500;
   line-height: 1.2;
   text-align: center;
@@ -254,53 +247,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* Narrow board: tier strips, roomier tiles. */
+
+.metric {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 640px) {
-  .tier {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-
-  .tier-label {
-    width: auto;
-    height: 28px;
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 0 10px;
-    border-radius: 6px;
-  }
-
-  .tier-letter {
-    font-size: 1.125rem;
-  }
-
-  .tier-range {
-    display: none;
-  }
-
-  .tier-label-flat .tier-range {
-    display: block;
-  }
-
-  .tile {
-    width: 80px;
-    height: 68px;
-    gap: 2px;
-  }
-
-  .tile-name {
-    font-size: 0.625rem;
-  }
-
-  .tile-sub {
-    font-size: 0.5rem;
-  }
-
-  .logo,
-  .logo-miss {
-    width: 22px;
-    height: 22px;
-  }
+  .tier { gap: 7px; padding-block: 7px; }
+  .tier-label, .tile { width: 100px; height: 100px; }
+  .tile { gap: 2px; }
+}
+@media (prefers-color-scheme: dark) {
+  .logo, .mark { background: white; border-radius: 5px; padding: 2px; }
+  .tile-delta.is-up { color: var(--green-8); }
+  .tile-delta.is-down { color: var(--red-8); }
 }

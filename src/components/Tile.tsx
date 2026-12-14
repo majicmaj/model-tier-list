@@ -69,6 +69,7 @@ function Corners({
 }
 
 export function Tile({
+  metric,
   model,
   makers,
   fresh,
@@ -88,6 +89,7 @@ export function Tile({
   delta: number | null
   display: DisplayName
   marks: StarMark[]
+  metric?: string
   tipOpen: boolean
   onHover: (slug: string, anchor: HTMLElement) => void
   onLeave: () => void
@@ -100,7 +102,7 @@ export function Tile({
       type="button"
       data-slug={model.slug}
       className={`tile${tipOpen ? ' is-open' : ''}`}
-      aria-label={label}
+      aria-label={metric ? [label, metric].join(', ') : label}
       aria-describedby={tipOpen ? `tip-${model.slug}` : undefined}
       onMouseEnter={(e) => onHover(model.slug, e.currentTarget)}
       onMouseLeave={onLeave}
@@ -133,6 +135,7 @@ export function Tile({
           {display.secondary}
         </span>
       )}
+      {metric && <span className="metric">{metric}</span>}
     </button>
   )
 }

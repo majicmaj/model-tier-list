@@ -1,0 +1,138 @@
+.cost {
+  margin: 24px var(--gutter);
+  font-size: 14px;
+}
+.cost h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.04em; }
+.cost p { color: var(--ink-soft); margin: 6px 0 20px; font-size: 13px; }
+.pair, .inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.pair > div { display: grid; grid-template-rows: 1fr auto; border-top: 2px solid var(--series); padding-block: 12px; }
+[data-slot="0"] { --series: var(--ink); }
+[data-slot="1"] { --series: light-dark(#d44d12, #ff8954); }
+.setup, .cost input {
+  width: 100%;
+  border: 1px solid var(--vbg-border-default);
+  border-radius: 6px;
+  padding: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 14px var(--vbg-font-sans);
+  text-overflow: ellipsis;
+}
+.inputs label, .reading { color: var(--ink-soft); font-size: 13px; margin-top: 10px; }
+.inputs input { margin-top: 4px; }
+.reading strong { color: var(--series); font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
+.chart { margin: 16px 0 28px; color: var(--ink-soft); font-size: 12px; text-align: right; }
+.chart figcaption { text-align: left; }
+.plot { position: relative; margin: 18px 32px 38px 54px; height: clamp(240px, 40vh, 440px); }
+.grid-y, .grid-x { position: absolute; line-height: 1; }
+.grid-y {
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--hair);
+  text-align: left;
+  text-indent: -52px;
+  line-height: 0;
+}
+.grid-x {
+  bottom: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--hair);
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  line-height: 0;
+}
+.grid-x span { transform: translateY(18px); }
+.point { position: absolute; bottom: 0; left: 0; pointer-events: none; }
+.point:not([data-slot="-1"]) {
+  border-top: 1px dashed var(--series);
+  border-right: 1px dashed var(--series);
+  z-index: 1;
+}
+.point button {
+  position: absolute;
+  padding: 0;
+  min-height: 0;
+  max-width: none;
+  top: -11px;
+  right: -11px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  display: grid;
+  place-content: center;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.point button::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--series, var(--vbg-gray-600));
+  border: 2px solid var(--paper);
+}
+.point[data-slot="-1"] button::before { width: 8px; height: 8px; border-width: 1px; }
+.point[data-slot="1"] button::before { border-radius: 3px; }
+.point button span {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  width: max-content;
+  max-width: min(42vw, 360px);
+  padding: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  font: 500 12px var(--vbg-font-sans);
+}
+.point:focus-within, .point:hover { z-index: 3; }
+.point button:is(:hover, :focus) span { display: block; }
+.cost table { border-collapse: collapse; width: 100%; text-align: right; }
+.cost th, .cost td { border-bottom: 1px solid var(--hair); padding: 10px 0 10px 14px; }
+.cost th { font-weight: 500; color: var(--ink-soft); }
+.cost tr > :first-child { text-align: left; padding-left: 0; }
+.cost tr { color: var(--series, var(--ink)); }
+.cost td button { color: inherit; font: inherit; text-align: left; background: none; border: none; padding: 0; cursor: pointer; }
+.cost td button:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .cost { font-size: 12px; }
+  .cost h2 { font-size: 21px; }
+  .inputs { grid-template-columns: 1fr; gap: 0; }
+  .inputs input, .cost select { font-size: 16px; }
+  .reading strong { display: block; }
+  .chart { font-size: 10px; }
+  .plot { margin-inline: 40px 22px; }
+  .grid-y { text-indent: -40px; }
+}
+
+.setup {
+  position: relative;
+  padding-right: 24px;
+  overflow-wrap: anywhere;
+}
+.setup::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 5px);
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.setup select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.setup:focus-within { outline: 2px solid var(--action); }
+.point button:hover { background: transparent; }

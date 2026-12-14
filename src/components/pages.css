@@ -1,57 +1,54 @@
-/* Page switch: one segmented control above the lens chips. */
+.toolbar, .cost-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.toolbar {
+  margin: 0 var(--gutter) 16px;
+  border-bottom: 1px solid var(--hair);
+}
 .pages {
   position: relative;
-  display: inline-grid;
+  display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--gray-7);
-  border-radius: 999px;
-  padding: 2px;
-  gap: 2px;
-  margin: 0 var(--gutter) 10px;
 }
-
 .pages-pill {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 2px;
-  width: calc((100% - 6px) / 2);
+  bottom: -1px;
+  width: 50%;
+  height: 2px;
   background: var(--ink);
-  border-radius: 999px;
-  transform: translateX(calc(var(--i, 0) * (100% + 2px)));
+  transform: translateX(calc(var(--i) * 100%));
   transition: transform 250ms var(--ease);
 }
-
-.page-tab {
-  appearance: none;
-  position: relative;
-  z-index: 1;
-  border: 0;
-  width: 100%;
+.page-tab, .views button {
+  min-height: 0;
+  width: auto;
+  font: 500 14px var(--vbg-font-sans);
   background: transparent;
-  color: var(--ink);
-  border-radius: 999px;
-  text-align: center;
-  padding: 5px 16px;
-  font: inherit;
-  font-weight: 600;
-  font-size: 0.875rem;
+  color: var(--ink-soft);
   cursor: pointer;
-  touch-action: manipulation;
-  transition: color 150ms var(--ease);
+  padding: 14px;
+  border: 0;
 }
-
-.page-tab.is-on {
-  background: transparent;
-  color: var(--gray-1);
+.page-tab.is-on, .page-tab:hover, .views button:hover { color: var(--ink); }
+.views {
+  display: flex;
+  background: var(--rowwash);
+  padding: 3px;
+  border-radius: 8px;
 }
-/* Page switch crossfade; the board remounts under it. */
-.board-cross {
-  animation: board-in 120ms var(--ease) both;
+.views button { padding: 6px 12px; font-size: 13px; border-radius: 6px; }
+.views [aria-pressed=true] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0002, 0 0 0 1px var(--hair);
 }
-
-@keyframes board-in {
-  from {
-    opacity: 0;
-  }
+@media (max-width: 640px) {
+  .page-tab { padding: 14px 6px; font-size: 13px; }
+  .views button { padding: 7px 9px; font-size: 12px; }
 }
+.board-cross { animation: board-in 120ms var(--ease) both; }
+@keyframes board-in { from { opacity: 0; } }

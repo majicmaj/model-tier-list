@@ -3,7 +3,7 @@
   position: fixed;
   z-index: 30;
   width: 248px;
-  background: var(--ink);
+  background: #171717;
   color: var(--gray-1);
   border-radius: 10px;
   padding: 12px 14px;

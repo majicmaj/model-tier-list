@@ -7,49 +7,20 @@
 @import '@radix-ui/colors/blue.css';
 
 @font-face {
-  font-family: 'Barlow';
-  src: url('/fonts/barlow-400.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow';
-  src: url('/fonts/barlow-500.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow';
-  src: url('/fonts/barlow-600.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow';
-  src: url('/fonts/barlow-700.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/barlowcondensed-500.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/barlowcondensed-600.woff2') format('woff2');
-  font-weight: 600;
+  font-family: Geist;
+  src: url('/fonts/geist.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
-  --paper: var(--gray-1);
-  --card: #ffffff;
-  --ink: var(--gray-12);
-  --ink-soft: var(--gray-11);
-  --hair: var(--gray-6);
-  --rowwash: var(--gray-3);
+  --vbg-control-height: 32px;
+  --paper: var(--vbg-surface-primary);
+  --card: var(--paper);
+  --ink: var(--vbg-text-primary);
+  --ink-soft: var(--vbg-text-secondary);
+  --hair: var(--vbg-border-subtle);
+  --rowwash: var(--vbg-gray-100);
   --action: var(--blue-11);
   --action-deep: var(--blue-12);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -67,7 +38,8 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Barlow', system-ui, sans-serif;
+  font-family: var(--vbg-font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -111,7 +83,7 @@ a {
 /* Colophon. */
 .colophon {
   margin: 20px var(--gutter) 0;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--hair);
   padding-top: 8px;
   font-size: 0.75rem;
   color: var(--ink-soft);

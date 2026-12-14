@@ -44,7 +44,7 @@ export default function Leaderboard({
   lensId: LensId
   onLens: (id: LensId) => void
 }) {
-  const { entries, makers, lenses, compound, facts, unrankedLabel, edition, source } =
+  const { entries, makers, lenses, compound, facts, unrankedLabel, edition } =
     config
   const lens = lenses.find((l) => l.id === lensId) ?? lenses[0]
   const blended = lens.id === 'compound'
@@ -125,6 +125,7 @@ export default function Leaderboard({
                     <Tile
                       key={r.model.slug}
                       model={r.model}
+                      metric={lens.format(r.value)}
                       makers={makers}
                       fresh={isNew(edition, r.model.added)}
                       partial={partial.has(r.model.slug)}
@@ -186,16 +187,6 @@ export default function Leaderboard({
           onTipLeave={onTipLeave}
         />
       )}
-
-      <footer className="colophon">
-        <p>
-          Data:{' '}
-          <a href={source} target="_blank" rel="noreferrer">
-            Artificial Analysis
-          </a>{' '}
-          · Updated {edition}
-        </p>
-      </footer>
     </>
   )
 }

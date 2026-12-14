@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { HLENSES, LENSES, type Board, type LensId } from '../lib/tiers'
 
+export type View = 'tiers' | 'cost' | 'subscription'
+
 export interface Route {
+  view: View
   page: Board
   lensId: LensId
 }
@@ -24,14 +27,16 @@ function parseHash(): Route {
   const want = (m?.[1] ?? 'compound') as LensId
   const lenses = page === 'harnesses' ? HLENSES : LENSES
   const lensId = LENS_IDS.includes(want) && lenses.some((l) => l.id === want) ? want : 'compound'
-  return { page, lensId }
+  const mode = new URLSearchParams(h.split('?')[1]).get('view')
+  const view = mode === 'cost' || mode === 'subscription' ? mode : 'tiers'
+  return { page, lensId, view }
 }
 
-function hashFor(page: Board, lensId: LensId): string {
-  return `#/${page === 'harnesses' ? 'harnesses' : ''}?l=${lensId}`
+function hashFor(page: Board, lensId: LensId, view: View): string {
+  return `#/${page === 'harnesses' ? 'harnesses' : ''}?l=${lensId}${view === 'tiers' ? '' : '&view=' + view}`
 }
 
-export function useHashRoute(): [Route, (page: Board, lensId: LensId) => void] {
+export function useHashRoute(): [Route, (page: Board, lensId: LensId, view?: View) => void] {
   const [route, setRoute] = useState<Route>(parseHash)
 
   useEffect(() => {
@@ -40,10 +45,10 @@ export function useHashRoute(): [Route, (page: Board, lensId: LensId) => void] {
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
 
-  const go = (page: Board, lensId: LensId) => {
-    const next = hashFor(page, lensId)
+  const go = (page: Board, lensId: LensId, view = route.view) => {
+    const next = hashFor(page, lensId, view)
     if (window.location.hash === next) {
-      setRoute({ page, lensId })
+      setRoute({ page, lensId, view })
       return
     }
     window.location.hash = next

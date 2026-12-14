@@ -3,6 +3,17 @@
 Artificial Analysis model and coding-harness data as tier boards. Lens chips
 re-cut the full board with one tap. Each data refresh prints a dated edition.
 
+## Score vs cost
+
+The benchmark view plots Artificial Analysis scores against USD per task on
+a logarithmic cost axis. Models use weighted Intelligence Index task cost.
+Harnesses use mean coding task cost. A missing cost appears as a dash.
+
+My subscription divides the monthly spend allocated to a setup by tasks
+completed with it that month. For a shared plan, split the fee across setups
+so it is counted once. Inputs stay in local storage for each board and slug.
+Artificial Analysis supplies the scores. It does not supply subscription rates.
+
 ## Run
 
 ```sh
@@ -30,7 +41,7 @@ Lens sources per model:
 - Price: blended 3:1 USD per 1M tokens (lower wins)
 - Latency: median seconds to first chunk (lower wins)
 - Context: context window tokens (higher wins)
-- Value: weighted USD per index task (lower wins)
+- Cost/task: weighted USD per index task (lower wins)
 - Compound: 60% intelligence, 25% value, 15% speed (higher wins)
 
 Lens sources per harness run:

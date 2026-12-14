@@ -2,7 +2,7 @@
 .lens-field {
   position: relative;
   display: inline-block;
-  margin: 0 var(--gutter);
+  margin: 0 var(--gutter) 8px;
   z-index: 20;
 }
 
@@ -11,10 +11,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--gray-7);
+  border: 1px solid var(--hair);
   background: var(--card);
   color: var(--ink);
-  border-radius: 999px;
+  border-radius: 6px;
   padding: 7px 16px;
   font: inherit;
   font-weight: 600;
@@ -43,8 +43,8 @@
   display: grid;
   gap: 4px;
   justify-content: start;
-  border: 1px solid var(--gray-7);
-  border-radius: 999px;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
   padding: 2px;
   margin: 0 var(--gutter) 10px;
   width: fit-content;
@@ -65,7 +65,7 @@
   bottom: 2px;
   left: 2px;
   background: var(--ink);
-  border-radius: 999px;
+  border-radius: 6px;
   transition: transform 250ms var(--ease);
 }
 
@@ -86,8 +86,8 @@
   border: 0;
   background: transparent;
   color: var(--ink);
-  border-radius: 999px;
-  padding: 5px 12px;
+  border-radius: 6px;
+  padding: 7px 12px;
   font: inherit;
   font-weight: 600;
   font-size: 0.8125rem;
@@ -98,7 +98,7 @@
 }
 
 .lens-chip.is-on {
-  color: var(--gray-1);
+  color: var(--paper);
 }
 
 @media (max-width: 900px) {
@@ -130,7 +130,7 @@
 }
 
 .lens-opt.is-on {
-  background: var(--blue-3);
+  background: var(--rowwash);
 }
 
 .lens-opt-label {
@@ -168,8 +168,8 @@
 .drawer-grip {
   width: 40px;
   height: 4px;
-  border-radius: 999px;
-  background: var(--gray-7);
+  border-radius: 6px;
+  background: var(--hair);
   margin: 4px auto 8px;
 }
 

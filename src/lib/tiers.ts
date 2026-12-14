@@ -139,7 +139,7 @@ export const LENSES: Lens[] = [
   },
   {
     id: 'value',
-    label: 'Value',
+    label: 'Cost/task',
     hint: '$/task ↓',
     higherBetter: false,
     format: (v) => `$${v.toFixed(2)}`,
@@ -181,7 +181,7 @@ export const HLENSES: Lens[] = [
   },
   {
     id: 'price',
-    label: 'Cost',
+    label: 'Cost/task',
     hint: '$/task ↓',
     higherBetter: false,
     format: (v) => `$${v.toFixed(2)}`,
@@ -677,7 +677,7 @@ export const HARNESS_FACTS: FactDef[] = [
     icon: 'metric',
     format: (v) => `${(v * 100).toFixed(1)}%`,
   },
-  { field: 'price', label: 'Cost', icon: 'tag', format: (v) => `$${v.toFixed(2)}` },
+  { field: 'price', label: 'Cost/task', icon: 'tag', format: (v) => `$${v.toFixed(2)}` },
   { field: 'latency', label: 'Time', icon: 'clock', format: lensFormat(HLENSES, 'latency') },
   { field: 'speed', label: 'Steps', icon: 'list', format: (v) => String(Math.round(v)) },
 ]
