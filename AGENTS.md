@@ -35,8 +35,8 @@ If a task conflicts with a rule, stop and ask. Never bend a rule in silence.
 
 ## Data rules
 
-- Source is Artificial Analysis only: models page and coding-agents page.
-- `node scripts/fetch-aa.mjs && node scripts/fetch-agents.mjs` refreshes data.
+- Source is Artificial Analysis only: models, coding-agents and chatbot plans pages.
+- `node scripts/fetch-aa.mjs && node scripts/fetch-agents.mjs && node scripts/fetch-plans.mjs` refreshes data.
 - Never hand-edit `src/data/*.json`. Fix the fetch script instead.
 - Keep `added` dates true. NEW badge means first seen within 7 days.
 - Daily job touches data files only. It never force-pushes and never edits code.

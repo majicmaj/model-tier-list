@@ -88,7 +88,7 @@ export function Tooltip({
       {model.modelMakers ? (
         <ComboHead model={model} makers={makers} />
       ) : (
-        <p className="tip-co">{co?.name || 'Unknown maker'}</p>
+        <p className="tip-co">{model.plan ? model.modelLabel || co?.name : co?.name || 'Unknown maker'}</p>
       )}
       <dl className="tip-grid">
         {info && (
@@ -136,6 +136,7 @@ export function Tooltip({
           ))}
         </p>
       )}
+      {model.plan && <p className="tip-co">{model.plan.benefits.join(' · ')}</p>}
       <MetaRow model={model} />
       <a className="tip-link" href={model.url} target="_blank" rel="noreferrer">
         Open on Artificial Analysis

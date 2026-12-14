@@ -8,6 +8,7 @@ if (process.argv.includes('--refresh')) {
   run('node', 'scripts/refresh-baseline.mjs', 'restore')
   run('node', 'scripts/fetch-aa.mjs')
   run('node', 'scripts/fetch-agents.mjs')
+  run('node', 'scripts/fetch-plans.mjs')
 }
 
 run('node', 'scripts/check-quality.mjs')

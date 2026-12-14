@@ -3,6 +3,13 @@
 Choose Models or Coding tools, then rank by Best overall, Smartest,
 Fastest or Cheapest. Tap a tile for its scores and source.
 
+The Plans tab shows AA chatbot subscriptions. Best value ranks paid plans by
+Intelligence Index divided by monthly USD. Each tier halves the previous
+cutoff. Usage caps and discounts are outside this comparison. Free ranks
+zero-price plans by intelligence. Smartest and Features include every plan,
+using the Intelligence Index and AA feature score respectively. Missing scores
+stay unranked. Monthly prices use the plan variants AA lists.
+
 ## Run
 
 ```sh
@@ -18,9 +25,9 @@ Open http://localhost:5173/ in a browser.
 pnpm fetch
 ```
 
-The script pulls the Artificial Analysis models page and the coding-agents
-page, reads records from the page payloads, downloads company logos to
-`public/logos`, and writes `src/data/snapshot.json` plus `src/data/agents.json`.
+The script pulls the Artificial Analysis models, coding agents and chatbot plans
+pages, reads records from the page payloads, downloads company logos to
+`public/logos`, and writes `src/data/snapshot.json`, `src/data/agents.json` and `src/data/plans.json`.
 Rebuild or reload to print the new edition.
 
 Smartest uses the Intelligence Index for models and the coding score for tools.
@@ -57,7 +64,7 @@ its URL as the scheduler's `DEPLOY_HOOK_URL` secret. Deploy the scheduler
 with `npx --yes wrangler@4.165.0 deploy --config automation/wrangler.jsonc`.
 
 The build starts from the last published snapshots, preserving first-seen
-dates and previous scores. It fetches both boards and their logos, runs the
+dates and previous scores. It fetches all three boards and their logos, runs the
 normal build checks, and publishes them together. A failed build leaves the
 live site in place. The scheduled job does not write to GitHub.
 

@@ -8,11 +8,16 @@ export type LensId =
   | 'latency'
   | 'value'
   | 'compound'
+  | 'deal'
+  | 'features'
+  | 'free'
 
 export interface Lens {
   id: LensId
   label: string
   choice: string
+  hint?: string
+  include?: (model: Model) => boolean
   higherBetter: boolean
   format: (v: number) => string
   /** Raw score for one entry; compound blends bypass this via a values map. */
@@ -29,6 +34,7 @@ export interface PrevScores {
 }
 
 export interface Model {
+  plan?: { features: number | null; benefits: string[] }
   slug: string
   name: string
   shortName: string
@@ -168,29 +174,14 @@ export const HLENSES: Lens[] = [
   },
 ]
 
-export type Board = 'models' | 'harnesses'
+export type Board = 'models' | 'harnesses' | 'plans'
 
-/** Same-meaning lens on the other board; Speed (t/s) pairs with Time. */
-const TO_HARNESS: Record<LensId, LensId> = {
-  intelligence: 'intelligence',
-  speed: 'latency',
-  price: 'price',
-  latency: 'latency',
-  value: 'price',
-  compound: 'compound',
-}
-
-const TO_MODELS: Record<LensId, LensId> = {
-  intelligence: 'intelligence',
-  speed: 'compound',
-  price: 'value',
-  latency: 'speed',
-  value: 'value',
-  compound: 'compound',
-}
-
-export function twinLens(lensId: LensId, page: Board): LensId {
-  return page === 'harnesses' ? TO_HARNESS[lensId] : TO_MODELS[lensId]
+export function twinLens(id: LensId, page: Board): LensId {
+  if (page === 'plans') return 'deal'
+  if (id === 'intelligence') return id
+  if (id === 'speed' || id === 'latency') return page === 'models' ? 'speed' : 'latency'
+  if (id === 'value' || id === 'price') return page === 'models' ? 'value' : 'price'
+  return 'compound'
 }
 
 export const TIERS = ['S', 'A', 'B', 'C', 'D', 'E', 'F'] as const
@@ -389,6 +380,7 @@ export interface DisplayName {
  * shows only when the board holds two or more efforts for that base.
  */
 export function displayName(model: Model, multiEffort: Set<string>): DisplayName {
+  if (model.plan) return { primary: model.name, secondary: null }
   const label = model.modelMakers ? model.modelLabel || model.shortName : model.shortName
   const { base, effort } = splitEffort(label)
   const company = model.modelMakers ? model.modelMakers[0] : model.company
@@ -525,7 +517,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   const vals = ranked.map((r) => r.value)
   const lo = Math.min(...vals)
   const hi = Math.max(...vals)
-  const log = lo > 0 && hi / lo > 50
+  const log = lens.id !== 'deal' && lo > 0 && hi / lo > 50
   const t = (v: number): number => {
     if (log) return lens.higherBetter ? Math.log10(v) : -Math.log10(v)
     return lens.higherBetter ? v : -v
@@ -533,7 +525,10 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   const ts = vals.map(t)
   const top = Math.max(...ts)
   const w = niceStep(Math.max(...ts.map((s) => Math.abs(s))) / TIERS.length)
-  const bounds = snapBounds(ts, top, w)
+  // Each paid value tier starts at half the previous cutoff.
+  const bounds = lens.id === 'deal'
+    ? TIERS.slice(1).map((_, i) => top / 2 ** (i + 1))
+    : snapBounds(ts, top, w)
   const { rowsByTier, last } = assignTiers(ranked, t, bounds)
 
   return TIERS.slice(0, last + 1).map((tier, j) => ({
@@ -543,7 +538,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   }))
 }
 
-export type LensField = Exclude<LensId, 'compound'>
+export type LensField = Exclude<LensId, 'compound' | 'deal' | 'free' | 'features'>
 
 export type FactIcon = 'metric' | 'model' | 'tag' | 'bolt' | 'clock' | 'list'
 

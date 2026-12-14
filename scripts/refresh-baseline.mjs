@@ -8,7 +8,7 @@ const baselineName = 'refresh-baseline.json'
 
 function exportBaseline() {
   const baseline = Object.fromEntries(
-    files.map((file) => [file, JSON.parse(readFileSync(sourcePath(file), 'utf8'))]),
+    [...files, 'plans.json'].map((file) => [file, JSON.parse(readFileSync(sourcePath(file), 'utf8'))]),
   )
   for (const snapshot of Object.values(baseline)) {
     if (!snapshot.models.length) throw new Error('Refusing to publish an empty board')

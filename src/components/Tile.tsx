@@ -38,6 +38,7 @@ export function Tile({
     <button
       type="button"
       data-slug={model.slug}
+      data-plan={model.plan ? true : undefined}
       className={`tile${tipOpen ? ' is-open' : ''}`}
       aria-label={label}
       aria-describedby={tipOpen ? `tip-${model.slug}` : undefined}

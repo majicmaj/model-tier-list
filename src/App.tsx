@@ -1,3 +1,4 @@
+import { plans } from './lib/plans'
 import Leaderboard, { type BoardConfig } from './Leaderboard'
 import { useHashRoute } from './hooks/useHashRoute'
 import {
@@ -14,9 +15,10 @@ import {
   type LensId,
 } from './lib/tiers'
 
-const PAGES: Board[] = ['models', 'harnesses']
+const PAGES: Board[] = ['models', 'harnesses', 'plans']
 
 const CONFIGS: Record<Board, BoardConfig> = {
+  plans,
   models: {
     entries: data.models,
     makers: data.companies,
@@ -56,7 +58,7 @@ export default function App() {
         <div
           className="pages"
           role="tablist"
-          aria-label="Compare models or coding tools"
+          aria-label="Compare models, coding tools or plans"
           style={{ '--i': PAGES.indexOf(page) } as React.CSSProperties}
         >
           <span className="pages-pill" aria-hidden="true" />
@@ -68,7 +70,7 @@ export default function App() {
               className={`page-tab${page === p ? ' is-on' : ''}`}
               onClick={() => goPage(p)}
             >
-              {p === 'models' ? 'Models' : 'Coding tools'}
+              {p === 'models' ? 'Models' : p === 'plans' ? 'Plans' : 'Coding tools'}
             </button>
           ))}
         </div>

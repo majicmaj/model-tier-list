@@ -1,3 +1,4 @@
+import { PLAN_LENSES } from '../lib/plans'
 import { useEffect, useState } from 'react'
 import { HLENSES, LENSES, type Board, type LensId } from '../lib/tiers'
 
@@ -8,10 +9,13 @@ interface Route {
 
 function parseHash(): Route {
   const [path, query] = window.location.hash.split('?')
-  const page = path.startsWith('#/harnesses') ? 'harnesses' : 'models'
   const params = new URLSearchParams(query)
-  const lenses = page === 'harnesses' ? HLENSES : LENSES
   const id = params.get('l')
+  if (path === '#/plans' || params.get('view') === 'subscription') {
+    return { page: 'plans', lensId: PLAN_LENSES.find(l => l.id === id)?.id ?? 'deal' }
+  }
+  const page = path.startsWith('#/harnesses') ? 'harnesses' : 'models'
+  const lenses = page === 'harnesses' ? HLENSES : LENSES
   // Old chart links open the matching tier list. Personal rates stay private.
   if (params.get('view') === 'cost' || (page === 'models' && id === 'price')) {
     return { page, lensId: page === 'models' ? 'value' : 'price' }
@@ -27,7 +31,7 @@ export function useHashRoute(): [Route, (page: Board, lensId: LensId) => void] {
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
   const go = (page: Board, lensId: LensId) => {
-    window.location.hash = `#/${page === 'harnesses' ? 'harnesses' : ''}?l=${lensId}`
+    window.location.hash = `#/${page === 'models' ? '' : page}?l=${lensId}`
   }
   return [route, go]
 }

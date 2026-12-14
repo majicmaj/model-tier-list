@@ -1,3 +1,4 @@
+import { monthly } from './lib/plans'
 import { useMemo, useRef } from 'react'
 import {
   bands,
@@ -15,6 +16,7 @@ import {
   type LensId,
   type Model,
   type Ranked,
+  type StarMark,
 } from './lib/tiers'
 import { useFlip } from './hooks/useFlip'
 import { useTip } from './hooks/useTip'
@@ -26,11 +28,16 @@ export interface BoardConfig {
   entries: Model[]
   makers: Record<string, Company>
   lenses: Lens[]
-  compound: CompoundDef
+  compound?: CompoundDef
   facts: FactDef[]
   unrankedLabel: string
   edition: string
   source: string
+}
+
+function tileMetric(lens: Lens, row: Ranked) {
+  if (row.model.plan && row.model.price !== null) return monthly(row.model.price)
+  if (lens.id === 'price' || lens.id === 'value') return lens.format(row.value) + '/task'
 }
 
 export default function Leaderboard({
@@ -42,10 +49,11 @@ export default function Leaderboard({
   lensId: LensId
   onLens: (id: LensId) => void
 }) {
-  const { entries, makers, lenses, compound, facts, unrankedLabel, edition } =
+  const { entries: all, makers, lenses, compound, facts, unrankedLabel, edition } =
     config
   const lens = lenses.find((l) => l.id === lensId) ?? lenses[0]
-  const blended = lens.id === 'compound'
+  const entries = useMemo(() => lens.include ? all.filter(lens.include) : all, [all, lens])
+  const blended = lens.id === 'compound' && compound
   const values = useMemo(
     () => (blended ? compoundValues(compound, entries) : null),
     [blended, compound, entries],
@@ -54,8 +62,11 @@ export default function Leaderboard({
     () => rank(lens, entries, values ?? undefined),
     [lens, entries, values],
   )
-  const rows = useMemo(() => bands(lens, ranked), [lens, ranked])
-  const stars = useMemo(() => compoundStars(compound, entries), [compound, entries])
+  const rows = useMemo(() => {
+    const tiers = bands(lens, ranked)
+    return compound ? tiers : tiers.filter(tier => !tier.empty)
+  }, [lens, ranked, compound])
+  const stars = useMemo(() => compound ? compoundStars(compound, entries) : new Map<string, StarMark[]>(), [compound, entries])
   const partial = useMemo(
     () => (blended ? compoundPartial(compound, entries) : new Set<string>()),
     [blended, compound, entries],
@@ -93,6 +104,7 @@ export default function Leaderboard({
   return (
     <>
       <LensSelect lenses={lenses} lens={lens} onPick={pick} />
+      {lens.hint && <p className="plan-hint">{lens.hint}</p>}
       <div ref={boardRef} className="tier-board">
         <div className="board">
           {rows.map((b) => (
@@ -108,7 +120,7 @@ export default function Leaderboard({
                     <Tile
                       key={r.model.slug}
                       model={r.model}
-                      metric={lens.id === 'price' || lens.id === 'value' ? lens.format(r.value) + '/task' : undefined}
+                      metric={tileMetric(lens, r)}
                       makers={makers}
                       fresh={isNew(edition, r.model.added)}
                       partial={partial.has(r.model.slug)}
@@ -137,6 +149,7 @@ export default function Leaderboard({
                 <Tile
                   key={m.slug}
                   model={m}
+                  metric={m.plan && m.price !== null ? monthly(m.price) : undefined}
                   makers={makers}
                   fresh={isNew(edition, m.added)}
                   partial={false}
