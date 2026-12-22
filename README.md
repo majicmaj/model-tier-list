@@ -3,10 +3,27 @@
 Choose Models or Coding tools, then rank by Best overall, Smartest,
 Fastest or Cheapest. Tap a tile for its scores and source.
 
-The Plans tab shows AA chatbot subscriptions. Best value ranks paid plans by
-Intelligence Index divided by monthly USD. Each tier halves the previous
-cutoff. Usage caps and discounts are outside this comparison. Free ranks
-zero-price plans by intelligence. Smartest and Features include every plan,
+The Plans tab compares coding subscriptions within each tool. Coding / $
+orders plans by benchmark points (100 × AA coding agent index) times
+included quota relative to that tool’s Pro plan, divided by monthly USD.
+This proxy assumes equal work per quota unit within a tool. Model costs,
+shared usage and separate Fable caps can change actual throughput.
+A score needs one matching provider, model and reasoning effort.
+All three Claude tiers use the same [Claude Code Opus 5.5](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans)
+run at Max effort so Fable’s separate allowance never enters the comparison.
+
+Standard allowances checked December 22, 2026 in [Claude Max](https://support.claude.com/en/articles/11049741-what-is-the-max-plan),
+[Ultra](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan),
+[Google AI](https://support.google.com/accounts/answer/16286513) and
+[Antigravity](https://antigravity.google/docs/plans). Claude uses weekly
+allowances. Google publishes a quota multiplier with five-hour refreshes
+and weekly caps. [Codex](https://developers.openai.com/codex/pricing/)
+estimates Plus local messages. [Pro](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)
+has a shared weekly cap without a comparable quantity. Both stay unranked.
+None of these measures counts completed tasks. Recheck src/lib/allowances.ts
+when prices, model variants or quotas change. Promotions are excluded.
+
+Free ranks zero-price plans by intelligence. Smartest and Features include every plan,
 using the Intelligence Index and AA feature score respectively. Missing scores
 stay unranked. Monthly prices use the plan variants AA lists.
 

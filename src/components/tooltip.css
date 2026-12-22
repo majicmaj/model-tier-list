@@ -150,3 +150,7 @@
   font-weight: 600;
   color: var(--blue-4);
 }
+
+.tip-co a { color: inherit; }
+
+.tip-link + .tip-link { display: block; margin-top: 4px; }

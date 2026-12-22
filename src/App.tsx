@@ -81,7 +81,9 @@ export default function App() {
           <a href={source} target="_blank" rel="noreferrer">
             Artificial Analysis
           </a>{' '}
-          · Updated {edition}
+          · {page === 'plans' && lensId === 'deal' && edition !== agentData.edition
+            ? `Prices ${edition} / Coding ${agentData.edition}`
+            : `Updated ${edition}`}
         </p>
       </footer>
     </main>

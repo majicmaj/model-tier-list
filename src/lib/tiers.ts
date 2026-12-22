@@ -16,7 +16,6 @@ export interface Lens {
   id: LensId
   label: string
   choice: string
-  hint?: string
   include?: (model: Model) => boolean
   higherBetter: boolean
   format: (v: number) => string
@@ -34,7 +33,7 @@ export interface PrevScores {
 }
 
 export interface Model {
-  plan?: { features: number | null; benefits: string[] }
+  plan?: { benchmark: HarnessRun | null; features: number | null; benefits: string[] }
   slug: string
   name: string
   shortName: string
@@ -212,12 +211,14 @@ export function rank(
     const [x, y] = [get(a)!, get(b)!]
     return lens.higherBetter ? y - x : x - y
   })
+  let place = 0
   const ranked: Ranked[] = scored.map((model, i) => {
     const value = get(model)!
+    if (lens.id !== 'deal' || !i || value !== get(scored[i - 1])) place = i + 1
     return {
       model,
       value,
-      rank: i + 1,
+      rank: place,
     }
   })
   const unranked = models.filter((m) => get(m) === null)
@@ -517,7 +518,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   const vals = ranked.map((r) => r.value)
   const lo = Math.min(...vals)
   const hi = Math.max(...vals)
-  const log = lens.id !== 'deal' && lo > 0 && hi / lo > 50
+  const log = lo > 0 && hi / lo > 50
   const t = (v: number): number => {
     if (log) return lens.higherBetter ? Math.log10(v) : -Math.log10(v)
     return lens.higherBetter ? v : -v
@@ -525,10 +526,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   const ts = vals.map(t)
   const top = Math.max(...ts)
   const w = niceStep(Math.max(...ts.map((s) => Math.abs(s))) / TIERS.length)
-  // Each paid value tier starts at half the previous cutoff.
-  const bounds = lens.id === 'deal'
-    ? TIERS.slice(1).map((_, i) => top / 2 ** (i + 1))
-    : snapBounds(ts, top, w)
+  const bounds = snapBounds(ts, top, w)
   const { rowsByTier, last } = assignTiers(ranked, t, bounds)
 
   return TIERS.slice(0, last + 1).map((tier, j) => ({

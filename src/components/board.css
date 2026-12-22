@@ -255,8 +255,24 @@
   font-size: 12px;
   text-wrap: pretty;
 }
-.tile[data-plan] .metric { font-size: 13px; }
+.tile[data-plan] .metric { font-size: 12px; white-space: pre-line; }
 @media (max-width: 360px) {
   .tile[data-plan] { gap: 2px; }
   .tile[data-plan] .tile-name { font-size: 11px; }
+}
+
+.tier-label.coding-label {
+  background: var(--rowwash);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px;
+}
+.coding-label .tier-range { color: var(--ink-soft); }
+[data-coding] .tile[data-plan] { gap: 2px; padding: 3px 2px; }
+[data-coding] .tile .logo { width: 18px; height: 18px; }
+[data-coding] .tile[data-plan] .metric { font-size: 11px; }
+@media (max-width: 360px) {
+  .tier-label.coding-label { font-size: 11px; }
+  [data-coding] .tile[data-plan] .metric { font-size: 10px; }
 }

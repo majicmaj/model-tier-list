@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/agents/chatbots",
-  "fetchedAt": "2026-12-14T01:43:12.294Z",
-  "edition": "2026-12-14",
+  "fetchedAt": "2026-12-22T18:21:47.487Z",
+  "edition": "2026-12-22",
   "companies": {
     "OpenAI": {
       "name": "OpenAI",
@@ -60,9 +60,9 @@
       "name": "ChatGPT Pro",
       "company": "OpenAI",
       "price": 200,
-      "intelligence": 56.8538559596797,
-      "features": 4.47,
-      "modelLabel": "GPT-6 Astra (max)",
+      "intelligence": 61.4582919833131,
+      "features": 4.67,
+      "modelLabel": "GPT-6.3 Astra (max)",
       "benefits": [
         "Web search",
         "Deep research",
@@ -76,9 +76,9 @@
       "name": "ChatGPT Plus",
       "company": "OpenAI",
       "price": 20,
-      "intelligence": 57.2576209885477,
-      "features": 4.47,
-      "modelLabel": "GPT-6.2 Sol (max)",
+      "intelligence": 61.4582919833131,
+      "features": 4.67,
+      "modelLabel": "GPT-6.3 Astra (max)",
       "benefits": [
         "Web search",
         "Deep research",
@@ -92,9 +92,9 @@
       "name": "ChatGPT Free",
       "company": "OpenAI",
       "price": 0,
-      "intelligence": 23.7902433286348,
+      "intelligence": 24.3862418614957,
       "features": 3.47,
-      "modelLabel": "GPT-5.6 Luna (max)",
+      "modelLabel": "GPT-6 Luna (max)",
       "benefits": [
         "Web search",
         "Deep research",
@@ -108,7 +108,7 @@
       "name": "Claude Pro",
       "company": "Anthropic",
       "price": 20,
-      "intelligence": 59.1249717392035,
+      "intelligence": 55.1326026904028,
       "features": 4.13,
       "modelLabel": "Claude Opus 5.5 (max)",
       "benefits": [
@@ -123,7 +123,7 @@
       "name": "Claude Free",
       "company": "Anthropic",
       "price": 0,
-      "intelligence": 54.7282014953324,
+      "intelligence": 51.9579804656421,
       "features": 3.8,
       "modelLabel": "Claude Sonnet 5.5 (max)",
       "benefits": [
@@ -137,7 +137,7 @@
       "name": "Google AI Pro",
       "company": "Google",
       "price": 19.99,
-      "intelligence": 61.5497642907825,
+      "intelligence": 59.1047350754494,
       "features": 5,
       "modelLabel": "Gemini 4 Neon (xhigh)",
       "benefits": [
@@ -153,7 +153,7 @@
       "name": "Gemini Free",
       "company": "Google",
       "price": 0,
-      "intelligence": 54.0707438832693,
+      "intelligence": 49.9286098794641,
       "features": 4.67,
       "modelLabel": "Gemini 4 Hydrogen (xhigh)",
       "benefits": [
@@ -169,7 +169,7 @@
       "name": "Google AI Plus",
       "company": "Google",
       "price": 4.99,
-      "intelligence": 54.0707438832693,
+      "intelligence": 49.9286098794641,
       "features": 5,
       "modelLabel": "Gemini 4 Hydrogen (xhigh)",
       "benefits": [
@@ -185,7 +185,7 @@
       "name": "Perplexity Pro",
       "company": "Perplexity",
       "price": 20,
-      "intelligence": 61.5497642907825,
+      "intelligence": 59.1047350754494,
       "features": 5,
       "modelLabel": "Gemini 4 Neon (xhigh)",
       "benefits": [
@@ -232,7 +232,7 @@
       "name": "Muse Power",
       "company": "Meta",
       "price": 20,
-      "intelligence": 36.6172039139368,
+      "intelligence": null,
       "features": 4.8,
       "modelLabel": "Muse Spark 1.3 (max)",
       "benefits": [
@@ -264,7 +264,7 @@
       "name": "SpaceXAI Super",
       "company": "SpaceXAI",
       "price": 100,
-      "intelligence": 35.3663261006589,
+      "intelligence": 34.0058304066585,
       "features": 5,
       "modelLabel": "Grok 4.7 (xhigh)",
       "benefits": [
@@ -280,7 +280,7 @@
       "name": "SpaceXAI Premium",
       "company": "SpaceXAI",
       "price": 30,
-      "intelligence": 35.3663261006589,
+      "intelligence": 34.0058304066585,
       "features": 5,
       "modelLabel": "Grok 4.7 (xhigh)",
       "benefits": [
@@ -296,7 +296,7 @@
       "name": "SpaceXAI Plus",
       "company": "SpaceXAI",
       "price": 8,
-      "intelligence": 35.3663261006589,
+      "intelligence": 34.0058304066585,
       "features": 5,
       "modelLabel": "Grok 4.7 (xhigh)",
       "benefits": [
@@ -328,7 +328,7 @@
       "name": "Mistral Vibe Free",
       "company": "Mistral",
       "price": 0,
-      "intelligence": 26.1249946754784,
+      "intelligence": 24.4039183130241,
       "features": 4.13,
       "modelLabel": "Mistral Large 4 (high)",
       "benefits": [
@@ -344,9 +344,9 @@
       "name": "ChatGPT Go",
       "company": "OpenAI",
       "price": 8,
-      "intelligence": 23.7902433286348,
+      "intelligence": 24.3862418614957,
       "features": 3.47,
-      "modelLabel": "GPT-5.6 Luna (max)",
+      "modelLabel": "GPT-6 Luna (max)",
       "benefits": [
         "Web search",
         "Deep research",
@@ -391,7 +391,7 @@
       "name": "Mistral Vibe Pro",
       "company": "Mistral",
       "price": 14.99,
-      "intelligence": 26.1249946754784,
+      "intelligence": 24.4039183130241,
       "features": 4.47,
       "modelLabel": "Mistral Large 4 (high)",
       "benefits": [
@@ -407,7 +407,7 @@
       "name": "Perplexity Max",
       "company": "Perplexity",
       "price": 200,
-      "intelligence": 64.7656159586463,
+      "intelligence": 61.6210085199667,
       "features": 5,
       "modelLabel": "Claude Fable 5.2 (max)",
       "benefits": [
@@ -423,7 +423,7 @@
       "name": "Google AI Ultra",
       "company": "Google",
       "price": 199.99,
-      "intelligence": 61.5497642907825,
+      "intelligence": 59.1047350754494,
       "features": 5,
       "modelLabel": "Gemini 4 Neon (xhigh)",
       "benefits": [
@@ -439,7 +439,7 @@
       "name": "Claude Max",
       "company": "Anthropic",
       "price": 100,
-      "intelligence": 64.7656159586463,
+      "intelligence": 61.6210085199667,
       "features": 4.13,
       "modelLabel": "Claude Fable 5.2 (max)",
       "benefits": [
@@ -454,7 +454,7 @@
       "name": "Claude Ultra",
       "company": "Anthropic",
       "price": 200,
-      "intelligence": 64.7656159586463,
+      "intelligence": 61.6210085199667,
       "features": 4.13,
       "modelLabel": "Claude Fable 5.2 (max)",
       "benefits": [
@@ -469,9 +469,9 @@
       "name": "DeepSeek",
       "company": "DeepSeek",
       "price": 0,
-      "intelligence": 32.4041772319906,
+      "intelligence": 37.669652716048,
       "features": 1.63,
-      "modelLabel": "DeepSeek V4.1 Flash 1017 (max)",
+      "modelLabel": "DeepSeek V4.1 Flash 1214 (max)",
       "benefits": [
         "Web search",
         "PDFs"
@@ -482,7 +482,7 @@
       "name": "Qwen Chat",
       "company": "Alibaba",
       "price": 0,
-      "intelligence": 42.7904442277464,
+      "intelligence": 39.2375112348723,
       "features": 3.67,
       "modelLabel": "Qwen4 Max",
       "benefits": [

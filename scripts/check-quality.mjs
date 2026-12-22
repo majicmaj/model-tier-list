@@ -2,8 +2,8 @@
 // Scope: hand-written code only. Generated data in src/data is exempt.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { ROOT } from "./lib/aa.mjs";
 
-const ROOT = new URL("..", import.meta.url).pathname;
 const MAX_LINES = 800;
 const DIRS = ["src", "scripts"];
 const CODE_EXT = new Set([".ts", ".tsx", ".mjs", ".css", ".js"]);
@@ -46,7 +46,7 @@ function maxDepth(text) {
 const failures = [];
 for (const dir of DIRS) {
   for (const file of list(join(ROOT, dir))) {
-    const rel = relative(ROOT, file);
+    const rel = relative(ROOT, file).replaceAll("\\", "/");
     if (EXEMPT.some((p) => rel.startsWith(p))) continue;
     if (![...CODE_EXT].some((ext) => file.endsWith(ext))) continue;
     const text = readFileSync(file, "utf8");

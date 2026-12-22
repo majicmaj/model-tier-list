@@ -1,15 +1,116 @@
 {
-  "edition": "2026-11-19",
-  "fetchedAt": "2026-11-19T19:01:25.985Z",
+  "edition": "2026-12-22",
+  "fetchedAt": "2026-12-22T18:21:46.950Z",
   "source": "https://artificialanalysis.ai/agents/coding-agents",
   "priceField": "meanCostUsd",
   "models": [
+    {
+      "slug": "perplexity-cli-gemini-4-carbon-high-claude-opus-5-5-critic-max",
+      "name": "Perplexity CLI",
+      "shortName": "Gemini 4 Carbon (high) + Claude Opus 5.5 critic (max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2026.12.08",
+      "modelLabel": "Gemini 4 Carbon (high) + Claude Opus 5.5 critic (max)",
+      "modelMakers": [
+        "google",
+        "anthropic"
+      ],
+      "company": "perplexity",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.602203282828283,
+      "price": 10.9217991165689,
+      "latency": 3521.08800293255,
+      "speed": 128.799065928098,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "github-copilot-copilot-fusion-max",
+      "name": "GitHub Copilot",
+      "shortName": "Copilot Fusion (max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.0.117",
+      "modelLabel": "Copilot Fusion (max)",
+      "modelMakers": [
+        "anthropic",
+        "openai"
+      ],
+      "company": "github",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.601443523949169,
+      "price": 4.13317635473009,
+      "latency": 1787.2868735473,
+      "speed": 162.436026936027,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-opus-5-6-max",
+      "name": "Claude Code",
+      "shortName": "Claude Opus 5.6 (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.348",
+      "modelLabel": "Claude Opus 5.6 (Max)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.597972770717932,
+      "price": 10.923574164270978,
+      "latency": 3913.41561265885,
+      "speed": 69.8717551862713,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-opus-5-6-xhigh",
+      "name": "Claude Code",
+      "shortName": "Claude Opus 5.6 (Xhigh)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.348",
+      "modelLabel": "Claude Opus 5.6 (Xhigh)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.597458824807212,
+      "price": 3.1102066880239922,
+      "latency": 1457.10581839904,
+      "speed": 28.4269034430325,
+      "context": null,
+      "value": null
+    },
     {
       "slug": "antigravity-cli-gemini-4-neon-xhigh",
       "name": "Antigravity CLI",
       "shortName": "Gemini 4 Neon (Xhigh)",
       "added": "2026-11-19",
-      "prev": null,
+      "prev": {
+        "intelligence": 0.586395593027045,
+        "speed": 177.128244813729,
+        "price": 6.860329686294014,
+        "latency": 1829.08641596068,
+        "context": null,
+        "value": null
+      },
       "version": "1.5.8",
       "modelLabel": "Gemini 4 Neon (Xhigh)",
       "modelMakers": [
@@ -20,10 +121,33 @@
       "releaseDate": null,
       "reasoning": false,
       "openWeights": false,
-      "intelligence": 0.586395593027045,
-      "price": 6.860329686294014,
-      "latency": 1829.08641596068,
-      "speed": 177.128244813729,
+      "intelligence": 0.588079094710547,
+      "price": 6.864887618650215,
+      "latency": 1828.75852370479,
+      "speed": 177.215786901271,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-opus-5-6-high",
+      "name": "Claude Code",
+      "shortName": "Claude Opus 5.6 (High)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.348",
+      "modelLabel": "Claude Opus 5.6 (High)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.58714458564136,
+      "price": 2.0646599688936,
+      "latency": 1093.24674763767,
+      "speed": 21.1094276094276,
       "context": null,
       "value": null
     },
@@ -149,6 +273,98 @@
       "value": null
     },
     {
+      "slug": "claude-code-claude-opus-5-6-medium",
+      "name": "Claude Code",
+      "shortName": "Claude Opus 5.6 (Medium)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.348",
+      "modelLabel": "Claude Opus 5.6 (Medium)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.576145652764201,
+      "price": 1.6390013027293497,
+      "latency": 894.584781036168,
+      "speed": 17.559954382535,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-opus-5-6-low",
+      "name": "Claude Code",
+      "shortName": "Claude Opus 5.6 (Low)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.348",
+      "modelLabel": "Claude Opus 5.6 (Low)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.574741663951342,
+      "price": 1.5609660142908475,
+      "latency": 802.871728684696,
+      "speed": 17.8986640599544,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-sonnet-5-6-max",
+      "name": "Claude Code",
+      "shortName": "Claude Sonnet 5.6 (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.351",
+      "modelLabel": "Claude Sonnet 5.6 (Max)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.572853668404475,
+      "price": 3.927239950190337,
+      "latency": 2526.58042804388,
+      "speed": 64.8724611708483,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-sonnet-5-6-xhigh",
+      "name": "Claude Code",
+      "shortName": "Claude Sonnet 5.6 (Xhigh)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.351",
+      "modelLabel": "Claude Sonnet 5.6 (Xhigh)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.571679493863365,
+      "price": 1.6781186259059755,
+      "latency": 1448.58133889975,
+      "speed": 34.0312533941566,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "claude-code-claude-sonnet-5-5-max",
       "name": "Claude Code",
       "shortName": "Claude Sonnet 5.5 (Max)",
@@ -216,7 +432,7 @@
       "prev": {
         "intelligence": 0.554659278266536,
         "speed": 186.188470728793,
-        "price": 7.126967178108669,
+        "price": 9.750051288560172,
         "latency": 2015.47322678397,
         "context": null,
         "value": null
@@ -235,6 +451,52 @@
       "price": 9.750051288560172,
       "latency": 2015.47322678397,
       "speed": 186.188470728793,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "codex-gpt-6-3-astra-max",
+      "name": "Codex",
+      "shortName": "GPT-6.3 Astra (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.174.0",
+      "modelLabel": "GPT-6.3 Astra (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "openai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.552875931356577,
+      "price": 6.19719049464992,
+      "latency": 1360.29265045617,
+      "speed": 90.1862713153036,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "antigravity-cli-gemini-4-neon-high",
+      "name": "Antigravity CLI",
+      "shortName": "Gemini 4 Neon (High)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.5.8",
+      "modelLabel": "Gemini 4 Neon (High)",
+      "modelMakers": [
+        "google"
+      ],
+      "company": "google",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.552474562832627,
+      "price": 4.096955485713061,
+      "latency": 1397.52025681547,
+      "speed": 139.742234169653,
       "context": null,
       "value": null
     },
@@ -265,6 +527,98 @@
       "price": null,
       "latency": 2023.26472379711,
       "speed": 202.387884218529,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "codex-gpt-6-3-astra-xhigh",
+      "name": "Codex",
+      "shortName": "GPT-6.3 Astra (Xhigh)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.174.0",
+      "modelLabel": "GPT-6.3 Astra (Xhigh)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "openai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.536161064950581,
+      "price": 3.3477724256660575,
+      "latency": 862.193126357663,
+      "speed": 66.5978874769197,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-sonnet-5-6-high",
+      "name": "Claude Code",
+      "shortName": "Claude Sonnet 5.6 (High)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.351",
+      "modelLabel": "Claude Sonnet 5.6 (High)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.53605715216683,
+      "price": 0.9984793296201674,
+      "latency": 1057.2394925057,
+      "speed": 24.030303030303,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "codex-gpt-6-3-astra-high",
+      "name": "Codex",
+      "shortName": "GPT-6.3 Astra (High)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.174.0",
+      "modelLabel": "GPT-6.3 Astra (High)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "openai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.535786350059737,
+      "price": 2.1484115453991723,
+      "latency": 631.010697281959,
+      "speed": 53.7948300206365,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "github-copilot-cli-mai-code-2-1-max",
+      "name": "GitHub Copilot CLI",
+      "shortName": "MAI Code 2.1 (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.0.120",
+      "modelLabel": "MAI Code 2.1 (Max)",
+      "modelMakers": [
+        "azure"
+      ],
+      "company": "github",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.534983471814923,
+      "price": 0.521124278045916,
+      "latency": 2232.70667215162,
+      "speed": 208.133811230585,
       "context": null,
       "value": null
     },
@@ -442,9 +796,9 @@
       "reasoning": false,
       "openWeights": false,
       "intelligence": 0.523166593352884,
-      "price": 4.452750169905282,
-      "latency": 1926.29897686543,
-      "speed": 405.488242641468,
+      "price": 4.417812157884281,
+      "latency": 1921.79494235364,
+      "speed": 402.935212338438,
       "context": null,
       "value": null
     },
@@ -509,6 +863,145 @@
       "value": null
     },
     {
+      "slug": "devin-fusion-cli-gemini-4-neon-medium-gpt-6-2-sol-high",
+      "name": "Devin Fusion CLI",
+      "shortName": "Gemini 4 Neon Medium + GPT-6.2 Sol High",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "3000.17.20",
+      "modelLabel": "Gemini 4 Neon Medium + GPT-6.2 Sol High",
+      "modelMakers": [
+        "google",
+        "openai"
+      ],
+      "company": "cognition",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.521086151840991,
+      "price": 1.02371159179429,
+      "latency": 721.384328337135,
+      "speed": 39.5907190181384,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-subq-savant-1-5",
+      "name": "Claude Code",
+      "shortName": "SubQ Savant 1.5",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.353",
+      "modelLabel": "SubQ Savant 1.5",
+      "modelMakers": [
+        "subquadratic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.512576110568046,
+      "price": 0.4988379997734843,
+      "latency": 1909.21055759205,
+      "speed": 138.970538720539,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "antigravity-cli-gemini-4-hydrogen-high",
+      "name": "Antigravity CLI",
+      "shortName": "Gemini 4 Hydrogen (High)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.5.8",
+      "modelLabel": "Gemini 4 Hydrogen (High)",
+      "modelMakers": [
+        "google"
+      ],
+      "company": "google",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.504098547300967,
+      "price": 2.247800444490646,
+      "latency": 1139.86833078093,
+      "speed": 197.094792006082,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-sonnet-5-6-medium",
+      "name": "Claude Code",
+      "shortName": "Claude Sonnet 5.6 (Medium)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.351",
+      "modelLabel": "Claude Sonnet 5.6 (Medium)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.502260589768655,
+      "price": 0.6567977370490614,
+      "latency": 923.750325974802,
+      "speed": 18.6469805582709,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "antigravity-cli-gemini-helium-xhigh",
+      "name": "Antigravity CLI",
+      "shortName": "Gemini Helium (Xhigh)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.6.0",
+      "modelLabel": "Gemini Helium (Xhigh)",
+      "modelMakers": [
+        "google"
+      ],
+      "company": "google",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.501167394373846,
+      "price": 1.7177862539556878,
+      "latency": 941.643099543825,
+      "speed": 122.226077984142,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "codex-gpt-6-3-astra-medium",
+      "name": "Codex",
+      "shortName": "GPT-6.3 Astra (Medium)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.174.0",
+      "modelLabel": "GPT-6.3 Astra (Medium)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "openai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.499572059302704,
+      "price": 1.0543284135146012,
+      "latency": 483.693933990442,
+      "speed": 38.0657787552949,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "codex-gpt-6-2-sol-xhigh",
       "name": "Codex",
       "shortName": "GPT-6.2 Sol (Xhigh)",
@@ -569,6 +1062,29 @@
       "value": null
     },
     {
+      "slug": "deepseek-harness-deepseek-v4-1-flash-1214-max",
+      "name": "DeepSeek Harness",
+      "shortName": "DeepSeek V4.1 Flash 1214 (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.3.0rc2",
+      "modelLabel": "DeepSeek V4.1 Flash 1214 (Max)",
+      "modelMakers": [
+        "deepseek"
+      ],
+      "company": "deepseek",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.489892345497991,
+      "price": 0.4341931151733205,
+      "latency": 1162.73635673944,
+      "speed": 78.657651786684,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "codex-gpt-6-1-terra-max",
       "name": "Codex",
       "shortName": "GPT-6.1 Terra (Max)",
@@ -599,20 +1115,13 @@
       "value": null
     },
     {
-      "slug": "kimi-code-cli-kimi-k3-1-pro",
+      "slug": "kimi-code-cli-kimi-k3-1-pro-max",
       "name": "Kimi Code CLI",
-      "shortName": "Kimi K3.1 Pro",
-      "added": "2026-11-14",
-      "prev": {
-        "intelligence": 0.486380305745628,
-        "speed": 185.224937547518,
-        "price": 2.9446441852492624,
-        "latency": 2508.52910999783,
-        "context": null,
-        "value": null
-      },
+      "shortName": "Kimi K3.1 Pro (Max)",
+      "added": "2026-12-22",
+      "prev": null,
       "version": "2.5.1",
-      "modelLabel": "Kimi K3.1 Pro",
+      "modelLabel": "Kimi K3.1 Pro (Max)",
       "modelMakers": [
         "kimi"
       ],
@@ -655,6 +1164,29 @@
       "price": 1.2157296114476108,
       "latency": 1051.376479092,
       "speed": 45.1365808623873,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-sonnet-5-6-low",
+      "name": "Claude Code",
+      "shortName": "Claude Sonnet 5.6 (Low)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.351",
+      "modelLabel": "Claude Sonnet 5.6 (Low)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.484887123927446,
+      "price": 0.5137490205116599,
+      "latency": 774.942330427935,
+      "speed": 15.7693331161073,
       "context": null,
       "value": null
     },
@@ -719,6 +1251,98 @@
       "value": null
     },
     {
+      "slug": "antigravity-cli-gemini-helium-high",
+      "name": "Antigravity CLI",
+      "shortName": "Gemini Helium (High)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.6.0",
+      "modelLabel": "Gemini Helium (High)",
+      "modelMakers": [
+        "google"
+      ],
+      "company": "google",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.468800048875855,
+      "price": 1.2708935938235189,
+      "latency": 829.195283615727,
+      "speed": 115.474448788965,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-claude-opus-5-5-medium",
+      "name": "Claude Code",
+      "shortName": "Claude Opus 5.5 (Medium)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.280",
+      "modelLabel": "Claude Opus 5.5 (Medium)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.468391186054089,
+      "price": 1.88134596456052,
+      "latency": 1041.74701650918,
+      "speed": 39.504018681438,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "deepseek-harness-deepseek-v4-1-flash-1214-high",
+      "name": "DeepSeek Harness",
+      "shortName": "DeepSeek V4.1 Flash 1214 (High)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.3.0rc2",
+      "modelLabel": "DeepSeek V4.1 Flash 1214 (High)",
+      "modelMakers": [
+        "deepseek"
+      ],
+      "company": "deepseek",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.465357966764418,
+      "price": 0.36208106930806583,
+      "latency": 1006.60214364071,
+      "speed": 67.0410285652221,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "muse-code-muse-ember-1-1-max",
+      "name": "Muse Code",
+      "shortName": "Muse Ember 1.1 (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.4.25-R9361.1",
+      "modelLabel": "Muse Ember 1.1 (Max)",
+      "modelMakers": [
+        "meta"
+      ],
+      "company": "meta",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.459441226783969,
+      "price": 0.07741274074281282,
+      "latency": 1219.77244939991,
+      "speed": 172.86657852303,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "antigravity-cli-gemini-4-argon-high",
       "name": "Antigravity CLI",
       "shortName": "Gemini 4 Argon (High)",
@@ -742,9 +1366,9 @@
       "reasoning": false,
       "openWeights": false,
       "intelligence": 0.454992429673075,
-      "price": 6.8350336973915535,
-      "latency": 2263.54945238677,
-      "speed": 170.683800369284,
+      "price": 9.467052129776631,
+      "latency": 2267.4380836999,
+      "speed": 170.788177473661,
       "context": null,
       "value": null
     },
@@ -805,6 +1429,29 @@
       "price": 7.591950058121872,
       "latency": 1632.33935608776,
       "speed": 201.093851250303,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "mistral-vibe-mistral-5-flash-max",
+      "name": "Mistral Vibe",
+      "shortName": "Mistral 5 Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.26.0-ml5-5-0-flash-max-r13",
+      "modelLabel": "Mistral 5 Flash (Max)",
+      "modelMakers": [
+        "mistral"
+      ],
+      "company": "mistral",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.430699790919952,
+      "price": 0.6653048809756505,
+      "latency": 1815.07350798306,
+      "speed": 111.109699141957,
       "context": null,
       "value": null
     },
@@ -929,6 +1576,167 @@
       "value": null
     },
     {
+      "slug": "kimi-code-cli-kimi-k3-1-pro-high",
+      "name": "Kimi Code CLI",
+      "shortName": "Kimi K3.1 Pro (High)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.5.1",
+      "modelLabel": "Kimi K3.1 Pro (High)",
+      "modelMakers": [
+        "kimi"
+      ],
+      "company": "kimi",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.39070087161942,
+      "price": 2.4990118262476013,
+      "latency": 1406.38408691756,
+      "speed": 171.541408710764,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "github-copilot-mai-code-2",
+      "name": "GitHub Copilot",
+      "shortName": "MAI Code 2",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.0.102",
+      "modelLabel": "MAI Code 2",
+      "modelMakers": [
+        "azure"
+      ],
+      "company": "github",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.38964939991311,
+      "price": 0.500877470644618,
+      "latency": 2119.87693472358,
+      "speed": 197.153307266211,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-glm-5-3-flash-max",
+      "name": "Claude Code",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.296",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.389472928206799,
+      "price": 0.5847214803437868,
+      "latency": 4068.26429382535,
+      "speed": 170.329124579125,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "opencode-glm-5-3-flash-max",
+      "name": "Opencode",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.0.30",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "opencode",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.385302460084718,
+      "price": 0.6006969859793404,
+      "latency": 4355.29985024981,
+      "speed": 116.899587270555,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "mini-swe-agent-glm-5-3-flash-max",
+      "name": "mini-swe-agent",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.4.6",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "swe-agent",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.37886279732812,
+      "price": 0.645735463555965,
+      "latency": 5733.67672404944,
+      "speed": 136.014371355835,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "kimi-code-cli-glm-5-3-flash-max",
+      "name": "Kimi Code CLI",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.43.0",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "kimi",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.374553918214402,
+      "price": 0.5555915282249497,
+      "latency": 4469.18676346801,
+      "speed": 264.755702183122,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "deepseek-harness-glm-5-3-flash-max",
+      "name": "DeepSeek Harness",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.2.1rc2",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "deepseek",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.373812656131205,
+      "price": 0.6993111427025622,
+      "latency": 3849.70183808515,
+      "speed": 135.110350820028,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "codex-gpt-6-2-sol-low",
       "name": "Codex",
       "shortName": "GPT-6.2 Sol (Low)",
@@ -955,6 +1763,29 @@
       "price": 0.32526370956583217,
       "latency": 431.7271802976,
       "speed": 33.6586293037906,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "bob-shell-glm-5-3-flash-max",
+      "name": "Bob Shell",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.0",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "ibm",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.371227400347562,
+      "price": 0.6655960604829797,
+      "latency": 2541.9812408222,
+      "speed": 114.694715976974,
       "context": null,
       "value": null
     },
@@ -989,6 +1820,52 @@
       "value": null
     },
     {
+      "slug": "zcode-glm-5-3-flash-max",
+      "name": "ZCode",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "3.18.2",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "zai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.368214624742044,
+      "price": 0.5437107267431323,
+      "latency": 2733.91591805148,
+      "speed": 105.104974475942,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "mistral-vibe-glm-5-3-flash-max",
+      "name": "Mistral Vibe",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "3.1.0",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "mistral",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.368038918757467,
+      "price": 0.3810125286528952,
+      "latency": 6029.1832016129,
+      "speed": 103.581867057674,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "muse-code-muse-spark-1-3-max",
       "name": "Muse Code",
       "shortName": "Muse Spark 1.3 (Max)",
@@ -1019,6 +1896,29 @@
       "value": null
     },
     {
+      "slug": "devin-cli-glm-5-3-flash",
+      "name": "Devin CLI",
+      "shortName": "GLM-5.3-Flash",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "3000.11.234",
+      "modelLabel": "GLM-5.3-Flash",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "cognition",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.363621358748778,
+      "price": 0.9057324334127104,
+      "latency": 2690.54669251656,
+      "speed": 145.779053980667,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "claude-code-step-5-preview",
       "name": "Claude Code",
       "shortName": "Step 5 Preview",
@@ -1042,9 +1942,32 @@
       "reasoning": false,
       "openWeights": false,
       "intelligence": 0.357861713913327,
-      "price": 3.5462938292167023,
+      "price": 5.992552436899545,
       "latency": 3570.85496548821,
       "speed": 147.261241446725,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "muse-code-muse-glimmer-1-5-xhigh",
+      "name": "Muse Code",
+      "shortName": "Muse Glimmer 1.5 (Xhigh)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.4.25-R9361.1",
+      "modelLabel": "Muse Glimmer 1.5 (Xhigh)",
+      "modelMakers": [
+        "meta"
+      ],
+      "company": "meta",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.357851900727707,
+      "price": null,
+      "latency": 2107.55576526013,
+      "speed": 165.273793977826,
       "context": null,
       "value": null
     },
@@ -1057,7 +1980,7 @@
         "intelligence": 0.355783061800804,
         "speed": 23.9591615075486,
         "price": 0.7041831624949644,
-        "latency": 469.291166748127,
+        "latency": 469.291166748126,
         "context": null,
         "value": null
       },
@@ -1075,6 +1998,144 @@
       "price": 0.7041831624949644,
       "latency": 469.291166748126,
       "speed": 23.9591615075486,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "grok-build-glm-5-3-flash-max",
+      "name": "Grok Build",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.0.70",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "xai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.354287699576409,
+      "price": 0.5886568752202975,
+      "latency": 7134.62292731074,
+      "speed": 142.597453024872,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "copilot-cli-glm-5-3-flash-max",
+      "name": "Copilot CLI",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.0.85",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "github",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.351931796459216,
+      "price": 0.4690539285249199,
+      "latency": 4762.47210902031,
+      "speed": 229.245166720973,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "qwen-code-glm-5-3-flash-max",
+      "name": "Qwen Code",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.26.9",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "alibaba",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.347499557401977,
+      "price": 0.5425005568270269,
+      "latency": 5269.1225171337,
+      "speed": 107.757820136852,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-ernie-5-5-flash-preview",
+      "name": "Claude Code",
+      "shortName": "ERNIE 5.5 Flash Preview",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.271",
+      "modelLabel": "ERNIE 5.5 Flash Preview",
+      "modelMakers": [
+        "baidu"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.343735934614967,
+      "price": 15.4677409426659,
+      "latency": 1928.33235057565,
+      "speed": 147.422124470512,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "codex-gpt-6-3-astra-low",
+      "name": "Codex",
+      "shortName": "GPT-6.3 Astra (Low)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.174.0",
+      "modelLabel": "GPT-6.3 Astra (Low)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "openai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.343639114260888,
+      "price": 0.5203116861696314,
+      "latency": 363.506326436407,
+      "speed": 25.4057782122298,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "antigravity-cli-gemini-helium-medium",
+      "name": "Antigravity CLI",
+      "shortName": "Gemini Helium (Medium)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.6.0",
+      "modelLabel": "Gemini Helium (Medium)",
+      "modelMakers": [
+        "google"
+      ],
+      "company": "google",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.337893803627675,
+      "price": 0.629383737860705,
+      "latency": 500.432620886282,
+      "speed": 82.4799608993157,
       "context": null,
       "value": null
     },
@@ -1105,6 +2166,75 @@
       "price": 4.02533866949029,
       "latency": 4886.40335758119,
       "speed": 118.844124453802,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "muse-code-glm-5-3-flash-max",
+      "name": "Muse Code",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.4.20-R8619.1",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "meta",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.324429852286304,
+      "price": 0.8023375555863086,
+      "latency": 5142.71121622135,
+      "speed": 246.344352846792,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "mistral-vibe-mistral-5-nano-max",
+      "name": "Mistral Vibe",
+      "shortName": "Mistral 5 Nano (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.26.0-ml5-5-0-nano-max-r13",
+      "modelLabel": "Mistral 5 Nano (Max)",
+      "modelMakers": [
+        "mistral"
+      ],
+      "company": "mistral",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.312695204735528,
+      "price": 0.35002802963846336,
+      "latency": 2026.87480935701,
+      "speed": 118.52908113392,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "pi-glm-5-3-flash-max",
+      "name": "Pi",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.99.1",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "earendil",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.29843260834148,
+      "price": 0.41095167960326157,
+      "latency": 3450.30283441946,
+      "speed": 105.974611708483,
       "context": null,
       "value": null
     },
@@ -1169,6 +2299,52 @@
       "value": null
     },
     {
+      "slug": "claude-code-claude-sonnet-5-5-medium",
+      "name": "Claude Code",
+      "shortName": "Claude Sonnet 5.5 (Medium)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.280",
+      "modelLabel": "Claude Sonnet 5.5 (Medium)",
+      "modelMakers": [
+        "anthropic"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.294875293255132,
+      "price": 0.6310842190464638,
+      "latency": 666.967637802759,
+      "speed": 24.9139784946237,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "codex-glm-5-3-flash-max",
+      "name": "Codex",
+      "shortName": "GLM-5.3-Flash (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.159.3",
+      "modelLabel": "GLM-5.3-Flash (Max)",
+      "modelMakers": [
+        "zai"
+      ],
+      "company": "openai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.277823055827088,
+      "price": 0.5920991393153732,
+      "latency": 5505.00950279678,
+      "speed": 133.907570326925,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "codex-gpt-6-luna-max",
       "name": "Codex",
       "shortName": "GPT-6 Luna (Max)",
@@ -1199,6 +2375,328 @@
       "value": null
     },
     {
+      "slug": "mini-swe-agent-gpt-6-luna-max",
+      "name": "mini-swe-agent",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.4.6",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "swe-agent",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.250539668187249,
+      "price": 0.16017974401548615,
+      "latency": 1434.07787699576,
+      "speed": 71.7672966221353,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "grok-build-gpt-6-luna-max",
+      "name": "Grok Build",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.0.30",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "xai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.247643105789074,
+      "price": 0.2766015281612806,
+      "latency": 1588.92656981101,
+      "speed": 194.973444118605,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "muse-code-gpt-6-luna-max",
+      "name": "Muse Code",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.4.14-R7309.1",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "meta",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.232038780275877,
+      "price": 0.6122951620342975,
+      "latency": 4237.89929621484,
+      "speed": 259.339276040384,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "opencode-gpt-6-luna-max",
+      "name": "OpenCode",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.2.5",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "opencode",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.228707168458781,
+      "price": 0.16358884704784749,
+      "latency": 1221.79656106767,
+      "speed": 65.3195666340828,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "claude-code-gpt-6-luna-max",
+      "name": "Claude Code",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.318",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "anthropic",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.222159313565765,
+      "price": 0.17850353848202455,
+      "latency": 1381.36911534702,
+      "speed": 83.7982241772564,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "deepseek-harness-gpt-6-luna-max",
+      "name": "DeepSeek Harness",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.2.1rc2",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "deepseek",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.219135635929184,
+      "price": 0.35317848085849857,
+      "latency": 1502.4322420984,
+      "speed": 104.491908330618,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "mistral-vibe-gpt-6-luna-max",
+      "name": "Mistral Vibe",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "3.1.0",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "mistral",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.213530167264038,
+      "price": 0.22556261788037113,
+      "latency": 1956.62445982676,
+      "speed": 96.2849733898121,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "pi-gpt-6-luna-max",
+      "name": "Pi",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.99.1",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "earendil",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.212053853046595,
+      "price": 0.11366298978026668,
+      "latency": 1136.04370234604,
+      "speed": 58.5691321820354,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "bob-shell-gpt-6-luna-max",
+      "name": "Bob Shell",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "2.1.0",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "ibm",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.21121174106658,
+      "price": 0.21354690997267486,
+      "latency": 1593.27067603454,
+      "speed": 88.8419409145216,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "github-copilot-cli-gpt-6-luna-max",
+      "name": "GitHub Copilot CLI",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.0.85",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "github",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.211120022808732,
+      "price": 0.1572089555512118,
+      "latency": 1597.451507087,
+      "speed": 220.429102856522,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "zcode-gpt-6-luna-max",
+      "name": "ZCode",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "3.18.2",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "zai",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.210987161942001,
+      "price": 0.9679342176799564,
+      "latency": 4540.42800743999,
+      "speed": 210.400374714891,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "kimi-code-cli-gpt-6-luna-max",
+      "name": "Kimi Code CLI",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.43.0",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "kimi",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.203838763983925,
+      "price": 0.3360543932423373,
+      "latency": 2674.25462303139,
+      "speed": 183.81440751602,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "devin-cli-gpt-6-luna-max",
+      "name": "Devin CLI",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "3000.11.234",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "cognition",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.179859435755403,
+      "price": 0.19758779266677196,
+      "latency": 1334.93590450201,
+      "speed": 62.582871728033,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "qwen-code-gpt-6-luna-max",
+      "name": "Qwen Code",
+      "shortName": "GPT-6 Luna (Max)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "0.26.9",
+      "modelLabel": "GPT-6 Luna (Max)",
+      "modelMakers": [
+        "openai"
+      ],
+      "company": "alibaba",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.17150238948626,
+      "price": 0.16936169040922974,
+      "latency": 1839.36124873737,
+      "speed": 60.9931981101336,
+      "context": null,
+      "value": null
+    },
+    {
       "slug": "mirror-beam-1-0",
       "name": "Mirror",
       "shortName": "Beam 1.0",
@@ -1222,73 +2720,121 @@
       "reasoning": false,
       "openWeights": false,
       "intelligence": 0.154770250896058,
-      "price": 0.30843081634837477,
+      "price": 0.37187672512526615,
       "latency": 2427.05924027913,
       "speed": 97.6126859997828,
+      "context": null,
+      "value": null
+    },
+    {
+      "slug": "antigravity-cli-gemini-helium-low",
+      "name": "Antigravity CLI",
+      "shortName": "Gemini Helium (Low)",
+      "added": "2026-12-22",
+      "prev": null,
+      "version": "1.6.0",
+      "modelLabel": "Gemini Helium (Low)",
+      "modelMakers": [
+        "google"
+      ],
+      "company": "google",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "releaseDate": null,
+      "reasoning": false,
+      "openWeights": false,
+      "intelligence": 0.137695576735093,
+      "price": 0.2235714534443355,
+      "latency": 231.754305990008,
+      "speed": 47.1406538503313,
       "context": null,
       "value": null
     }
   ],
   "companies": {
-    "google": {
-      "name": "Google",
-      "logo": "/logos/google.svg",
-      "color": "#34A853"
-    },
-    "openai": {
-      "name": "OpenAI",
-      "logo": "/logos/openai.svg",
-      "color": "#1f1f1f"
-    },
-    "mistral": {
-      "name": "Mistral",
-      "logo": "/logos/mistral.svg",
-      "color": "#f32e02"
-    },
-    "xai": {
-      "name": "SpaceXAI",
-      "logo": "/logos/spacexai.svg",
-      "color": "#736cd3"
-    },
     "meta": {
       "name": "Meta",
       "logo": "/logos/meta.svg",
       "color": "#0089f4"
-    },
-    "anthropic": {
-      "name": "Anthropic",
-      "logo": "/logos/anthropic.svg",
-      "color": "#cc785c"
-    },
-    "opencode": {
-      "name": "OpenCode",
-      "logo": "/logos/opencode.svg",
-      "color": "#2D2828"
-    },
-    "zai": {
-      "name": "Z AI",
-      "logo": "/logos/zai.svg",
-      "color": "#1c7ff8"
     },
     "kimi": {
       "name": "Kimi",
       "logo": "/logos/kimi.jpg",
       "color": "#047AFE"
     },
+    "github": {
+      "name": "GitHub",
+      "logo": "/logos/github.svg",
+      "color": "#181717"
+    },
+    "azure": {
+      "name": "Microsoft",
+      "logo": "/logos/microsoft.svg",
+      "color": "#0078D5"
+    },
+    "xai": {
+      "name": "SpaceXAI",
+      "logo": "/logos/spacexai.svg",
+      "color": "#736cd3"
+    },
+    "openai": {
+      "name": "OpenAI",
+      "logo": "/logos/openai.svg",
+      "color": "#1f1f1f"
+    },
+    "google": {
+      "name": "Google",
+      "logo": "/logos/google.svg",
+      "color": "#34A853"
+    },
     "deepseek": {
       "name": "DeepSeek",
       "logo": "/logos/deepseek.svg",
       "color": "#2243e6"
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "logo": "/logos/anthropic.svg",
+      "color": "#cc785c"
+    },
+    "mistral": {
+      "name": "Mistral",
+      "logo": "/logos/mistral.svg",
+      "color": "#f32e02"
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "logo": "/logos/perplexity.svg",
+      "color": "#1B818E"
+    },
+    "reflection": {
+      "name": "Reflection",
+      "logo": "/logos/reflection.svg",
+      "color": "#195428"
+    },
+    "zai": {
+      "name": "Z.ai",
+      "logo": "/logos/zai.svg",
+      "color": "#1c7ff8"
+    },
+    "opencode": {
+      "name": "OpenCode",
+      "logo": "/logos/opencode.svg",
+      "color": "#2D2828"
+    },
+    "baidu": {
+      "name": "Baidu",
+      "logo": "/logos/baidu.svg",
+      "color": "#2436d8"
     },
     "cognition": {
       "name": "Cognition",
       "logo": "/logos/cognition.svg",
       "color": "#2200FF"
     },
-    "reflection": {
-      "name": "Reflection",
-      "logo": "/logos/reflection.svg",
-      "color": "#195428"
+    "subquadratic": {
+      "name": "Subquadratic",
+      "logo": "/logos/subquadratic.svg",
+      "color": "#000000"
     },
     "alibaba": {
       "name": "Alibaba",
@@ -1299,6 +2845,21 @@
       "name": "StepFun",
       "logo": "/logos/stepfun.svg",
       "color": "#00F5E7"
+    },
+    "earendil": {
+      "name": "Earendil",
+      "logo": "/logos/pi.svg",
+      "color": "#F09082"
+    },
+    "swe-agent": {
+      "name": "SWE-agent",
+      "logo": "/logos/mini-swe-agent.svg",
+      "color": "#0F9D7A"
+    },
+    "ibm": {
+      "name": "IBM",
+      "logo": "/logos/ibm.svg",
+      "color": "#0f62fe"
     }
   }
 }

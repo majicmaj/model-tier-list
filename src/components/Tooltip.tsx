@@ -1,3 +1,4 @@
+import { allowance } from '../lib/allowances'
 import type { Ref } from 'react'
 import type { Company, FactDef, Lens, Model, StarMark } from '../lib/tiers'
 import { Icon, Mark } from './icons'
@@ -44,6 +45,24 @@ function MetaRow({ model }: { model: Model }) {
       {model.openWeights && <span className="tag">Open weights</span>}
       {model.releaseDate && <span className="tip-rel">Released {model.releaseDate}</span>}
     </p>
+  )
+}
+
+function CodingDetails({ model }: { model: Model }) {
+  const limit = allowance(model)
+  return (
+    <>
+      {limit && (
+        <p className="tip-co">
+          <a href={limit.source} target="_blank" rel="noreferrer">{limit.detail}</a>
+        </p>
+      )}
+      {model.plan?.benchmark && (
+        <a className="tip-link" href={model.plan.benchmark.url} target="_blank" rel="noreferrer">
+          {model.plan.benchmark.name} benchmark
+        </a>
+      )}
+    </>
   )
 }
 
@@ -136,7 +155,9 @@ export function Tooltip({
           ))}
         </p>
       )}
-      {model.plan && <p className="tip-co">{model.plan.benefits.join(' · ')}</p>}
+      {model.plan && (lens.id === 'deal'
+        ? <CodingDetails model={model} />
+        : <p className="tip-co">{model.plan.benefits.join(' · ')}</p>)}
       <MetaRow model={model} />
       <a className="tip-link" href={model.url} target="_blank" rel="noreferrer">
         Open on Artificial Analysis
