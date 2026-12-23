@@ -1,4 +1,4 @@
-import { codingMetric, codingModel, codingRows, monthly } from './lib/plans'
+import { monthly } from './lib/plans'
 import { useMemo, useRef } from 'react'
 import {
   bands,
@@ -35,7 +35,6 @@ export interface BoardConfig {
 }
 
 function tileMetric(lens: Lens, model: Model) {
-  if (lens.id === 'deal') return codingMetric(model)
   if (model.plan && model.price !== null) return monthly(model.price)
   if (lens.id === 'price' || lens.id === 'value') {
     const value = lens.get(model)
@@ -55,17 +54,13 @@ export default function Leaderboard({
   const { entries: all, makers, lenses, compound, facts, unrankedLabel, edition } =
     config
   const lens = lenses.find((l) => l.id === lensId) ?? lenses[0]
-  const entries = useMemo(() => {
-    const included = lens.include ? all.filter(lens.include) : all
-    return lens.id === 'deal' ? included.map(codingModel) : included
-  }, [all, lens])
+  const entries = useMemo(() => lens.include ? all.filter(lens.include) : all, [all, lens])
   const blended = lens.id === 'compound' && compound
   const values = useMemo(
     () => (blended ? compoundValues(compound, entries) : null),
     [blended, compound, entries],
   )
   const rows = useMemo(() => {
-    if (lens.id === 'deal') return codingRows(lens, entries)
     const { ranked, unranked } = rank(lens, entries, values ?? undefined)
     const tiers = bands(lens, ranked).filter(tier => compound || !tier.empty)
     const groups = tiers.map(b => ({
@@ -105,21 +100,14 @@ export default function Leaderboard({
   return (
     <>
       <LensSelect lenses={lenses} lens={lens} onPick={pick} />
-      <div ref={boardRef} className="tier-board" data-coding={lens.id === 'deal' || undefined}>
+      <div ref={boardRef} className="tier-board" data-deals={lens.id === 'deal' || undefined}>
         <div className="board">
           {rows.map((b) => (
-            <section key={b.tier} className="tier" aria-label={lens.id === 'deal' ? b.tier : b.tier === 'flat' ? unrankedLabel : `Tier ${b.tier}`}>
-              {lens.id === 'deal' ? (
-                <div className="tier-label coding-label">
-                  {b.tier}
-                  <span className="tier-range">{b.ranked.length ? 'vs Pro' : 'Unranked'}</span>
-                </div>
-              ) : (
-                <div className={`tier-label tier-label-${b.tier}`} data-tier={b.tier}>
-                  <span className="tier-letter">{b.tier === 'flat' ? '–' : b.tier}</span>
-                  {b.tier === 'flat' && <span className="tier-range">No data</span>}
-                </div>
-              )}
+            <section key={b.tier} className="tier" aria-label={b.tier === 'flat' ? unrankedLabel : `Tier ${b.tier}`}>
+              <div className={`tier-label tier-label-${b.tier}`} data-tier={b.tier}>
+                <span className="tier-letter">{b.tier === 'flat' ? '–' : b.tier}</span>
+                {b.tier === 'flat' && <span className="tier-range">No data</span>}
+              </div>
               {!b.models.length ? (
                 <div className="tiles" aria-hidden="true" />
               ) : (
@@ -132,7 +120,9 @@ export default function Leaderboard({
                       makers={makers}
                       fresh={isNew(edition, m.added)}
                       partial={partial.has(m.slug)}
-                      display={displayName(m, multi)}
+                      display={lens.id === 'deal' && m.plan?.benchmark?.name === 'Codex'
+                        ? { primary: m.name.replace(/^ChatGPT /, 'Codex '), secondary: null }
+                        : displayName(m, multi)}
                       marks={stars.get(m.slug) ?? []}
                       tipOpen={tip?.slug === m.slug}
                       onHover={onHover}

@@ -2,13 +2,13 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './lib/aa.mjs'
 
-const files = ['snapshot.json', 'agents.json']
+const files = ['snapshot.json', 'agents.json', 'plans.json']
 const sourcePath = (file) => join(ROOT, 'src', 'data', file)
 const baselineName = 'refresh-baseline.json'
 
 function exportBaseline() {
   const baseline = Object.fromEntries(
-    [...files, 'plans.json'].map((file) => [file, JSON.parse(readFileSync(sourcePath(file), 'utf8'))]),
+    files.map((file) => [file, JSON.parse(readFileSync(sourcePath(file), 'utf8'))]),
   )
   for (const snapshot of Object.values(baseline)) {
     if (!snapshot.models.length) throw new Error('Refusing to publish an empty board')

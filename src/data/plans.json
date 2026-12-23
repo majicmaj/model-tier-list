@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/agents/chatbots",
-  "fetchedAt": "2026-12-22T18:21:47.487Z",
-  "edition": "2026-12-22",
+  "fetchedAt": "2026-12-23T02:26:17.499Z",
+  "edition": "2026-12-23",
   "companies": {
     "OpenAI": {
       "name": "OpenAI",
@@ -493,5 +493,59 @@
         "PDFs"
       ]
     }
-  ]
+  ],
+  "limits": {
+    "chatgpt-plus": {
+      "detail": "~18–150 local messages / 5h · shared with cloud",
+      "source": "https://learn.chatgpt.com/docs/pricing"
+    },
+    "chatgpt": {
+      "detail": "Weekly allowance shared with ChatGPT · no 5h cap",
+      "source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+    },
+    "claude-pro": {
+      "detail": "5h and weekly limits shared with Claude",
+      "source": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+    },
+    "claude-max": {
+      "detail": "5× Pro per 5h and week · separate Fable cap",
+      "source": "https://support.claude.com/en/articles/11049741-what-is-the-max-plan"
+    },
+    "claude-ultra": {
+      "detail": "10× Pro per week · no 5h cap if verified · separate Fable cap",
+      "source": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
+    },
+    "gemini-plus": {
+      "detail": "Antigravity · weekly refresh",
+      "source": "https://antigravity.google/docs/plans/"
+    },
+    "gemini-advanced": {
+      "detail": "Antigravity · 5h refresh, weekly cap",
+      "source": "https://antigravity.google/docs/plans/"
+    },
+    "gemini-ultra": {
+      "detail": "Antigravity · 5h refresh, weekly cap",
+      "source": "https://antigravity.google/docs/plans/"
+    },
+    "x-plus": {
+      "detail": "Base · weekly pool shared by Grok and Grok Build (first-party only)",
+      "source": "https://docs.grok.com/x-subscription/usage-limits"
+    },
+    "grok": {
+      "detail": "4× Plus · weekly pool shared by Grok and Grok Build (first-party only)",
+      "source": "https://docs.grok.com/x-subscription/usage-limits"
+    },
+    "grok-plus": {
+      "detail": "15× Plus · weekly pool shared by Grok and Grok Build (first-party only)",
+      "source": "https://docs.grok.com/x-subscription/usage-limits"
+    },
+    "grok-heavy": {
+      "detail": "50× Plus · weekly pool shared by Grok and Grok Build (first-party only)",
+      "source": "https://docs.grok.com/x-subscription/usage-limits"
+    },
+    "mistral": {
+      "detail": "Vibe Code CLI · monthly plan budget",
+      "source": "https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them"
+    }
+  }
 }

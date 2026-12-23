@@ -2,9 +2,9 @@
 // Fetch the Artificial Analysis coding-agents page, pull harness+model run
 // records from the embedded page payloads, download maker logos, and write
 // one typed snapshot that the app reads. Run: pnpm fetch:agents
+import { agentRows } from './lib/agent-rows.mjs'
 import {
   downloadLogos,
-  extractBalanced,
   fetchFlightText,
   logoName,
   num,
@@ -99,25 +99,8 @@ function toRun(r, ctx) {
 async function main() {
   const text = await fetchFlightText(SRC)
 
-  // Row objects stream both inside the rows array and as single flight
-  // records. Collect every unique id; each id is one harness+model run.
-  const rowRe =
-    /\{"id":"[0-9a-f]{32}","isDefault":(?:true|false),"isHighlighted":(?:true|false),"agentName":"(?:[^"\\]|\\.)*"/g
-  const seen = new Map()
-  let m
-  while ((m = rowRe.exec(text))) {
-    try {
-      const obj = JSON.parse(extractBalanced(text, m.index, '{', '}'))
-      if (obj.agentName && obj.agentName !== 'Agent Name' && !seen.has(obj.id)) {
-        seen.set(obj.id, obj)
-      }
-    } catch {
-      // Partial record at a chunk edge; the full copy streams elsewhere.
-    }
-  }
-  const records = [...seen.values()]
+  const records = agentRows(text)
   console.log('harness records:', records.length)
-  if (!records.length) throw new Error('No harness rows found; page shape changed')
 
   const ctx = {
     companies: {},

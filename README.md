@@ -3,25 +3,15 @@
 Choose Models or Coding tools, then rank by Best overall, Smartest,
 Fastest or Cheapest. Tap a tile for its scores and source.
 
-The Plans tab compares coding subscriptions within each tool. Coding / $
-orders plans by benchmark points (100 × AA coding agent index) times
-included quota relative to that tool’s Pro plan, divided by monthly USD.
-This proxy assumes equal work per quota unit within a tool. Model costs,
-shared usage and separate Fable caps can change actual throughput.
-A score needs one matching provider, model and reasoning effort.
-All three Claude tiers use the same [Claude Code Opus 5.5](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans)
-run at Max effort so Fable’s separate allowance never enters the comparison.
-
-Standard allowances checked December 22, 2026 in [Claude Max](https://support.claude.com/en/articles/11049741-what-is-the-max-plan),
-[Ultra](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan),
-[Google AI](https://support.google.com/accounts/answer/16286513) and
-[Antigravity](https://antigravity.google/docs/plans). Claude uses weekly
-allowances. Google publishes a quota multiplier with five-hour refreshes
-and weekly caps. [Codex](https://developers.openai.com/codex/pricing/)
-estimates Plus local messages. [Pro](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)
-has a shared weekly cap without a comparable quantity. Both stay unranked.
-None of these measures counts completed tasks. Recheck src/lib/allowances.ts
-when prices, model variants or quotas change. Promotions are excluded.
+Plans compares paid subscriptions in one Coding / $ board. Its proxy is
+100 × the [AA coding-agent index](https://artificialanalysis.ai/agents/coding-agents)
+divided by the [monthly USD price](https://artificialanalysis.ai/agents/chatbots).
+A match needs exactly one scored run for the provider and full model label,
+including effort. Missing or ambiguous benchmarks stay unranked. Each tier
+cutoff halves the previous one. Codex tiles use the ChatGPT plan name in
+details. A matched run measures performance, not included tool access,
+completed tasks or throughput. There is no common task allowance across
+providers. Relative quotas never enter the score.
 
 Free ranks zero-price plans by intelligence. Smartest and Features include every plan,
 using the Intelligence Index and AA feature score respectively. Missing scores
@@ -87,3 +77,26 @@ live site in place. The scheduled job does not write to GitHub.
 
 After enabling the schedule, use `pnpm build:refresh` for manual production
 deployments too, so they pick up the live history.
+
+
+## Provider checks
+
+The same 10:17 UTC production refresh calls `scripts/fetch-plans.mjs`.
+It checks official documents alongside AA and saves verified limits with
+the price snapshot. Tap or hover for the source. Run `node --test` for
+offline fixtures or `node scripts/fetch-plans.mjs` for live retrieval.
+
+- [Codex Plus](https://learn.chatgpt.com/docs/pricing.md) uses the exact model’s estimated local messages per five hours. [Pro](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers) has a shared weekly allowance. Go has no matching estimate.
+- [Claude Code](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan), [Max](https://support.claude.com/en/articles/11049741-what-is-the-max-plan) and [Ultra](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan) confirm shared windows and plan-relative usage. Fable has its own cap.
+- [Antigravity](https://antigravity.google/docs/plans/) confirms weekly and five-hour windows where applicable.
+- [Grok pricing](https://docs.grok.com/x-subscription/pricing) and [usage](https://docs.grok.com/x-subscription/usage-limits) cover the first-party weekly pool.
+- [Vibe pricing](https://mistral.ai/pricing/) and [CLI limits](https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them) confirm a monthly budget.
+
+The build logs verified claims and differences from the published baseline.
+New Codex ranges update automatically when the model, table and units match.
+Changed terms, unmatched prices, unexpected formats and unavailable documents
+suppress affected claims and log warnings. Review those warnings before
+updating the parsers and fixtures. No previous quota is copied forward.
+The browser hides limits 72 hours after the plan snapshot was fetched.
+A failed AA build leaves the previous deployment in place. The schedule
+depends on the production hook and Workers Builds settings described above.

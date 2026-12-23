@@ -518,7 +518,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   const vals = ranked.map((r) => r.value)
   const lo = Math.min(...vals)
   const hi = Math.max(...vals)
-  const log = lo > 0 && hi / lo > 50
+  const log = lens.id !== 'deal' && lo > 0 && hi / lo > 50
   const t = (v: number): number => {
     if (log) return lens.higherBetter ? Math.log10(v) : -Math.log10(v)
     return lens.higherBetter ? v : -v
@@ -526,7 +526,10 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   const ts = vals.map(t)
   const top = Math.max(...ts)
   const w = niceStep(Math.max(...ts.map((s) => Math.abs(s))) / TIERS.length)
-  const bounds = snapBounds(ts, top, w)
+  // Each paid value tier starts at half the previous cutoff.
+  const bounds = lens.id === 'deal'
+    ? TIERS.slice(1).map((_, i) => top / 2 ** (i + 1))
+    : snapBounds(ts, top, w)
   const { rowsByTier, last } = assignTiers(ranked, t, bounds)
 
   return TIERS.slice(0, last + 1).map((tier, j) => ({

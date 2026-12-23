@@ -50,6 +50,7 @@ function MetaRow({ model }: { model: Model }) {
 
 function CodingDetails({ model }: { model: Model }) {
   const limit = allowance(model)
+  const run = model.plan?.benchmark
   return (
     <>
       {limit && (
@@ -57,9 +58,9 @@ function CodingDetails({ model }: { model: Model }) {
           <a href={limit.source} target="_blank" rel="noreferrer">{limit.detail}</a>
         </p>
       )}
-      {model.plan?.benchmark && (
-        <a className="tip-link" href={model.plan.benchmark.url} target="_blank" rel="noreferrer">
-          {model.plan.benchmark.name} benchmark
+      {run && run.intelligence !== null && (
+        <a className="tip-link" href={run.url} target="_blank" rel="noreferrer">
+          {run.name} · {(100 * run.intelligence).toFixed(1)} pts
         </a>
       )}
     </>
