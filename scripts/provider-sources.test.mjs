@@ -53,3 +53,9 @@ test('redesigned or missing pages do not yield stale limits', async () => {
   const rows = await fetchFixture({ google: '<html>quota page moved</html>', '11049741': '<html></html>' })
   assert.deepEqual(rows.map(r => r.slug), ['claude-pro', 'claude-ultra'])
 })
+test('Google table confirms only the quota in the matching plan row', async () => {
+  const google = '<tr><td>Free and Google AI Plus</td><td>Weekly rate limit</td></tr>' +
+    '<tr><td>Google AI Ultra</td><td>Daily</td></tr>'
+  const rows = await fetchFixture({ google })
+  assert.deepEqual(rows.filter(r => r.slug.startsWith('gemini')).map(r => r.slug), ['gemini-plus'])
+})

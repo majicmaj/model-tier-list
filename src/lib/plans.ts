@@ -7,7 +7,11 @@ export const monthly = (n: number) => n === 0 ? 'Free' : '$' + n + '/mo'
 
 export const PLAN_LENSES: Lens[] = [
   {
-    id: 'deal', choice: 'Coding / $', label: 'Benchmark / $', higherBetter: true,
+    id: 'tasks', choice: 'Tasks', label: 'Tasks solved', higherBetter: true,
+    get: () => null, format: String,
+  },
+  {
+    id: 'deal', choice: 'Score / $', label: 'Benchmark / $', higherBetter: true,
     include: m => m.price !== null && m.price > 0,
     get: m => {
       const index = m.plan?.benchmark?.intelligence

@@ -35,16 +35,19 @@ const plans = [
   {
     slug: 'gemini-plus', price: 4.99, source: google,
     detail: 'Antigravity · weekly refresh',
+    table: 'Free and Google AI Plus | Weekly rate limit |',
     evidence: googleQuota('Free and Google AI Plus users', 'weekly'),
   },
   {
     slug: 'gemini-advanced', price: 19.99, source: google,
     detail: 'Antigravity · 5h refresh, weekly cap',
+    table: 'Paid Google AI Pro (and eligible premium-device trials) | Every 5 hours (up to a higher weekly limit) |',
     evidence: googleQuota('Paid Google AI Pro subscribers', 'every five hours until the weekly limit is reached'),
   },
   {
     slug: 'gemini-ultra', price: 199.99, source: google,
     detail: 'Antigravity · 5h refresh, weekly cap',
+    table: 'Google AI Ultra | Every 5 hours (highest 5-hour and weekly limits) |',
     evidence: googleQuota('Google AI Ultra subscribers', 'every five hours'),
   },
 ]
@@ -52,7 +55,7 @@ const plans = [
 async function readHelp(url, request) {
   return (await readProvider(url, request, 2_000_000, true))
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<\/li>/gi, ' | ')
+    .replace(/<\/(?:li|td)>/gi, ' | ')
     .replace(/<!--[^]*?-->|<[^>]+>/g, ' ')
     .replace(/&#x27;|&#39;|&apos;|’/gi, "'")
     .replace(/\s+/g, ' ')
@@ -61,7 +64,7 @@ async function readHelp(url, request) {
 function confirmed(plan, pages) {
   const page = pages.get(plan.source)
   if (!page) return false
-  if (plan.source === google) return plan.evidence.test(page)
+  if (plan.source === google) return plan.evidence.test(page) || page.includes(plan.table)
   if (!page.includes(plan.evidence)) return false
   const code = pages.get(shared)
   if (!code?.includes('These limits are shared across Claude and Claude Code,')) return false

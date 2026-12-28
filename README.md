@@ -3,7 +3,12 @@
 Choose Models or Coding tools, then rank by Best overall, Smartest,
 Fastest or Cheapest. Tap a tile for its scores and source.
 
-Plans compares paid subscriptions in one Coding / $ board. Its proxy is
+Plans opens on Tasks. The daily plan refresh reads the public
+[SubscriptionBench JSON](https://data-john.github.io/SubscriptionBench/data/benchmark_data.json)
+and shows each plan’s latest complete six-attempt samples, with dates.
+[Decision and calculation](docs/DECISIONS.md).
+
+Score / $ compares paid subscriptions on a separate board. Its proxy is
 100 × the [AA coding-agent index](https://artificialanalysis.ai/agents/coding-agents)
 divided by the [monthly USD price](https://artificialanalysis.ai/agents/chatbots).
 A match needs exactly one scored run for the provider and full model label,

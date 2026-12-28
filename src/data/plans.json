@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/agents/chatbots",
-  "fetchedAt": "2026-12-23T02:26:17.499Z",
-  "edition": "2026-12-23",
+  "fetchedAt": "2026-12-28T18:31:28.617Z",
+  "edition": "2026-12-28",
   "companies": {
     "OpenAI": {
       "name": "OpenAI",
@@ -123,7 +123,7 @@
       "name": "Claude Free",
       "company": "Anthropic",
       "price": 0,
-      "intelligence": 51.9579804656421,
+      "intelligence": 52.2018477095094,
       "features": 3.8,
       "modelLabel": "Claude Sonnet 5.5 (max)",
       "benefits": [
@@ -137,7 +137,7 @@
       "name": "Google AI Pro",
       "company": "Google",
       "price": 19.99,
-      "intelligence": 59.1047350754494,
+      "intelligence": 59.3904493611637,
       "features": 5,
       "modelLabel": "Gemini 4 Neon (xhigh)",
       "benefits": [
@@ -153,7 +153,7 @@
       "name": "Gemini Free",
       "company": "Google",
       "price": 0,
-      "intelligence": 49.9286098794641,
+      "intelligence": 50.8867628376171,
       "features": 4.67,
       "modelLabel": "Gemini 4 Hydrogen (xhigh)",
       "benefits": [
@@ -169,7 +169,7 @@
       "name": "Google AI Plus",
       "company": "Google",
       "price": 4.99,
-      "intelligence": 49.9286098794641,
+      "intelligence": 50.8867628376171,
       "features": 5,
       "modelLabel": "Gemini 4 Hydrogen (xhigh)",
       "benefits": [
@@ -185,7 +185,7 @@
       "name": "Perplexity Pro",
       "company": "Perplexity",
       "price": 20,
-      "intelligence": 59.1047350754494,
+      "intelligence": 59.3904493611637,
       "features": 5,
       "modelLabel": "Gemini 4 Neon (xhigh)",
       "benefits": [
@@ -264,7 +264,7 @@
       "name": "SpaceXAI Super",
       "company": "SpaceXAI",
       "price": 100,
-      "intelligence": 34.0058304066585,
+      "intelligence": 34.3925547933829,
       "features": 5,
       "modelLabel": "Grok 4.7 (xhigh)",
       "benefits": [
@@ -280,7 +280,7 @@
       "name": "SpaceXAI Premium",
       "company": "SpaceXAI",
       "price": 30,
-      "intelligence": 34.0058304066585,
+      "intelligence": 34.3925547933829,
       "features": 5,
       "modelLabel": "Grok 4.7 (xhigh)",
       "benefits": [
@@ -296,7 +296,7 @@
       "name": "SpaceXAI Plus",
       "company": "SpaceXAI",
       "price": 8,
-      "intelligence": 34.0058304066585,
+      "intelligence": 34.3925547933829,
       "features": 5,
       "modelLabel": "Grok 4.7 (xhigh)",
       "benefits": [
@@ -407,7 +407,7 @@
       "name": "Perplexity Max",
       "company": "Perplexity",
       "price": 200,
-      "intelligence": 61.6210085199667,
+      "intelligence": 61.8857992847575,
       "features": 5,
       "modelLabel": "Claude Fable 5.2 (max)",
       "benefits": [
@@ -423,7 +423,7 @@
       "name": "Google AI Ultra",
       "company": "Google",
       "price": 199.99,
-      "intelligence": 59.1047350754494,
+      "intelligence": 59.3904493611637,
       "features": 5,
       "modelLabel": "Gemini 4 Neon (xhigh)",
       "benefits": [
@@ -439,7 +439,7 @@
       "name": "Claude Max",
       "company": "Anthropic",
       "price": 100,
-      "intelligence": 61.6210085199667,
+      "intelligence": 61.8857992847575,
       "features": 4.13,
       "modelLabel": "Claude Fable 5.2 (max)",
       "benefits": [
@@ -454,7 +454,7 @@
       "name": "Claude Ultra",
       "company": "Anthropic",
       "price": 200,
-      "intelligence": 61.6210085199667,
+      "intelligence": 61.8857992847575,
       "features": 4.13,
       "modelLabel": "Claude Fable 5.2 (max)",
       "benefits": [
@@ -469,7 +469,7 @@
       "name": "DeepSeek",
       "company": "DeepSeek",
       "price": 0,
-      "intelligence": 37.669652716048,
+      "intelligence": 39.5650351114304,
       "features": 1.63,
       "modelLabel": "DeepSeek V4.1 Flash 1214 (max)",
       "benefits": [
@@ -482,7 +482,7 @@
       "name": "Qwen Chat",
       "company": "Alibaba",
       "price": 0,
-      "intelligence": 39.2375112348723,
+      "intelligence": 39.4395314368925,
       "features": 3.67,
       "modelLabel": "Qwen4 Max",
       "benefits": [
@@ -547,5 +547,50 @@
       "detail": "Vibe Code CLI · monthly plan budget",
       "source": "https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them"
     }
+  },
+  "tasks": {
+    "generatedAt": "2026-12-19T07:21:57.822132+00:00",
+    "samples": [
+      {
+        "name": "Codex Free",
+        "price": 0,
+        "window": "30 days",
+        "date": "2026-11-18",
+        "config": "gpt-6-luna-high",
+        "id": 6,
+        "solved": 5,
+        "tried": 6,
+        "used": 3.0000000000000027,
+        "perWeek": null,
+        "perDollar": null
+      },
+      {
+        "name": "Codex Free",
+        "price": 0,
+        "window": "30 days",
+        "date": "2026-11-18",
+        "config": "gpt-6-luna-xhigh",
+        "id": 7,
+        "solved": 6,
+        "tried": 6,
+        "used": 5.999999999999995,
+        "perWeek": null,
+        "perDollar": null
+      },
+      {
+        "name": "Google AI Pro",
+        "price": 19.99,
+        "window": "week",
+        "date": "2026-12-18",
+        "config": "helium-medium",
+        "id": 20,
+        "solved": 5,
+        "tried": 6,
+        "used": 1.3055852481297083,
+        "perWeek": 382.9700134221535,
+        "perDollar": 19.158079710963158
+      }
+    ],
+    "checkedAt": "2026-12-28T18:31:28.114Z"
   }
 }

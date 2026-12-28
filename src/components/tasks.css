@@ -1,0 +1,44 @@
+.task-board .tier-label {
+  align-self: stretch;
+  height: auto;
+  border: 0;
+  background: var(--rowwash);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.task-tiles {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.task-tile {
+  padding: 14px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.task-tile header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+.task-tile header span { margin-left: auto; white-space: nowrap; }
+.task-tile strong { color: var(--ink); font-weight: 600; font-size: 14px; }
+.task-tile p { margin: 12px 0 0; color: var(--ink); }
+.task-tile b { font-size: 24px; font-weight: 600; }
+.task-estimate { border-top: 1px solid var(--hair); margin-top: 12px; padding-top: 10px; }
+.task-tile time { display: block; font-size: 11px; margin-top: 10px; }
+@media (max-width: 560px) {
+  .task-board { --grade: 54px; }
+  .task-board .tier-label { font-size: 13px; }
+  .task-tile { padding: 12px; }
+}
+@media (prefers-color-scheme: dark) {
+  .task-tile .mark[src$="/openai.svg"] { filter: invert(1); }
+}

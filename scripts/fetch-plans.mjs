@@ -1,3 +1,4 @@
+import { fetchTasks } from './lib/subscription-bench.mjs'
 import { readFileSync } from 'node:fs'
 import { collectLimits } from './lib/limits.mjs'
 import {
@@ -44,12 +45,14 @@ if (!models.some(m => m.price > 0 && m.intelligence !== null) ||
     !models.some(m => m.price === 0 && m.intelligence !== null) ||
     !models.some(m => m.features !== null)) throw new Error('Incomplete AA plan scores')
 await downloadLogos(logos)
-const limits = await collectLimits(models)
-const previous = JSON.parse(readFileSync(new URL('../src/data/plans.json', import.meta.url), 'utf8')).limits ?? {}
+const [limits, freshTasks] = await Promise.all([collectLimits(models), fetchTasks()])
+const prior = JSON.parse(readFileSync(new URL('../src/data/plans.json', import.meta.url), 'utf8'))
+const previous = prior.limits ?? {}
+const tasks = freshTasks ?? prior.tasks ?? null
 for (const slug of new Set([...Object.keys(previous), ...Object.keys(limits)])) {
   if (JSON.stringify(previous[slug]) !== JSON.stringify(limits[slug])) {
     console.warn('[limits] changed', slug, previous[slug]?.detail ?? 'unknown', '->', limits[slug]?.detail ?? 'unknown')
   }
 }
 const fetchedAt = new Date().toISOString()
-writeSnapshot('plans.json', { source, fetchedAt, edition: fetchedAt.slice(0, 10), companies, models, limits })
+writeSnapshot('plans.json', { source, fetchedAt, edition: fetchedAt.slice(0, 10), companies, models, limits, tasks })

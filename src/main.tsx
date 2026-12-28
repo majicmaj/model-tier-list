@@ -5,6 +5,7 @@ import './index.css'
 import './components/pages.css'
 import './components/lens.css'
 import './components/board.css'
+import './components/tasks.css'
 import './components/tooltip.css'
 
 createRoot(document.getElementById('root')!).render(

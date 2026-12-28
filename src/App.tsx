@@ -76,7 +76,7 @@ export default function App() {
         </div>
       </header>
       <Leaderboard key={page} config={CONFIGS[page]} lensId={lensId} onLens={goLens} />
-      <footer className="colophon">
+      {lensId !== 'tasks' && <footer className="colophon">
         <p>
           <a href={source} target="_blank" rel="noreferrer">
             Artificial Analysis
@@ -85,7 +85,7 @@ export default function App() {
             ? `Prices ${edition} / Coding ${agentData.edition}`
             : `Updated ${edition}`}
         </p>
-      </footer>
+      </footer>}
     </main>
   )
 }

@@ -1,3 +1,4 @@
+import { TaskBoard } from './components/TaskBoard'
 import { monthly } from './lib/plans'
 import { useMemo, useRef } from 'react'
 import {
@@ -81,7 +82,7 @@ export default function Leaderboard({
 
   const pick = (id: LensId) => {
     if (id === lensId) return
-    capture()
+    if (id !== 'tasks' && lensId !== 'tasks') capture()
     onLens(id)
   }
 
@@ -92,14 +93,15 @@ export default function Leaderboard({
     ? { value: lens.format(tipRow.value), rank: tipRow.rank }
     : null
 
-  // All hooks sit above this return, so an empty set cannot break hook order.
+  const controls = <LensSelect lenses={lenses} lens={lens} onPick={pick} />
+  if (lens.id === 'tasks') return <>{controls}<TaskBoard /></>
   if (!entries.length) {
     return <p className="empty">No data yet.</p>
   }
 
   return (
     <>
-      <LensSelect lenses={lenses} lens={lens} onPick={pick} />
+      {controls}
       <div ref={boardRef} className="tier-board" data-deals={lens.id === 'deal' || undefined}>
         <div className="board">
           {rows.map((b) => (

@@ -8,6 +8,7 @@ export type LensId =
   | 'latency'
   | 'value'
   | 'compound'
+  | 'tasks'
   | 'deal'
   | 'features'
   | 'free'
@@ -176,7 +177,7 @@ export const HLENSES: Lens[] = [
 export type Board = 'models' | 'harnesses' | 'plans'
 
 export function twinLens(id: LensId, page: Board): LensId {
-  if (page === 'plans') return 'deal'
+  if (page === 'plans') return 'tasks'
   if (id === 'intelligence') return id
   if (id === 'speed' || id === 'latency') return page === 'models' ? 'speed' : 'latency'
   if (id === 'value' || id === 'price') return page === 'models' ? 'value' : 'price'
@@ -539,7 +540,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   }))
 }
 
-export type LensField = Exclude<LensId, 'compound' | 'deal' | 'free' | 'features'>
+export type LensField = Exclude<LensId, 'compound' | 'tasks' | 'deal' | 'free' | 'features'>
 
 export type FactIcon = 'metric' | 'model' | 'tag' | 'bolt' | 'clock' | 'list'
 
