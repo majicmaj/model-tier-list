@@ -3,24 +3,15 @@
 Choose Models or Coding tools, then rank by Best overall, Smartest,
 Fastest or Cheapest. Tap a tile for its scores and source.
 
-Plans opens on Tasks. The daily plan refresh reads the public
-[SubscriptionBench JSON](https://data-john.github.io/SubscriptionBench/data/benchmark_data.json)
-and shows each plan’s latest complete six-attempt samples, with dates.
-[Decision and calculation](docs/DECISIONS.md).
+Plans ranks subscriptions by estimated coding tasks solved. **Best value**
+is tasks per dollar, **Most work** is tasks per week and includes free plans.
+Tap a plan for its 5-hour, weekly and monthly numbers.
 
-Score / $ compares paid subscriptions on a separate board. Its proxy is
-100 × the [AA coding-agent index](https://artificialanalysis.ai/agents/coding-agents)
-divided by the [monthly USD price](https://artificialanalysis.ai/agents/chatbots).
-A match needs exactly one scored run for the provider and full model label,
-including effort. Missing or ambiguous benchmarks stay unranked. Each tier
-cutoff halves the previous one. Codex tiles use the ChatGPT plan name in
-details. A matched run measures performance, not included tool access,
-completed tasks or throughput. There is no common task allowance across
-providers. Relative quotas never enter the score.
+    tasks per week = weekly limit in API dollars / cost per task x solve rate
 
-Free ranks zero-price plans by intelligence. Smartest and Features include every plan,
-using the Intelligence Index and AA feature score respectively. Missing scores
-stay unranked. Monthly prices use the plan variants AA lists.
+Limits come from the sources listed under Plan limits. Cost and solve rate
+come from the [AA coding agents](https://artificialanalysis.ai/agents/coding-agents)
+runs. [Why it works this way](docs/DECISIONS.md).
 
 ## Run
 
@@ -84,24 +75,22 @@ After enabling the schedule, use `pnpm build:refresh` for manual production
 deployments too, so they pick up the live history.
 
 
-## Provider checks
+## Plan limits
 
-The same 10:17 UTC production refresh calls `scripts/fetch-plans.mjs`.
-It checks official documents alongside AA and saves verified limits with
-the price snapshot. Tap or hover for the source. Run `node --test` for
-offline fixtures or `node scripts/fetch-plans.mjs` for live retrieval.
+`scripts/fetch-plans.mjs` runs in the same daily refresh. Plans live in
+`scripts/lib/plan-list.mjs`, one line each. Readers live in
+`scripts/lib/plan-limits.mjs`.
 
-- [Codex Plus](https://learn.chatgpt.com/docs/pricing.md) uses the exact model’s estimated local messages per five hours. [Pro](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers) has a shared weekly allowance. Go has no matching estimate.
-- [Claude Code](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan), [Max](https://support.claude.com/en/articles/11049741-what-is-the-max-plan) and [Ultra](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan) confirm shared windows and plan-relative usage. Fable has its own cap.
-- [Antigravity](https://antigravity.google/docs/plans/) confirms weekly and five-hour windows where applicable.
-- [Grok pricing](https://docs.grok.com/x-subscription/pricing) and [usage](https://docs.grok.com/x-subscription/usage-limits) cover the first-party weekly pool.
-- [Vibe pricing](https://mistral.ai/pricing/) and [CLI limits](https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them) confirm a monthly budget.
+| Plans | Source | Kind |
+| --- | --- | --- |
+| Claude, ChatGPT paid | [Wokey JSON](https://wokey.ai/api/usage-limits) | Measured weekly on real accounts, median of 3 weeks |
+| Google AI | [Wokey](https://wokey.ai/antigravity-limits) | Measured Dec 1-5, 2026 |
+| GLM | [Wokey](https://wokey.ai/glm-coding-plan-limits) | Published credits, measured token mix |
+| Copilot | [GitHub](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing) | Published |
+| OpenCode Go | [OpenCode](https://opencode.ai/console/go) | Published |
+| JetBrains AI | [JetBrains](https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html) | Published |
+| ChatGPT Free | [SubscriptionBench](https://data-john.github.io/SubscriptionBench/) | Measured, 2 cycles |
 
-The build logs verified claims and differences from the published baseline.
-New Codex ranges update automatically when the model, table and units match.
-Changed terms, unmatched prices, unexpected formats and unavailable documents
-suppress affected claims and log warnings. Review those warnings before
-updating the parsers and fixtures. No previous quota is copied forward.
-The browser hides limits 72 hours after the plan snapshot was fetched.
-A failed AA build leaves the previous deployment in place. The schedule
-depends on the production hook and Workers Builds settings described above.
+A source that breaks, or moves more than 4x in one run, keeps its last good
+reading for 21 days, then its plans leave the board. Watch the build log for
+`[limits]` warnings. Tests: `node --test scripts/test-*.mjs`.

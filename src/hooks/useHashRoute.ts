@@ -12,7 +12,7 @@ function parseHash(): Route {
   const params = new URLSearchParams(query)
   const id = params.get('l')
   if (path === '#/plans' || params.get('view') === 'subscription') {
-    return { page: 'plans', lensId: PLAN_LENSES.find(l => l.id === id)?.id ?? 'tasks' }
+    return { page: 'plans', lensId: PLAN_LENSES.find(l => l.id === id)?.id ?? 'deal' }
   }
   const page = path.startsWith('#/harnesses') ? 'harnesses' : 'models'
   const lenses = page === 'harnesses' ? HLENSES : LENSES

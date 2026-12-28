@@ -260,14 +260,3 @@
   .tile[data-plan] { gap: 2px; }
   .tile[data-plan] .tile-name { font-size: 11px; }
 }
-
-/* Keep all paid options in view without sideways scrolling. */
-[data-deals] .tiles { flex-wrap: wrap; height: auto; }
-@media (max-width: 440px) {
-  .tier-board[data-deals] { --grade: 58px; --size: 90px; }
-  [data-deals] .tiles { gap: 5px; }
-  [data-deals] .tier-label { align-self: stretch; height: auto; }
-  [data-deals] .tile[data-plan] { gap: 2px; padding: 3px; }
-  [data-deals] .tile[data-plan] .tile-name { font-size: 11px; }
-  [data-deals] .tile[data-plan] .metric { font-size: 12px; }
-}

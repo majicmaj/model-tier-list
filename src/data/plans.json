@@ -1,16 +1,16 @@
 {
-  "source": "https://artificialanalysis.ai/agents/chatbots",
-  "fetchedAt": "2026-12-28T18:31:28.617Z",
+  "source": "https://wokey.ai/coding-plan-comparison",
+  "fetchedAt": "2026-12-28T19:04:09.217Z",
   "edition": "2026-12-28",
   "companies": {
-    "OpenAI": {
-      "name": "OpenAI",
-      "logo": "/logos/openai.svg",
-      "color": null
-    },
     "Anthropic": {
       "name": "Anthropic",
       "logo": "/logos/anthropic.svg",
+      "color": null
+    },
+    "OpenAI": {
+      "name": "OpenAI",
+      "logo": "/logos/openai.svg",
       "color": null
     },
     "Google": {
@@ -18,579 +18,367 @@
       "logo": "/logos/google.svg",
       "color": null
     },
-    "Perplexity": {
-      "name": "Perplexity",
-      "logo": "/logos/perplexity.svg",
+    "GitHub": {
+      "name": "GitHub",
+      "logo": "/logos/github.svg",
       "color": null
     },
-    "Meta": {
-      "name": "Meta",
-      "logo": "/logos/meta.svg",
+    "Z.ai": {
+      "name": "Z.ai",
+      "logo": "/logos/zai.svg",
       "color": null
     },
-    "SpaceXAI": {
-      "name": "SpaceXAI",
-      "logo": "/logos/spacexai.svg",
+    "OpenCode": {
+      "name": "OpenCode",
+      "logo": "/logos/opencode.svg",
       "color": null
     },
-    "Mistral": {
-      "name": "Mistral",
-      "logo": "/logos/mistral.svg",
-      "color": null
-    },
-    "Microsoft": {
-      "name": "Microsoft",
-      "logo": "/logos/microsoft.svg",
-      "color": null
-    },
-    "DeepSeek": {
-      "name": "DeepSeek",
-      "logo": "/logos/deepseek.svg",
-      "color": null
-    },
-    "Alibaba": {
-      "name": "Alibaba",
-      "logo": "/logos/alibaba.svg",
+    "JetBrains": {
+      "name": "JetBrains",
+      "logo": "/logos/jetbrains.svg",
       "color": null
     }
   },
   "models": [
     {
-      "slug": "chatgpt",
-      "name": "ChatGPT Pro",
-      "company": "OpenAI",
-      "price": 200,
-      "intelligence": 61.4582919833131,
-      "features": 4.67,
-      "modelLabel": "GPT-6.3 Astra (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "chatgpt-plus",
-      "name": "ChatGPT Plus",
-      "company": "OpenAI",
-      "price": 20,
-      "intelligence": 61.4582919833131,
-      "features": 4.67,
-      "modelLabel": "GPT-6.3 Astra (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "chatgpt-free",
-      "name": "ChatGPT Free",
-      "company": "OpenAI",
-      "price": 0,
-      "intelligence": 24.3862418614957,
-      "features": 3.47,
-      "modelLabel": "GPT-6 Luna (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
       "slug": "claude-pro",
       "name": "Claude Pro",
       "company": "Anthropic",
       "price": 20,
-      "intelligence": 55.1326026904028,
-      "features": 4.13,
-      "modelLabel": "Claude Opus 5.5 (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "claude-free",
-      "name": "Claude Free",
-      "company": "Anthropic",
-      "price": 0,
-      "intelligence": 52.2018477095094,
-      "features": 3.8,
-      "modelLabel": "Claude Sonnet 5.5 (max)",
-      "benefits": [
-        "Web search",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "gemini-advanced",
-      "name": "Google AI Pro",
-      "company": "Google",
-      "price": 19.99,
-      "intelligence": 59.3904493611637,
-      "features": 5,
-      "modelLabel": "Gemini 4 Neon (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "gemini-free",
-      "name": "Gemini Free",
-      "company": "Google",
-      "price": 0,
-      "intelligence": 50.8867628376171,
-      "features": 4.67,
-      "modelLabel": "Gemini 4 Hydrogen (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "gemini-plus",
-      "name": "Google AI Plus",
-      "company": "Google",
-      "price": 4.99,
-      "intelligence": 50.8867628376171,
-      "features": 5,
-      "modelLabel": "Gemini 4 Hydrogen (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "perplexity-pro",
-      "name": "Perplexity Pro",
-      "company": "Perplexity",
-      "price": 20,
-      "intelligence": 59.3904493611637,
-      "features": 5,
-      "modelLabel": "Gemini 4 Neon (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "perplexity-free",
-      "name": "Perplexity Free",
-      "company": "Perplexity",
-      "price": 0,
-      "intelligence": null,
-      "features": 2.3,
-      "modelLabel": "Sonar 2",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "meta-ai",
-      "name": "Meta AI",
-      "company": "Meta",
-      "price": 0,
-      "intelligence": null,
-      "features": 3.67,
-      "modelLabel": "Muse Spark 1.1 (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "muse-power",
-      "name": "Muse Power",
-      "company": "Meta",
-      "price": 20,
-      "intelligence": null,
-      "features": 4.8,
-      "modelLabel": "Muse Spark 1.3 (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "grok-heavy",
-      "name": "SpaceXAI Ultra",
-      "company": "SpaceXAI",
-      "price": 200,
-      "intelligence": null,
-      "features": 5,
-      "modelLabel": "Grok 4.7 Heavy",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "grok-plus",
-      "name": "SpaceXAI Super",
-      "company": "SpaceXAI",
-      "price": 100,
-      "intelligence": 34.3925547933829,
-      "features": 5,
-      "modelLabel": "Grok 4.7 (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "grok",
-      "name": "SpaceXAI Premium",
-      "company": "SpaceXAI",
-      "price": 30,
-      "intelligence": 34.3925547933829,
-      "features": 5,
-      "modelLabel": "Grok 4.7 (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "x-plus",
-      "name": "SpaceXAI Plus",
-      "company": "SpaceXAI",
-      "price": 8,
-      "intelligence": 34.3925547933829,
-      "features": 5,
-      "modelLabel": "Grok 4.7 (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "grok-free",
-      "name": "Grok Free",
-      "company": "SpaceXAI",
-      "price": 0,
-      "intelligence": null,
-      "features": 4.67,
-      "modelLabel": "Grok 4.6 (high)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "mistral-free",
-      "name": "Mistral Vibe Free",
-      "company": "Mistral",
-      "price": 0,
-      "intelligence": 24.4039183130241,
-      "features": 4.13,
-      "modelLabel": "Mistral Large 4 (high)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "chatgpt-go",
-      "name": "ChatGPT Go",
-      "company": "OpenAI",
-      "price": 8,
-      "intelligence": 24.3862418614957,
-      "features": 3.47,
-      "modelLabel": "GPT-6 Luna (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "copilot-free",
-      "name": "Microsoft Copilot",
-      "company": "Microsoft",
-      "price": 0,
-      "intelligence": null,
-      "features": 2.8,
-      "modelLabel": "GPT-5 (high)",
-      "benefits": [
-        "Web search",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "microsoft-365-premium",
-      "name": "Microsoft 365 Premium",
-      "company": "Microsoft",
-      "price": 19.99,
-      "intelligence": null,
-      "features": 3.47,
-      "modelLabel": "GPT-5 (high)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "mistral",
-      "name": "Mistral Vibe Pro",
-      "company": "Mistral",
-      "price": 14.99,
-      "intelligence": 24.4039183130241,
-      "features": 4.47,
-      "modelLabel": "Mistral Large 4 (high)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "perplexity-max",
-      "name": "Perplexity Max",
-      "company": "Perplexity",
-      "price": 200,
-      "intelligence": 61.8857992847575,
-      "features": 5,
-      "modelLabel": "Claude Fable 5.2 (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "gemini-ultra",
-      "name": "Google AI Ultra",
-      "company": "Google",
-      "price": 199.99,
-      "intelligence": 59.3904493611637,
-      "features": 5,
-      "modelLabel": "Gemini 4 Neon (xhigh)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
+      "perWeek": 60.70273477352584,
+      "per5h": 7.7082837807651865,
+      "model": "Claude Opus 5.6",
+      "solveRate": 0.58714458564136,
+      "source": "https://wokey.ai/claude-usage-limits",
+      "limit": {
+        "weekly": 213.4576551572235,
+        "fiveHour": 27.10573398821886,
+        "source": "https://wokey.ai/claude-usage-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
     },
     {
       "slug": "claude-max",
       "name": "Claude Max",
       "company": "Anthropic",
       "price": 100,
-      "intelligence": 61.8857992847575,
-      "features": 4.13,
-      "modelLabel": "Claude Fable 5.2 (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Voice chat",
-        "PDFs"
-      ]
+      "perWeek": 239.46544291376844,
+      "per5h": 19.19306600244028,
+      "model": "Claude Opus 5.6",
+      "solveRate": 0.58714458564136,
+      "source": "https://wokey.ai/claude-usage-limits",
+      "limit": {
+        "weekly": 842.0663768488397,
+        "fiveHour": 67.49130627217644,
+        "source": "https://wokey.ai/claude-usage-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
     },
     {
       "slug": "claude-ultra",
       "name": "Claude Ultra",
       "company": "Anthropic",
       "price": 200,
-      "intelligence": 61.8857992847575,
-      "features": 4.13,
-      "modelLabel": "Claude Fable 5.2 (max)",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Voice chat",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "deepseek-free",
-      "name": "DeepSeek",
-      "company": "DeepSeek",
-      "price": 0,
-      "intelligence": 39.5650351114304,
-      "features": 1.63,
-      "modelLabel": "DeepSeek V4.1 Flash 1214 (max)",
-      "benefits": [
-        "Web search",
-        "PDFs"
-      ]
-    },
-    {
-      "slug": "qwen-free",
-      "name": "Qwen Chat",
-      "company": "Alibaba",
-      "price": 0,
-      "intelligence": 39.4395314368925,
-      "features": 3.67,
-      "modelLabel": "Qwen4 Max",
-      "benefits": [
-        "Web search",
-        "Deep research",
-        "Image creation",
-        "Voice chat",
-        "PDFs"
-      ]
-    }
-  ],
-  "limits": {
-    "chatgpt-plus": {
-      "detail": "~18–150 local messages / 5h · shared with cloud",
-      "source": "https://learn.chatgpt.com/docs/pricing"
-    },
-    "chatgpt": {
-      "detail": "Weekly allowance shared with ChatGPT · no 5h cap",
-      "source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
-    },
-    "claude-pro": {
-      "detail": "5h and weekly limits shared with Claude",
-      "source": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
-    },
-    "claude-max": {
-      "detail": "5× Pro per 5h and week · separate Fable cap",
-      "source": "https://support.claude.com/en/articles/11049741-what-is-the-max-plan"
-    },
-    "claude-ultra": {
-      "detail": "10× Pro per week · no 5h cap if verified · separate Fable cap",
-      "source": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
-    },
-    "gemini-plus": {
-      "detail": "Antigravity · weekly refresh",
-      "source": "https://antigravity.google/docs/plans/"
-    },
-    "gemini-advanced": {
-      "detail": "Antigravity · 5h refresh, weekly cap",
-      "source": "https://antigravity.google/docs/plans/"
-    },
-    "gemini-ultra": {
-      "detail": "Antigravity · 5h refresh, weekly cap",
-      "source": "https://antigravity.google/docs/plans/"
-    },
-    "x-plus": {
-      "detail": "Base · weekly pool shared by Grok and Grok Build (first-party only)",
-      "source": "https://docs.grok.com/x-subscription/usage-limits"
-    },
-    "grok": {
-      "detail": "4× Plus · weekly pool shared by Grok and Grok Build (first-party only)",
-      "source": "https://docs.grok.com/x-subscription/usage-limits"
-    },
-    "grok-plus": {
-      "detail": "15× Plus · weekly pool shared by Grok and Grok Build (first-party only)",
-      "source": "https://docs.grok.com/x-subscription/usage-limits"
-    },
-    "grok-heavy": {
-      "detail": "50× Plus · weekly pool shared by Grok and Grok Build (first-party only)",
-      "source": "https://docs.grok.com/x-subscription/usage-limits"
-    },
-    "mistral": {
-      "detail": "Vibe Code CLI · monthly plan budget",
-      "source": "https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them"
-    }
-  },
-  "tasks": {
-    "generatedAt": "2026-12-19T07:21:57.822132+00:00",
-    "samples": [
-      {
-        "name": "Codex Free",
-        "price": 0,
-        "window": "30 days",
-        "date": "2026-11-18",
-        "config": "gpt-6-luna-high",
-        "id": 6,
-        "solved": 5,
-        "tried": 6,
-        "used": 3.0000000000000027,
-        "perWeek": null,
-        "perDollar": null
-      },
-      {
-        "name": "Codex Free",
-        "price": 0,
-        "window": "30 days",
-        "date": "2026-11-18",
-        "config": "gpt-6-luna-xhigh",
-        "id": 7,
-        "solved": 6,
-        "tried": 6,
-        "used": 5.999999999999995,
-        "perWeek": null,
-        "perDollar": null
-      },
-      {
-        "name": "Google AI Pro",
-        "price": 19.99,
-        "window": "week",
-        "date": "2026-12-18",
-        "config": "helium-medium",
-        "id": 20,
-        "solved": 5,
-        "tried": 6,
-        "used": 1.3055852481297083,
-        "perWeek": 382.9700134221535,
-        "perDollar": 19.158079710963158
+      "perWeek": 581.5019313655006,
+      "per5h": 143.87736341347826,
+      "model": "Claude Opus 5.6",
+      "solveRate": 0.58714458564136,
+      "source": "https://wokey.ai/claude-usage-limits",
+      "limit": {
+        "weekly": 2044.817901562012,
+        "fiveHour": 505.9364250890227,
+        "source": "https://wokey.ai/claude-usage-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
       }
-    ],
-    "checkedAt": "2026-12-28T18:31:28.114Z"
-  }
+    },
+    {
+      "slug": "chatgpt-plus",
+      "name": "ChatGPT Plus",
+      "company": "OpenAI",
+      "price": 20,
+      "perWeek": 20.379022800699666,
+      "per5h": 3.2366683271699466,
+      "model": "GPT-6.3 Astra",
+      "solveRate": 0.535786350059737,
+      "source": "https://wokey.ai/codex-usage-limits",
+      "limit": {
+        "weekly": 81.71639285714286,
+        "fiveHour": 12.978485924369748,
+        "source": "https://wokey.ai/codex-usage-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "chatgpt-pro-100",
+      "name": "ChatGPT Pro",
+      "company": "OpenAI",
+      "price": 100,
+      "perWeek": 246.34740243182313,
+      "per5h": null,
+      "model": "GPT-6.3 Astra",
+      "solveRate": 0.535786350059737,
+      "source": "https://wokey.ai/codex-usage-limits",
+      "limit": {
+        "weekly": 987.8109128846154,
+        "fiveHour": null,
+        "source": "https://wokey.ai/codex-usage-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "chatgpt-pro-200",
+      "name": "ChatGPT Pro",
+      "company": "OpenAI",
+      "price": 200,
+      "perWeek": 273.0617734974293,
+      "per5h": null,
+      "model": "GPT-6.3 Astra",
+      "solveRate": 0.535786350059737,
+      "source": "https://wokey.ai/codex-usage-limits",
+      "limit": {
+        "weekly": 1094.9309677703488,
+        "fiveHour": null,
+        "source": "https://wokey.ai/codex-usage-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "chatgpt-free",
+      "name": "ChatGPT Free",
+      "company": "OpenAI",
+      "price": 0,
+      "perWeek": 0.47388709410168534,
+      "per5h": null,
+      "model": "GPT-6 Luna",
+      "solveRate": 0.25893788421853,
+      "source": "https://data-john.github.io/SubscriptionBench/",
+      "limit": {
+        "weekly": 0.3516965666666667,
+        "fiveHour": null,
+        "source": "https://data-john.github.io/SubscriptionBench/",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "google-pro",
+      "name": "Google AI Pro",
+      "company": "Google",
+      "price": 19.99,
+      "perWeek": 16.31685341367895,
+      "per5h": 4.045500846366682,
+      "model": "Gemini 4 Neon",
+      "solveRate": 0.552474562832627,
+      "source": "https://wokey.ai/antigravity-limits",
+      "limit": {
+        "weekly": 121,
+        "fiveHour": 30,
+        "source": "https://wokey.ai/antigravity-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "google-ultra",
+      "name": "Google AI Ultra",
+      "company": "Google",
+      "price": 199.99,
+      "perWeek": 295.32156178476777,
+      "per5h": 80.91001692733364,
+      "model": "Gemini 4 Neon",
+      "solveRate": 0.552474562832627,
+      "source": "https://wokey.ai/antigravity-limits",
+      "limit": {
+        "weekly": 2190,
+        "fiveHour": 600,
+        "source": "https://wokey.ai/antigravity-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "copilot-pro",
+      "name": "Copilot Pro",
+      "company": "GitHub",
+      "price": 10,
+      "perWeek": 3.5535973701297534,
+      "per5h": null,
+      "model": "MAI Code 2.1",
+      "solveRate": 0.534983471814923,
+      "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+      "limit": {
+        "weekly": 3.4615384615384617,
+        "fiveHour": null,
+        "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "copilot-pro-plus",
+      "name": "Copilot Pro+",
+      "company": "GitHub",
+      "price": 39,
+      "perWeek": 16.583454393938847,
+      "per5h": null,
+      "model": "MAI Code 2.1",
+      "solveRate": 0.534983471814923,
+      "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+      "limit": {
+        "weekly": 16.153846153846153,
+        "fiveHour": null,
+        "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "copilot-max",
+      "name": "Copilot Max",
+      "company": "GitHub",
+      "price": 100,
+      "perWeek": 47.38129826839672,
+      "per5h": null,
+      "model": "MAI Code 2.1",
+      "solveRate": 0.534983471814923,
+      "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+      "limit": {
+        "weekly": 46.15384615384616,
+        "fiveHour": null,
+        "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "glm-lite",
+      "name": "GLM Lite",
+      "company": "Z.ai",
+      "price": 18,
+      "perWeek": 7.05504970186406,
+      "per5h": 1.411009940372812,
+      "model": "GLM-5.3-Flash",
+      "solveRate": 0.368214624742044,
+      "source": "https://wokey.ai/glm-coding-plan-limits",
+      "limit": {
+        "weekly": 10.41758241758242,
+        "fiveHour": 2.083516483516484,
+        "source": "https://wokey.ai/glm-coding-plan-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "glm-pro",
+      "name": "GLM Pro",
+      "company": "Z.ai",
+      "price": 80,
+      "perWeek": 42.330298211184356,
+      "per5h": 8.466059642236871,
+      "model": "GLM-5.3-Flash",
+      "solveRate": 0.368214624742044,
+      "source": "https://wokey.ai/glm-coding-plan-limits",
+      "limit": {
+        "weekly": 62.50549450549452,
+        "fiveHour": 12.501098901098903,
+        "source": "https://wokey.ai/glm-coding-plan-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "glm-max",
+      "name": "GLM Max",
+      "company": "Z.ai",
+      "price": 168,
+      "perWeek": 98.77069582609683,
+      "per5h": 19.754139165219364,
+      "model": "GLM-5.3-Flash",
+      "solveRate": 0.368214624742044,
+      "source": "https://wokey.ai/glm-coding-plan-limits",
+      "limit": {
+        "weekly": 145.84615384615387,
+        "fiveHour": 29.169230769230772,
+        "source": "https://wokey.ai/glm-coding-plan-limits",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "opencode-go",
+      "name": "OpenCode Go",
+      "company": "OpenCode",
+      "price": 10,
+      "perWeek": 29.659186609170167,
+      "per5h": 25.70462839461414,
+      "model": "DeepSeek V4.1 Flash 1214",
+      "solveRate": 0.465357966764418,
+      "source": "https://opencode.ai/console/go",
+      "limit": {
+        "weekly": 23.07692307692308,
+        "fiveHour": 20,
+        "source": "https://opencode.ai/console/go",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "opencode-go-plus",
+      "name": "OpenCode Go Plus",
+      "company": "OpenCode",
+      "price": 40,
+      "perWeek": 59.318373218340334,
+      "per5h": 51.40925678922828,
+      "model": "DeepSeek V4.1 Flash 1214",
+      "solveRate": 0.465357966764418,
+      "source": "https://opencode.ai/console/go",
+      "limit": {
+        "weekly": 46.15384615384616,
+        "fiveHour": 40,
+        "source": "https://opencode.ai/console/go",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "jetbrains-free",
+      "name": "JetBrains AI Free",
+      "company": "JetBrains",
+      "price": 0,
+      "perWeek": 0.1742762024710608,
+      "per5h": null,
+      "model": "Claude Opus 5.5",
+      "solveRate": 0.468391186054089,
+      "source": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+      "limit": {
+        "weekly": 0.7,
+        "fiveHour": null,
+        "source": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "jetbrains-pro",
+      "name": "JetBrains AI Pro",
+      "company": "JetBrains",
+      "price": 10,
+      "perWeek": 0.580920674903536,
+      "per5h": null,
+      "model": "Claude Opus 5.5",
+      "solveRate": 0.468391186054089,
+      "source": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+      "limit": {
+        "weekly": 2.3333333333333335,
+        "fiveHour": null,
+        "source": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    },
+    {
+      "slug": "jetbrains-ultimate",
+      "name": "JetBrains AI Ultimate",
+      "company": "JetBrains",
+      "price": 30,
+      "perWeek": 2.033222362162376,
+      "per5h": null,
+      "model": "Claude Opus 5.5",
+      "solveRate": 0.468391186054089,
+      "source": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+      "limit": {
+        "weekly": 8.166666666666666,
+        "fiveHour": null,
+        "source": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+        "checkedAt": "2026-12-28T19:04:09.217Z"
+      }
+    }
+  ]
 }

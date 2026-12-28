@@ -1,4 +1,26 @@
-# 2026-12-28 · SubscriptionBench in Plans
+# 2026-12-28 · Plans is a tier list of tasks solved
+
+Majd rejected the SubscriptionBench cards: too few plans, too complex, not a
+tier list. Plans now uses the same board as Models, with two choices, Best
+value (tasks per dollar) and Most work (tasks per week). Free plans sit on Most
+work, because only two have a usable limit and value per dollar needs a price.
+
+No source runs the same tasks on every plan, so tasks are estimated: the
+weekly limit in API dollars, divided by AA's cost per coding task, times the
+solve rate. The unit shown is always tasks, never tokens or dollars.
+
+- Benchmark run: the maker's own model at High effort, else Medium, else what ran. Within 3 points of the
+  best score, take the cheapest per solved task. Maximizing raw task count
+  instead was dropped: it always picks a weak, cheap model.
+- Claude and ChatGPT limits use the median of three weekly readings. A
+  holiday offer doubles Claude usage until 2027-01-03 and inflates one reading.
+- Each tier starts at half the previous cutoff, so a tier means about 2x.
+- Google: Wokey measured about $121 a week on Pro, SubscriptionBench about $64.
+  Wokey is used, so Google, Claude and ChatGPT share one method. Wokey sells API access.
+- Left out, no usable limit: Grok Build, Kimi Code (US), MiniMax, Mistral Vibe,
+  Muse Code, Devin, Kiro, Google AI Ultra 5x, Copilot Free, Antigravity Free.
+
+# Superseded · 2026-12-28 · SubscriptionBench in Plans
 
 Plans opens on Tasks. Show the number of issues solved and attempted
 for each configuration on a plan’s latest complete test day. Separate paid

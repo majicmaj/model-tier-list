@@ -8,10 +8,8 @@ export type LensId =
   | 'latency'
   | 'value'
   | 'compound'
-  | 'tasks'
   | 'deal'
-  | 'features'
-  | 'free'
+  | 'most'
 
 export interface Lens {
   id: LensId
@@ -19,6 +17,8 @@ export interface Lens {
   choice: string
   include?: (model: Model) => boolean
   higherBetter: boolean
+  /** Each tier starts at half the previous cutoff. */
+  halving?: boolean
   format: (v: number) => string
   /** Raw score for one entry; compound blends bypass this via a values map. */
   get: (m: Model) => number | null
@@ -33,8 +33,18 @@ export interface PrevScores {
   value: number | null
 }
 
+export interface PlanFacts {
+  /** Estimated coding tasks solved per week at the full limit. */
+  perWeek: number
+  /** Same for one 5-hour window; null when the plan has none. */
+  per5h: number | null
+  model: string
+  solveRate: number
+  source: string
+}
+
 export interface Model {
-  plan?: { benchmark: HarnessRun | null; features: number | null; benefits: string[] }
+  plan?: PlanFacts
   slug: string
   name: string
   shortName: string
@@ -177,7 +187,7 @@ export const HLENSES: Lens[] = [
 export type Board = 'models' | 'harnesses' | 'plans'
 
 export function twinLens(id: LensId, page: Board): LensId {
-  if (page === 'plans') return 'tasks'
+  if (page === 'plans') return 'deal'
   if (id === 'intelligence') return id
   if (id === 'speed' || id === 'latency') return page === 'models' ? 'speed' : 'latency'
   if (id === 'value' || id === 'price') return page === 'models' ? 'value' : 'price'
@@ -215,7 +225,7 @@ export function rank(
   let place = 0
   const ranked: Ranked[] = scored.map((model, i) => {
     const value = get(model)!
-    if (lens.id !== 'deal' || !i || value !== get(scored[i - 1])) place = i + 1
+    if (!lens.halving || !i || value !== get(scored[i - 1])) place = i + 1
     return {
       model,
       value,
@@ -519,7 +529,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   const vals = ranked.map((r) => r.value)
   const lo = Math.min(...vals)
   const hi = Math.max(...vals)
-  const log = lens.id !== 'deal' && lo > 0 && hi / lo > 50
+  const log = !lens.halving && lo > 0 && hi / lo > 50
   const t = (v: number): number => {
     if (log) return lens.higherBetter ? Math.log10(v) : -Math.log10(v)
     return lens.higherBetter ? v : -v
@@ -527,8 +537,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   const ts = vals.map(t)
   const top = Math.max(...ts)
   const w = niceStep(Math.max(...ts.map((s) => Math.abs(s))) / TIERS.length)
-  // Each paid value tier starts at half the previous cutoff.
-  const bounds = lens.id === 'deal'
+  const bounds = lens.halving
     ? TIERS.slice(1).map((_, i) => top / 2 ** (i + 1))
     : snapBounds(ts, top, w)
   const { rowsByTier, last } = assignTiers(ranked, t, bounds)
@@ -540,7 +549,7 @@ export function bands(lens: Lens, ranked: Ranked[]): Band[] {
   }))
 }
 
-export type LensField = Exclude<LensId, 'compound' | 'tasks' | 'deal' | 'free' | 'features'>
+export type LensField = Exclude<LensId, 'compound' | 'deal' | 'most'>
 
 export type FactIcon = 'metric' | 'model' | 'tag' | 'bolt' | 'clock' | 'list'
 

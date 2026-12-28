@@ -1,59 +1,44 @@
 import snapshot from '../data/plans.json'
 import type { BoardConfig } from '../Leaderboard'
-import { agentData, type Lens, type Model } from './tiers'
+import type { Lens, Model, PlanFacts } from './tiers'
 
-const score = (n: number) => n.toFixed(1)
-export const monthly = (n: number) => n === 0 ? 'Free' : '$' + n + '/mo'
+export const monthly = (n: number) => (n === 0 ? 'Free' : '$' + Math.round(n) + '/mo')
+
+const WEEKS_PER_MONTH = 52 / 12
+const tasks = (n: number) => (n < 5 ? n.toFixed(1).replace(/\.0$/, '') : String(Math.round(n)))
+
+/** Estimated tasks solved in each window the plan has. */
+export function windows(plan: PlanFacts): { label: string; value: string }[] {
+  const rows = [
+    { label: 'Per week', value: tasks(plan.perWeek) },
+    { label: 'Per month', value: tasks(plan.perWeek * WEEKS_PER_MONTH) },
+  ]
+  if (plan.per5h) rows.unshift({ label: 'Per 5 hours', value: tasks(plan.per5h) })
+  return rows
+}
+
 
 export const PLAN_LENSES: Lens[] = [
   {
-    id: 'tasks', choice: 'Tasks', label: 'Tasks solved', higherBetter: true,
-    get: () => null, format: String,
+    id: 'deal', choice: 'Best value', label: 'Tasks per $', higherBetter: true, halving: true,
+    include: m => !!m.price,
+    get: m => (m.price && m.plan ? (m.plan.perWeek * WEEKS_PER_MONTH) / m.price : null),
+    format: tasks,
   },
   {
-    id: 'deal', choice: 'Score / $', label: 'Benchmark / $', higherBetter: true,
-    include: m => m.price !== null && m.price > 0,
-    get: m => {
-      const index = m.plan?.benchmark?.intelligence
-      return m.price && index != null ? 100 * index / m.price : null
-    },
-    format: n => n.toFixed(2),
-  },
-  {
-    id: 'free', choice: 'Free', label: 'Intelligence', higherBetter: true,
-    include: m => m.price === 0,
-    get: m => m.intelligence, format: score,
-  },
-  {
-    id: 'intelligence', choice: 'Smartest', label: 'Intelligence', higherBetter: true,
-    get: m => m.intelligence, format: score,
-  },
-  {
-    id: 'features', choice: 'Features', label: 'Features', higherBetter: true,
-    get: m => m.plan?.features ?? null, format: n => n + '/5',
+    id: 'most', choice: 'Most work', label: 'Tasks per week', higherBetter: true, halving: true,
+    get: m => m.plan?.perWeek ?? null, format: tasks,
   },
 ]
 
-// Match the provider and full model label (including effort). A benchmark
-// is a performance proxy, never evidence of included tasks or tool access.
-function benchmarkFor(plan: typeof snapshot.models[number]) {
-  const runs = agentData.models.filter(run =>
-    agentData.companies[run.company]?.name === plan.company &&
-    run.modelLabel && run.modelLabel.toLowerCase() === plan.modelLabel?.toLowerCase() &&
-    run.intelligence !== null && run.intelligence >= 0 && run.intelligence <= 1,
-  )
-  return runs.length === 1 ? runs[0] : null
-}
-
-const entries: Model[] = snapshot.models.map(plan => ({
-  ...plan, plan: { ...plan, benchmark: benchmarkFor(plan) }, shortName: plan.name, url: snapshot.source,
+const entries: Model[] = snapshot.models.map(({ slug, name, company, price, ...plan }) => ({
+  slug, name, company, price, plan, shortName: name, url: plan.source,
   releaseDate: null, reasoning: false, openWeights: false,
-  speed: null, latency: null, context: null, value: null,
+  intelligence: null, speed: null, latency: null, context: null, value: null,
 }))
 
 export const plans: BoardConfig = {
-  entries, makers: snapshot.companies, lenses: PLAN_LENSES,
-  facts: [{ field: 'price', label: 'Price', icon: 'tag', format: monthly }],
+  entries, makers: snapshot.companies, lenses: PLAN_LENSES, facts: [],
   unrankedLabel: 'Plans without a score',
   edition: snapshot.edition, source: snapshot.source,
 }

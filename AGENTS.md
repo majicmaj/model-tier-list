@@ -35,7 +35,7 @@ If a task conflicts with a rule, stop and ask. Never bend a rule in silence.
 
 ## Data rules
 
-- Source is Artificial Analysis only: models, coding-agents and chatbot plans pages.
+- Scores, costs and prices come from Artificial Analysis. Plan usage limits come from the sources in README, Plan limits.
 - `node scripts/fetch-aa.mjs && node scripts/fetch-agents.mjs && node scripts/fetch-plans.mjs` refreshes data.
 - Never hand-edit `src/data/*.json`. Fix the fetch script instead.
 - Keep `added` dates true. NEW badge means first seen within 7 days.

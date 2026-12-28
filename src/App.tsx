@@ -76,16 +76,21 @@ export default function App() {
         </div>
       </header>
       <Leaderboard key={page} config={CONFIGS[page]} lensId={lensId} onLens={goLens} />
-      {lensId !== 'tasks' && <footer className="colophon">
+      <footer className="colophon">
         <p>
-          <a href={source} target="_blank" rel="noreferrer">
+          {page === 'plans' && (
+            <>
+              Limits:{' '}
+              <a href={source} target="_blank" rel="noreferrer">Wokey</a>
+              {' · Tasks: '}
+            </>
+          )}
+          <a href={page === 'plans' ? agentData.source : source} target="_blank" rel="noreferrer">
             Artificial Analysis
           </a>{' '}
-          · {page === 'plans' && lensId === 'deal' && edition !== agentData.edition
-            ? `Prices ${edition} / Coding ${agentData.edition}`
-            : `Updated ${edition}`}
+          · Updated {edition}
         </p>
-      </footer>}
+      </footer>
     </main>
   )
 }

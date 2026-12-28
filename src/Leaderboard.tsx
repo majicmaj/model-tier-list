@@ -1,4 +1,3 @@
-import { TaskBoard } from './components/TaskBoard'
 import { monthly } from './lib/plans'
 import { useMemo, useRef } from 'react'
 import {
@@ -82,7 +81,7 @@ export default function Leaderboard({
 
   const pick = (id: LensId) => {
     if (id === lensId) return
-    if (id !== 'tasks' && lensId !== 'tasks') capture()
+    capture()
     onLens(id)
   }
 
@@ -93,16 +92,14 @@ export default function Leaderboard({
     ? { value: lens.format(tipRow.value), rank: tipRow.rank }
     : null
 
-  const controls = <LensSelect lenses={lenses} lens={lens} onPick={pick} />
-  if (lens.id === 'tasks') return <>{controls}<TaskBoard /></>
   if (!entries.length) {
     return <p className="empty">No data yet.</p>
   }
 
   return (
     <>
-      {controls}
-      <div ref={boardRef} className="tier-board" data-deals={lens.id === 'deal' || undefined}>
+      <LensSelect lenses={lenses} lens={lens} onPick={pick} />
+      <div ref={boardRef} className="tier-board">
         <div className="board">
           {rows.map((b) => (
             <section key={b.tier} className="tier" aria-label={b.tier === 'flat' ? unrankedLabel : `Tier ${b.tier}`}>
@@ -122,9 +119,7 @@ export default function Leaderboard({
                       makers={makers}
                       fresh={isNew(edition, m.added)}
                       partial={partial.has(m.slug)}
-                      display={lens.id === 'deal' && m.plan?.benchmark?.name === 'Codex'
-                        ? { primary: m.name.replace(/^ChatGPT /, 'Codex '), secondary: null }
-                        : displayName(m, multi)}
+                      display={displayName(m, multi)}
                       marks={stars.get(m.slug) ?? []}
                       tipOpen={tip?.slug === m.slug}
                       onHover={onHover}
